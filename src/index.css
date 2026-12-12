@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-seljuk-firuze: #0f766e;
+  --color-seljuk-kobalt: #1e3a8a;
+  --color-seljuk-mor: #581c87;
+  --color-seljuk-siyah: #1c1917;
+  --color-seljuk-krem: #f6f3ec;
+  --color-seljuk-tas: #e7e1d5;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-seljuk-krem);
+    color: var(--color-seljuk-siyah);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.high-contrast {
+  background-color: #09090b !important;
+  color: #fef08a !important;
+}
+
+@keyframes pestle-grind {
+  0%, 100% {
+    transform: translateY(0px) rotate(-14deg);
+  }
+  50% {
+    transform: translateY(14px) rotate(8deg);
+  }
+}
+
+@keyframes kiln-ember {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scaleY(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.12);
+  }
+}
+
+@keyframes glaze-reveal {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pestle {
+  animation: pestle-grind 0.45s ease-in-out infinite;
+}
+
+.animate-ember {
+  animation: kiln-ember 0.55s ease-in-out infinite;
+}
+
+.animate-glaze {
+  animation: glaze-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

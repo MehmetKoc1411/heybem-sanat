@@ -1,0 +1,279 @@
+import React, { useState } from 'react';
+import { TILES_DATA, MINERALS_DATA } from '../data/tilesData';
+import type { Language, TileCategory, TileHotspot, TileItem } from '../types';
+
+interface GalleryProps {
+  lang: Language;
+  highContrast: boolean;
+  selectedTile: TileItem;
+  setSelectedTile: (tile: TileItem) => void;
+  heybeIds: string[];
+  toggleHeybe: (id: string) => void;
+  onNextStep: () => void;
+}
+
+export const Gallery: React.FC<GalleryProps> = ({
+  lang,
+  highContrast,
+  selectedTile,
+  setSelectedTile,
+  heybeIds,
+  toggleHeybe,
+  onNextStep,
+}) => {
+  const [filter, setFilter] = useState<'all' | TileCategory>('all');
+  const [activeHotspot, setActiveHotspot] = useState<TileHotspot | null>(
+    selectedTile.hotspots[0] ?? null
+  );
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  const handleSelectTile = (tile: TileItem) => {
+    setSelectedTile(tile);
+    setActiveHotspot(tile.hotspots[0] ?? null);
+    setIsZoomed(false);
+  };
+
+  const categories: { id: 'all' | TileCategory; label: Record<Language, string> }[] = [
+    { id: 'all', label: { tr: 'Tüm Eserler (10)', en: 'All Works (10)' } },
+    { id: 'saray', label: { tr: 'Saray ve Kudret', en: 'Palace & Power' } },
+    { id: 'mitoloji', label: { tr: 'Mitoloji', en: 'Mythology' } },
+    { id: 'doga', label: { tr: 'Anadolu Doğası', en: 'Anatolian Nature' } },
+  ];
+
+  const filteredTiles =
+    filter === 'all' ? TILES_DATA : TILES_DATA.filter((t) => t.category === filter);
+
+  const activeAudio = selectedTile.audioUrl?.[lang];
+  const isInHeybe = heybeIds.includes(selectedTile.id);
+
+  return (
+    <section className="space-y-8">
+      {/* Üst Filtre ve Heybe Özeti */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-300/70 pb-4">
+        <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setFilter(cat.id)}
+              className={`pb-1 border-b-2 transition ${
+                filter === cat.id
+                  ? highContrast
+                    ? 'border-yellow-400 text-yellow-300'
+                    : 'border-teal-800 text-teal-900'
+                  : 'border-transparent opacity-60 hover:opacity-100'
+              }`}
+            >
+              {cat.label[lang]}
+            </button>
+          ))}
+        </div>
+
+        <div className="text-xs opacity-80 font-medium">
+          {lang === 'tr'
+            ? `Heybeme Seçilen Eserler: ${heybeIds.length} / 10 (Atölyeye taşınacak)`
+            : `Selected in Saddlebag: ${heybeIds.length} / 10 (Carried to Studio)`}
+        </div>
+      </div>
+
+      {/* 10 Yıldız Çini Vitrin Şeridi */}
+      <div className="grid grid-cols-5 sm:grid-cols-10 gap-3">
+        {filteredTiles.map((tile) => {
+          const isSelected = tile.id === selectedTile.id;
+          const isSaved = heybeIds.includes(tile.id);
+          return (
+            <button
+              key={tile.id}
+              onClick={() => handleSelectTile(tile)}
+              className={`group flex flex-col items-center text-center p-2 rounded-lg transition ${
+                isSelected
+                  ? highContrast
+                    ? 'bg-yellow-400/15 ring-1 ring-yellow-400'
+                    : 'bg-white shadow-sm ring-1 ring-stone-300'
+                  : 'opacity-70 hover:opacity-100'
+              }`}
+            >
+              <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
+                <img
+                  src={tile.image}
+                  alt={tile.title[lang]}
+                  className="w-full h-full object-contain transition-transform group-hover:scale-105"
+                />
+                {isSaved && (
+                  <span
+                    className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-600 ring-2 ring-white"
+                    title={lang === 'tr' ? 'Heybemde' : 'In Bag'}
+                  />
+                )}
+              </div>
+              <span className="text-[11px] font-medium leading-tight mt-2 line-clamp-2">
+                {tile.title[lang]}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Ana Katalog Sayfası */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-4 border-t border-stone-300/60">
+        {/* Sol Sütun: Büyük Yıldız Çini Sahnesi */}
+        <div className="md:col-span-6 flex flex-col items-center">
+          <div
+            className={`relative w-full max-w-[460px] aspect-square flex items-center justify-center p-5 rounded-2xl border overflow-hidden ${
+              highContrast
+                ? 'bg-zinc-900 border-yellow-700'
+                : 'bg-[#fcfaf5] border-[#e2dacb]'
+            }`}
+          >
+            <img
+              src={selectedTile.image}
+              alt={selectedTile.title[lang]}
+              className={`w-full h-full object-contain drop-shadow-sm transition-transform duration-500 ${
+                isZoomed ? 'scale-135' : 'scale-100'
+              }`}
+            />
+
+            {!isZoomed &&
+              selectedTile.hotspots.map((spot, idx) => {
+                const isSpotActive = activeHotspot?.id === spot.id;
+                return (
+                  <button
+                    key={spot.id}
+                    onClick={() => setActiveHotspot(spot)}
+                    style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                    title={spot.label[lang]}
+                    className={`-translate-x-1/2 -translate-y-1/2 absolute w-7 h-7 rounded-full text-xs font-bold transition ${
+                      isSpotActive
+                        ? 'bg-amber-700 text-white ring-4 ring-amber-700/25 scale-110'
+                        : 'bg-stone-900/80 text-white hover:bg-teal-800'
+                    }`}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+          </div>
+
+          <div className="flex items-center gap-4 mt-3.5 text-xs opacity-75">
+            <button
+              onClick={() => setIsZoomed(!isZoomed)}
+              className="underline underline-offset-4 hover:opacity-100 font-medium"
+            >
+              {isZoomed
+                ? lang === 'tr'
+                  ? 'Normal Görünüm'
+                  : 'Reset Zoom'
+                : lang === 'tr'
+                ? 'Yakından İncele'
+                : 'Inspect Closely'}
+            </button>
+            <span>•</span>
+            <span>
+              {lang === 'tr' ? 'Detay için numaralara dokunun' : 'Tap numbers for details'}
+            </span>
+          </div>
+        </div>
+
+        {/* Sağ Sütun: Katalog Metni ve Hikâye */}
+        <div className="md:col-span-6 space-y-6">
+          <div>
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-xs uppercase tracking-[0.18em] text-teal-800 font-semibold">
+                {selectedTile.symbolTag[lang]}
+              </span>
+
+              <button
+                onClick={() => toggleHeybe(selectedTile.id)}
+                className={`text-xs font-semibold px-3 py-1 rounded border transition ${
+                  isInHeybe
+                    ? 'bg-amber-700 text-white border-amber-700'
+                    : 'border-stone-400 hover:border-stone-800'
+                }`}
+              >
+                {isInHeybe
+                  ? lang === 'tr'
+                    ? '✓ Heybeme Eklendi'
+                    : '✓ Added to Bag'
+                  : lang === 'tr'
+                  ? '+ Heybeme Ekle'
+                  : '+ Add to Bag'}
+              </button>
+            </div>
+
+            <h2 className="text-4xl font-bold mt-1.5">{selectedTile.title[lang]}</h2>
+            <p className="text-sm opacity-80 leading-relaxed mt-2">
+              {selectedTile.shortDesc[lang]}
+            </p>
+          </div>
+
+          {activeHotspot && (
+            <div
+              className={`py-3.5 px-4 border-l-2 ${
+                highContrast
+                  ? 'border-yellow-400 bg-zinc-900'
+                  : 'border-amber-700 bg-[#efeae0]/70'
+              }`}
+            >
+              <div className="text-xs font-bold uppercase tracking-wider opacity-75 mb-1">
+                {activeHotspot.label[lang]}
+              </div>
+              <p className="text-sm leading-relaxed">{activeHotspot.detail[lang]}</p>
+            </div>
+          )}
+
+          <div className="space-y-2 pt-1">
+            <div className="flex items-center justify-between">
+              <span className="text-xs uppercase tracking-[0.16em] opacity-60 font-semibold">
+                {lang === 'tr' ? 'Yıldızın Anlattığı' : 'Voice of the Star'}
+              </span>
+              {activeAudio ? (
+                <audio controls src={activeAudio} className="h-8" />
+              ) : (
+                <span className="text-xs opacity-50 italic">
+                  {lang === 'tr' ? 'Sesli anlatım hazırlanıyor' : 'Audio narration pending'}
+                </span>
+              )}
+            </div>
+
+            <blockquote className="font-serif text-xl sm:text-2xl italic leading-relaxed opacity-95">
+              “{selectedTile.story[lang]}”
+            </blockquote>
+          </div>
+
+          <div className="pt-4 border-t border-stone-300/70 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 text-xs">
+              <span className="opacity-60">
+                {lang === 'tr' ? 'Pigmentler:' : 'Pigments:'}
+              </span>
+              {selectedTile.dominantColors.map((colorId) => {
+                const mineral = MINERALS_DATA.find((m) => m.id === colorId);
+                if (!mineral) return null;
+                return (
+                  <span key={colorId} className="inline-flex items-center gap-1.5 font-medium">
+                    <span
+                      className="w-2.5 h-2.5 rounded-full"
+                      style={{ backgroundColor: mineral.hex }}
+                    />
+                    {mineral.colorName[lang]}
+                  </span>
+                );
+              })}
+            </div>
+
+            <button
+              onClick={onNextStep}
+              className={`px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider transition ${
+                highContrast
+                  ? 'bg-yellow-400 text-black'
+                  : 'bg-teal-800 text-white hover:bg-teal-900'
+              }`}
+            >
+              {lang === 'tr'
+                ? `Heybemle Atölyeye Geç (${heybeIds.length}) →`
+                : `Enter Studio with Bag (${heybeIds.length}) →`}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
