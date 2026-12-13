@@ -74,7 +74,7 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Ben Kubadabad Sarayı’nın en yüksek duvarından Beyşehir Gölü’nün ufuklarını gözleyen Çift Başlı Kartal’ım! Bir başım doğudan doğan güneşi, diğer başım batıya uzanan yolları kollar; kanatlarımı açtığımda sarayın üzerine sarsılmaz bir huzur gölgesi düşer. Ustalar göğsümün tam ortasına Sultan Alâeddin Keykubad’ın unvanını işlerken, kobalt mavisi fırça darbeleriyle beni devletin koruyucu mührü kıldılar.',
       en: 'I am the Double-Headed Eagle watching the horizons of Lake Beyşehir from the highest wall of Kubadabad Palace! One head guards the rising sun in the East while the other watches the western roads, casting a shadow of peace over the court. Bearing Sultan Alaeddin Keykubad’s title upon my chest in deep cobalt, I stand as the protective seal of the realm.'
     },
-    dominantColors: ['kobalt', 'siyah'],
+    dominantColors: ['kobalt', 'firuze', 'siyah'],
     hotspots: [
       {
         id: 'kartal-yazi',
@@ -152,33 +152,33 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Cennet Kuşu (Tavus)', en: 'Bird of Paradise (Peacock)' },
     symbolTag: { tr: 'Zarafet ve Sonsuzluk', en: 'Elegance and Eternity' },
     shortDesc: {
-      tr: 'Sır altı tekniğinin en zarif fırça işçiliğini sergileyen bu eserde tavus kuşu, saray bahçelerinin dinginliğini ve cennet tasvirini yansıtır. Kuyruk tüylerinin bitkisel kıvrımlara dönüştürülmesi, Selçuklu nakkaşlarının doğayı yıldız çerçevesine nasıl uyarladığının eşsiz bir örneğidir.',
-      en: 'Showcasing the finest underglaze brushwork, this peacock evokes the serenity of palace gardens and paradise imagery. Transforming its tail feathers into vegetal scrolls exemplifies how Seljuk illuminators adapted nature to the star frame.'
+      tr: 'Kobalt mavisi gövdesi ve aşağı doğru iki kol halinde uzanıp uçlarında kıvrılan uzun kuyruğuyla zarafeti yansıtan kuş figürüdür. İki yanından simetrik biçimde yükselen yapraklı dallar ve patlıcan moru yuvarlak meyveler, Selçuklu saray bahçelerinin dinginliğini yıldız çerçevesine taşır.',
+      en: 'A graceful cobalt-blue bird distinguished by its twin long tail feathers curling at the tips. Framed symmetrically by leafy branches bearing aubergine-purple fruit globes, it brings the serenity of Seljuk palace gardens into the eight-pointed star.'
     },
     story: {
-      tr: 'Beyşehir Gölü’nün sabah rüzgârı saray pencerelerinden içeri süzüldüğünde, firuze ve kobalt mavisi tüylerimdeki parıltılar suyun üzerindeki ışık oyunlarına karışırdı. Selçuklu ustaları beni sonsuz güzelliğin ve cennet bahçelerinin habercisi olarak yıldızların kalbine işledi. Yüzyıllardır Karatay Medresesi’nin sessizliğinde, bana bakan her göze iyiliğin ve zarafetin ölümsüz olduğunu fısıldarım.',
-      en: 'When the morning breeze of Lake Beyşehir drifted through palace windows, the glints in my turquoise and cobalt feathers mingled with ripples of sunlight on the water. Seljuk masters carved me into the heart of stars as a herald of eternal beauty, whispering across the centuries that grace endures forever.'
+      tr: 'Beyşehir Gölü’nün sabah rüzgârı saray pencerelerinden içeri süzüldüğünde, kobalt mavisi tüylerim ve iki yanımdaki meyveli bahar dalları suyun üzerindeki ışık oyunlarına karışırdı. Selçuklu ustaları beni zarafetin ve cennet bahçelerinin habercisi olarak yıldızın tam kalbine işledi; kıvrımlı kuyruğumla yüzyıllardır güzelliğin ölümsüzlüğünü fısıldarım.',
+      en: 'When the morning breeze of Lake Beyşehir drifted through palace windows, my cobalt-blue plumage and flanking fruited branches mingled with sunlight on the water. Set at the heart of the star by Seljuk masters, my curling twin tail whispers across the centuries that grace endures.'
     },
-    dominantColors: ['firuze', 'kobalt'],
+    dominantColors: ['kobalt', 'patlican-moru', 'siyah'],
     hotspots: [
       {
         id: 'tavus-kuyruk',
-        x: 64,
-        y: 56,
-        label: { tr: 'Göz Desenli Kuyruk Tüyleri', en: 'Eye-Patterned Tail Feathers' },
+        x: 47,
+        y: 78,
+        label: { tr: 'Kıvrımlı Uzun Kuyruk Tüyleri', en: 'Curving Twin Tail Feathers' },
         detail: {
-          tr: 'Kuyruk üzerindeki dairesel motifler her şeyi gören bilgeliği ve sonsuz yaşam döngüsünü simgeler.',
-          en: 'Circular eye motifs on the tail feathers symbolize all-seeing wisdom and eternal life.'
+          tr: 'İki kol halinde aşağı uzanıp uçlarında zarifçe kıvrılan kobalt mavisi kuyruk, sekiz köşeli yıldızın alt ucuna kusursuz bir ritimle oturur.',
+          en: 'Two long cobalt tail plumes curving gracefully at the tips fit the lower point of the eight-pointed star with rhythmic precision.'
         }
       },
       {
-        id: 'tavus-sorguc',
-        x: 38,
-        y: 28,
-        label: { tr: 'Baş Sorgucu ve Zarif Duruş', en: 'Head Crest & Graceful Posture' },
+        id: 'tavus-dallar',
+        x: 27,
+        y: 48,
+        label: { tr: 'Meyveli Simetrik Bahar Dalları', en: 'Symmetrical Fruited Branches' },
         detail: {
-          tr: 'Başındaki üçlü sorguç, saray bahçelerindeki soyluluğu ve barışı temsil eder.',
-          en: 'The triple crest on its head represents nobility and peace in royal palace gardens.'
+          tr: 'Kuşu iki yandan çevreleyen yapraklı dallar ve patlıcan moru yuvarlak meyveler, saray bahçelerindeki bereketi ve huzuru simgeler.',
+          en: 'Leafy branches and aubergine-purple fruit motifs framing both sides of the bird symbolize the abundance and peace of palace gardens.'
         }
       }
     ],
@@ -200,17 +200,17 @@ export const TILES_DATA: TileItem[] = [
       },
       {
         question: {
-          tr: 'Bu çinide en baskın görülen iki geleneksel renk hangisidir?',
-          en: 'Which two traditional colors are most prominent in this tile?'
+          tr: 'Bu çinide figür ve meyve motiflerinde öne çıkan iki geleneksel renk hangisidir?',
+          en: 'Which two traditional colors stand out in the bird and fruit motifs of this tile?'
         },
         options: {
-          tr: ['Firuze ve kobalt mavisi', 'Sarı ve turuncu', 'Kırmızı ve pembe'],
-          en: ['Turquoise and cobalt blue', 'Yellow and orange', 'Red and pink']
+          tr: ['Kobalt mavisi ve patlıcan moru', 'Sarı ve turuncu', 'Kırmızı ve pembe'],
+          en: ['Cobalt blue and aubergine purple', 'Yellow and orange', 'Red and pink']
         },
         correctIndex: 0,
         hint: {
-          tr: 'Hikâyede tüylerinin renginden söz ediyordu.',
-          en: 'The story mentioned the colors of its feathers.'
+          tr: 'Kuşun gövde rengi ile yan dallardaki yuvarlak meyvelerin rengine bak.',
+          en: 'Look at the color of the bird’s body and the round fruits on the branches.'
         }
       },
       {
@@ -237,33 +237,33 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Tasmalı Pars', en: 'Collared Leopard' },
     symbolTag: { tr: 'Asalet ve Sadakat', en: 'Nobility and Loyalty' },
     shortDesc: {
-      tr: 'Boynundaki süslü tasmasıyla Selçuklu saraylarındaki av kültürünü ve hükümdara bağlılığı anlatan nadir figürdür. Manganez oksitle elde edilen patlıcan moru benek işçiliği ve sırtına doğru kıvrılan kuyruğu, esere hem asalet hem de ritmik bir hareket kazandırır.',
-      en: 'A rare figure depicting Seljuk palace hunting culture and loyalty to the ruler with its ornate collar. Manganese-purple spot detailing and the tail arching over its back lend both nobility and rhythmic motion.'
+      tr: 'Boynundaki geniş patlıcan moru tasmasıyla Selçuklu saraylarındaki av kültürünü ve hükümdara bağlılığı anlatan nadir figürdür. Derin kobalt mavisi gövdesi, arka bacağının ardından kıvrılan kuyruğu ve zemini saran ince rumi dalları esere hem asalet hem de ritmik bir denge kazandırır.',
+      en: 'A rare figure depicting Seljuk palace hunting culture and loyalty to the ruler with its broad aubergine-purple collar. Its deep cobalt body, tail curving behind the hind leg, and delicate rumi background scrolls lend both nobility and rhythmic balance.'
     },
     story: {
-      tr: 'Toros Dağları’nın sarp kayalıklarından gelip sarayın çevik ve asil avcısı Tasmalı Pars oldum! Boynumdaki altın işlemeli tasma bir esaret değil; vahşi gücümün bilgelik ve sadakatle dizginlendiğini gösterir. Sultanın av törenlerinde en önde yürür, fırça beneklerimdeki patlıcan moru ışıltıyla saray duvarlarında asaleti temsil ederim.',
-      en: 'Coming from the rugged cliffs of the Taurus Mountains, I became the agile and noble Collared Leopard of the palace! The ornate collar around my neck is no chain, but proof that wild strength is elevated by wisdom and loyalty in the Sultan’s royal hunts.'
+      tr: 'Toros Dağları’nın sarp kayalıklarından gelip sarayın çevik ve asil avcısı Tasmalı Pars oldum! Boynumdaki geniş patlıcan moru tasma bir esaret değil; vahşi gücümün bilgelik ve sadakatle dizginlendiğini gösterir. Sultanın av törenlerinde en önde yürür, kobalt mavisi silüetim ve etrafımı saran rumi kıvrımlarla saray duvarlarında asaleti temsil ederim.',
+      en: 'Coming from the rugged cliffs of the Taurus Mountains, I became the agile and noble Collared Leopard of the palace! The broad aubergine-purple collar around my neck is no chain, but proof that wild strength is elevated by wisdom and loyalty in the Sultan’s royal hunts.'
     },
-    dominantColors: ['patlican-moru', 'siyah'],
+    dominantColors: ['kobalt', 'patlican-moru', 'siyah'],
     hotspots: [
       {
         id: 'pars-tasma',
         x: 38,
         y: 38,
-        label: { tr: 'Boyundaki Saray Tasması', en: 'Royal Palace Collar' },
+        label: { tr: 'Patlıcan Moru Saray Tasması', en: 'Aubergine-Purple Palace Collar' },
         detail: {
-          tr: 'Bu tasma, parsın vahşi doğadan alınıp sultanın özel av maiyetinde eğitildiğini gösterir.',
-          en: 'This collar indicates the leopard was trained for the Sultan’s royal hunting retinue.'
+          tr: 'Manganez oksitle elde edilen bu geniş patlıcan moru tasma, parsın vahşi doğadan alınıp sultanın özel av maiyetinde eğitildiğini gösterir.',
+          en: 'This broad manganese-purple collar indicates the leopard was trained for the Sultan’s royal hunting retinue.'
         }
       },
       {
-        id: 'pars-benek',
-        x: 56,
-        y: 52,
-        label: { tr: 'Manganez Moru Benek İşçiliği', en: 'Manganese Purple Spot Work' },
+        id: 'pars-kuyruk',
+        x: 68,
+        y: 72,
+        label: { tr: 'Kıvrılan Kuyruk ve Rumi Zemin', en: 'Curving Tail & Rumi Scrolls' },
         detail: {
-          tr: 'Çini ustası kürk dokusunu vermek için fırça darbelerini ritmik benekler halinde uygulamıştır.',
-          en: 'The artisan applied rhythmic brush dots to convey the texture of the leopard’s coat.'
+          tr: 'Arka bacakların arasından aşağı doğru kıvrılan kuyruk ile zemini dolduran ince siyah yaprak kıvrımları yıldız formunu dengeler.',
+          en: 'The tail curving down behind the hind legs and fine black leafy scrolls balance the geometry of the star frame.'
         }
       }
     ],
@@ -322,33 +322,33 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Hayat Ağacı', en: 'Tree of Life' },
     symbolTag: { tr: 'Bereket ve Yaşam Döngüsü', en: 'Abundance and Cycle of Life' },
     shortDesc: {
-      tr: 'Kökleriyle toprağa, dallarıyla gökyüzüne uzanan; doğaya saygıyı, evrensel düzeni ve bereketi simgeleyen köklü Türk-İslam motifidir. Eksensel simetriyle işlenen dalları ve yaprak kıvrımları, kainattaki uyumu sekiz köşeli yıldız içinde özetler.',
-      en: 'Reaching to the earth with its roots and the sky with its branches, this core Turkic-Islamic motif symbolizes nature, cosmic order, and abundance. Axially symmetrical boughs summarize universal harmony within the eight-pointed star.'
+      tr: 'Merkezden yükselip tepesinde kobalt mavisi bir kadehten açılan iri palmet tacıyla taçlanan Hayat Ağacı, iki yanında karşılıklı duran kobalt mavisi kuşlarla mutlak simetri içinde işlenmiştir. Yapraklı dalları ve koyu meyve tomurcuklarıyla doğaya saygıyı, bereketi ve evrensel düzeni özetler.',
+      en: 'Rising along the central axis to a bold palmette crown emerging from a cobalt-blue chalice, this Tree of Life is flanked in strict symmetry by twin facing cobalt-blue birds. Its leafy sprigs and dark fruit buds celebrate abundance and cosmic order.'
     },
     story: {
-      tr: 'Köklerim toprağın derinliklerine, dallarım ise gökyüzündeki yıldızlara uzanır. Dallarıma konan kuşlarla birlikte yer ile gök arasındaki dengeyi, bereketi ve yaşamın hiç kesilmeyen döngüsünü anlatırım. Kubadabad ustaları yapraklarımı firuze ve kobaltla işlerken, insanın doğayla uyum içinde yaşadığında çoğalıp güzelleşeceğini müjdelediler.',
-      en: 'My roots reach deep into the earth and my branches stretch to the stars. Together with the birds perching on my boughs, I tell of balance between earth and sky, abundance, and the unbroken cycle of life.'
+      tr: 'Köklerim yıldızın alt ucundan filizlenir, yapraklı dallarım ve koyu meyve tomurcuklarımla göğe yükselerek tepedeki iri palmet çiçeğinde açılırım. İki yanımda karşılıklı nöbet tutan kobalt mavisi kuşlarla birlikte yer ile gök arasındaki dengeyi, bereketi ve yaşamın hiç kesilmeyen döngüsünü anlatırım.',
+      en: 'Sprouting from the lower point of the star, my leafy sprigs and dark fruit buds rise toward a bold palmette crown at the summit. Flanked by twin cobalt-blue guardian birds, I tell of balance between earth and sky, abundance, and the unbroken cycle of life.'
     },
-    dominantColors: ['firuze', 'kobalt'],
+    dominantColors: ['kobalt', 'siyah', 'patlican-moru'],
     hotspots: [
       {
-        id: 'agac-simetri',
+        id: 'agac-tac',
         x: 50,
-        y: 44,
-        label: { tr: 'Eksenel Simetri ve Dallar', en: 'Axial Symmetry & Branches' },
+        y: 24,
+        label: { tr: 'Palmet Tacı ve Kobalt Kadeh', en: 'Palmette Crown & Cobalt Chalice' },
         detail: {
-          tr: 'Sağ ve sol dalların kusursuz dengesi, evrendeki düzeni ve doğa uyumunu temsil eder.',
-          en: 'The balanced left and right branches represent cosmic order and harmony in nature.'
+          tr: 'Ağacın zirvesinde kobalt mavisi kadehten açılan iri siyah palmet çiçeği, gökyüzüne uzanan yaşam enerjisini ve bereketi simgeler.',
+          en: 'The bold black palmette blooming from a cobalt chalice at the summit symbolizes skyward vitality and abundance.'
         }
       },
       {
-        id: 'agac-kok',
-        x: 50,
-        y: 72,
-        label: { tr: 'Toprağa Tutunan Kökler', en: 'Earthbound Roots' },
+        id: 'agac-kuslar',
+        x: 26,
+        y: 52,
+        label: { tr: 'Ağacı Bekleyen İkiz Kuşlar', en: 'Symmetrical Guardian Birds' },
         detail: {
-          tr: 'Ağacın tabanındaki kıvrımlar, yaşamın toprağın bereketinden beslendiğini vurgular.',
-          en: 'Scrolls at the base emphasize that all life draws nourishment from the earth.'
+          tr: 'Hayat ağacının iki yanına ayna simetrisiyle yerleştirilen uzun kuyruklu kobalt mavisi kuşlar, doğadaki uyumu ve cennet bahçelerinin koruyuculuğunu temsil eder.',
+          en: 'Mirrored long-tailed cobalt-blue birds flanking the tree symbolize natural harmony and guardianship of paradise gardens.'
         }
       }
     ],
@@ -414,11 +414,11 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Orta Asya bozkırlarından Anadolu yaylalarına uzanan yolculukta rüzgârı yelelerimde taşıyan Koşan At’ım! Nakkaş beni sekiz köşeli yıldızın içine yerleştirirken durgun bir heykel gibi değil, rüzgârla yarışan bir adımın tam ortasında yakaladı. Bakışlarımdaki canlılık, Anadolu’nun bitmeyen enerjisidir.',
       en: 'From the steppes of Central Asia to the plateaus of Anatolia, I am the Galloping Horse carrying the wind in my mane! Captured mid-stride racing the wind, I bring the freedom of the steppes and swiftness to the palace walls.'
     },
-    dominantColors: ['kobalt', 'firuze'],
+    dominantColors: ['kobalt', 'siyah', 'patlican-moru'],
     hotspots: [
       {
         id: 'at-bacak',
-        x: 42,
+        x: 34,
         y: 66,
         label: { tr: 'Dörtnala Hareket Duruşu', en: 'Galloping Leg Posture' },
         detail: {
@@ -428,12 +428,12 @@ export const TILES_DATA: TileItem[] = [
       },
       {
         id: 'at-yele',
-        x: 40,
-        y: 34,
-        label: { tr: 'Rüzgârda Savrulan Yele', en: 'Windblown Mane' },
+        x: 47,
+        y: 38,
+        label: { tr: 'Taramalı Yele ve Başlık Çizgileri', en: 'Hatched Mane & Bridle Lines' },
         detail: {
-          tr: 'Kobalt mavisi kontürlerle çizilen yele hatları, Selçuklu çizgi ustalığının en zarif örneklerindendir.',
-          en: 'Cobalt outlines along the mane showcase the fluidity of Seljuk brushwork.'
+          tr: 'Boyun boyunca uzanan ritmik yele taramaları ve başlık detayları, Selçuklu çizgi ustalığının en zarif örneklerindendir.',
+          en: 'Rhythmic hatched strokes along the mane and bridle showcase the precision of Seljuk brushwork.'
         }
       }
     ],
@@ -499,26 +499,26 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Ben gökyüzünün masalsı yolcusu Harpi, etrafımdakiler ise Beyşehir Gölü’nün bereketli balıkları! Sarayımız göl kıyısında kurulduğu için suyun bolluğu ile göğün bilgeliği benim yıldızımda buluştu. Ay yüzlü tebessümümle, doğanın cömertliğine duyulan şükrü yüzyıllar ötesine taşırım.',
       en: 'I am the mythical Harpy of the sky, surrounded by the abundant fishes of Lake Beyşehir! Because our palace stood beside the lake, water’s bounty and sky’s wisdom meet within my star, carrying gratitude across the centuries.'
     },
-    dominantColors: ['firuze', 'patlican-moru'],
+    dominantColors: ['kobalt', 'siyah'],
     hotspots: [
       {
         id: 'harpi-balik',
-        x: 68,
-        y: 62,
+        x: 25,
+        y: 39,
         label: { tr: 'Beyşehir Gölü Balıkları', en: 'Fishes of Lake Beyşehir' },
         detail: {
-          tr: 'Figürün etrafını saran balıklar, sarayın hemen önündeki Beyşehir Gölü’nün bolluğunu ve su yaşamını yansıtır.',
-          en: 'Surrounding fishes reflect the abundance of Lake Beyşehir right beside the palace.'
+          tr: 'Figürün sol üstünde ve sağ altında kıvrılan iki büyük balık, sarayın hemen önündeki Beyşehir Gölü’nün bolluğunu ve su yaşamını yansıtır.',
+          en: 'Two large fishes curving at the upper left and lower right reflect the abundance of Lake Beyşehir right beside the palace.'
         }
       },
       {
         id: 'harpi-yuz',
-        x: 42,
-        y: 34,
+        x: 49,
+        y: 26,
         label: { tr: 'Ay Yüzlü Selçuklu Portresi', en: 'Moon-Faced Seljuk Portrait' },
         detail: {
-          tr: 'Dolgun yanaklar ve badem gözler, 13. yüzyıl Selçuklu insan tasvirinin karakteristik güzellik anlayışıdır.',
-          en: 'Full cheeks and almond eyes represent the classic 13th-century Seljuk beauty ideal.'
+          tr: 'Dolgun yanaklar, badem gözler ve başındaki taç, 13. yüzyıl Selçuklu insan tasvirinin karakteristik güzellik anlayışıdır.',
+          en: 'Full cheeks, almond eyes, and a crowned head represent the classic 13th-century Seljuk beauty ideal.'
         }
       }
     ],
@@ -571,86 +571,86 @@ export const TILES_DATA: TileItem[] = [
     ]
   },
   {
-    id: 'yaban-esegi',
-    image: '/images/tiles/yaban-esegi.png',
-    category: 'doga',
-    title: { tr: 'Yaban Eşeği (Gür)', en: 'Wild Ass (Onager)' },
-    symbolTag: { tr: 'Dayanıklılık ve Uyum', en: 'Endurance and Harmony' },
+    id: 'insan-yuzlu-gunes',
+    image: '/images/tiles/insan-yuzlu-gunes.png',
+    category: 'mitoloji',
+    title: { tr: 'İnsan Yüzlü Güneş', en: 'Human-Faced Sun' },
+    symbolTag: { tr: 'Işık ve Evrensel Düzen', en: 'Light and Cosmic Order' },
     shortDesc: {
-      tr: 'Anadolu faunasının doğal yaşamını ve zorlu bozkır koşullarına dayanıklılığı simgeleyen eserdir. Uzun kulakları ve tetikte duruşu, Selçuklu sanatçılarının doğadaki gerçek canlıları sevgi ve merakla gözlemlediğini gösterir.',
-      en: 'An artifact symbolizing Anatolian wildlife and resilience on the open steppe. Elongated ears and an alert stance reveal the affectionate curiosity with which Seljuk artists observed real nature.'
+      tr: 'Sekiz köşeli yıldızın tam merkezine yerleştirilen güneş kursu içinde badem gözlü, yanakları benekli ve kıvrık zülüflü "Ay Yüzlü" Selçuklu portresi yer alır. Dilimli halesi ve yıldız uçlarına doğru uzanan çiftli ışın demetleriyle göksel aydınlığı, yaşam enerjisini ve kozmik düzeni simgeler.',
+      en: 'Set at the heart of the eight-pointed star, this solar disc frames a classic almond-eyed, cheek-freckled "Moon-Faced" Seljuk portrait with curling side locks. Its scalloped halo and paired radiating rays symbolize celestial light, vitality, and cosmic order.'
     },
     story: {
-      tr: 'Ne saray armasıydım ne de masal kahramanı; ben Anadolu’nun sarp tepelerinde ve geniş ovalarında özgürce koşan Yaban Eşeği’yim! Selçuklu sanatçıları doğadaki her canlının evrenin uyumunda bir yeri olduğuna inandığı için beni de sarayın en güzel yıldızlarından birine resmetti.',
-      en: 'Neither royal crest nor mythical hero, I am the Wild Ass roaming freely across Anatolia’s hills and plains! Because Seljuk artists valued every living creature in cosmic harmony, they painted me onto a palace star.'
+      tr: 'Ben Kubadabad Sarayı’nın duvarlarından etrafa ışık ve sıcaklık saçan İnsan Yüzlü Güneş’im! Selçuklu nakkaşları güneşi yalnızca gökteki bir ateş küresi değil, hayata nefes veren dingin bir yüz olarak düşledi. Badem gözlerim, yanaklarımdaki üçlü benekler ve sekiz yöne uzanan ışınlarımla saraya aydınlık ve düzen taşırım.',
+      en: 'I am the Human-Faced Sun radiating light and warmth from the walls of Kubadabad Palace! Seljuk artists envisioned the sun not merely as a celestial orb, but as a serene, life-giving face whose rays carry clarity and cosmic order across the palace.'
     },
-    dominantColors: ['kobalt', 'siyah'],
+    dominantColors: ['siyah', 'kobalt', 'firuze'],
     hotspots: [
       {
-        id: 'esek-kulak',
-        x: 38,
-        y: 28,
-        label: { tr: 'Uzun Kulaklar ve Dikkatli Bakış', en: 'Long Ears & Alert Gaze' },
+        id: 'gunes-yuz',
+        x: 50,
+        y: 49,
+        label: { tr: 'Ay Yüzlü Güneş Portresi', en: 'Moon-Faced Solar Portrait' },
         detail: {
-          tr: 'Sanatçı, hayvanın doğadaki çevik ve tetikte karakterini uzun kulak çizgileriyle belirginleştirmiştir.',
-          en: 'The artist accentuated the animal’s alert wild character through elongated ear contours.'
+          tr: 'Düz kaşlar, badem gözler, yanaklardaki üçlü benekler ve yüzü çerçeveleyen kıvrımlı zülüfler, 13. yüzyıl Selçuklu güzellik idealini yansıtır.',
+          en: 'Straight brows, almond eyes, three-dot cheek marks, and curling side locks reflect the classic 13th-century Seljuk beauty ideal.'
         }
       },
       {
-        id: 'esek-bitki',
-        x: 64,
-        y: 44,
-        label: { tr: 'Rumi Bitkisel Kıvrımlar', en: 'Rumi Floral Scrolls' },
+        id: 'gunes-isin',
+        x: 50,
+        y: 20,
+        label: { tr: 'Dilimli Hale ve Çiftli Işınlar', en: 'Scalloped Halo & Paired Rays' },
         detail: {
-          tr: 'Boşlukları dolduran kıvrımlı yapraklar, figürün Anadolu bozkırındaki doğal yaşam alanını simgeler.',
-          en: 'Curving leaves filling the background represent its natural Anatolian steppe habitat.'
+          tr: 'Güneş kursunu saran dilimli çerçeve ve çevresinden yıldızın sekiz köşesine uzanan çiftli ışın çizgileri, ışığın evrene yayılışını anlatır.',
+          en: 'The scalloped ring around the solar disc and paired rays shooting toward the eight star points express light radiating through the cosmos.'
         }
       }
     ],
     quiz: [
       {
         question: {
-          tr: 'Yaban Eşeği gibi yaban hayvanlarının saray çinilerinde yer alması neyi gösterir?',
-          en: 'What does featuring wild animals like the Wild Ass on palace tiles show?'
+          tr: 'İnsan Yüzlü Güneş çinisindeki yüz tasviri hangi Selçuklu sanat üslubuna örnektir?',
+          en: 'Which Seljuk artistic style is exemplified by the face on the Human-Faced Sun tile?'
         },
         options: {
-          tr: ['Selçuklu sanatının doğaya ve canlılara verdiği önemi', 'Sadece hayali varlıkların çizildiğini', 'Hayvanat bahçesi kurulduğunu'],
-          en: ['The value Seljuk art placed on nature and wildlife', 'Only imaginary creatures were drawn', 'A zoo was established']
+          tr: ['Badem gözlü, dolgun yanaklı "Ay Yüzlü" üslup', 'Soyut kübist portre', 'Keskin profilli heykel üslubu'],
+          en: ['Almond-eyed, full-cheeked "Moon-Faced" style', 'Abstract cubist portrait', 'Sharp profile sculpture style']
         },
         correctIndex: 0,
         hint: {
-          tr: 'Doğadaki gerçek canlıların gözlemlenip sanata aktarılmasını düşün.',
-          en: 'Think about observing real Anatolian wildlife and turning it into art.'
+          tr: 'Yüzün yuvarlaklığına, badem gözlerine ve yanaklarındaki beneklere bak.',
+          en: 'Look at the round face, almond eyes, and delicate cheek dots.'
         }
       },
       {
         question: {
-          tr: 'Bu figür hangi tematik galeride yer almaktadır?',
-          en: 'In which thematic gallery is this figure placed?'
+          tr: 'Güneş kursunun çevresinden yıldız köşelerine uzanan çiftli çizgiler neyi betimler?',
+          en: 'What do the paired lines extending from the solar disc toward the star points depict?'
         },
         options: {
-          tr: ['Anadolu Doğası ve Bereket', 'Saray ve Kudret', 'Mitoloji'],
-          en: ['Anatolian Nature and Abundance', 'Palace and Power', 'Mythology']
+          tr: ['Güneş ışınlarını ve aydınlığı', 'Deniz dalgalarını', 'Dağ zirvelerini'],
+          en: ['Sun rays and radiance', 'Sea waves', 'Mountain peaks']
         },
         correctIndex: 0,
         hint: {
-          tr: 'Doğada yaşayan gerçek bir Anadolu hayvanıdır.',
-          en: 'It is a real animal living in Anatolian nature.'
+          tr: 'Eserin adındaki gök cisminin etrafa yaydığı şeyi düşün.',
+          en: 'Think about what the celestial body in the artwork’s name radiates.'
         }
       },
       {
         question: {
-          tr: 'Kubadabad çinileri kaç köşeli yıldız formundadır?',
-          en: 'How many points do the Kubadabad star tiles have?'
+          tr: 'İnsan Yüzlü Güneş motifi Selçuklu saray kültüründe neyi simgeler?',
+          en: 'What does the Human-Faced Sun motif symbolize in Seljuk palace culture?'
         },
         options: {
-          tr: ['8 köşeli', '5 köşeli', '6 köşeli'],
-          en: ['8-pointed', '5-pointed', '6-pointed']
+          tr: ['Işık, yaşam enerjisi ve evrensel düzeni', 'Kış uykusunu', 'Gizli haritaları'],
+          en: ['Light, vitality, and cosmic order', 'Winter hibernation', 'Secret maps']
         },
         correctIndex: 0,
         hint: {
-          tr: 'Selçuklu yıldızının klasik köşe sayısını say.',
-          en: 'Count the classic points of a Seljuk star.'
+          tr: 'Güneşin doğaya ve yaşama kattığı temel anlamı hatırla.',
+          en: 'Recall the essential meaning the sun brings to nature and life.'
         }
       }
     ]
@@ -662,33 +662,33 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Av Köpeği (Tazı)', en: 'Hunting Hound' },
     symbolTag: { tr: 'Sadakat ve Dikkat', en: 'Loyalty and Vigilance' },
     shortDesc: {
-      tr: 'İnce gövdesi ve tetikte duruşuyla dostluğu, iz sürmeyi ve koruyuculuğu anlatan çinidir. Çevresini saran bitkisel kıvrımlar ve yukarı kıvrılan kuyruk dengesi, Beyşehir ormanlarındaki sürek avlarının canlı atmosferini yansıtır.',
-      en: 'A tile depicting friendship, tracking, and vigilance with its slender body and alert stance. Surrounding floral scrolls and an upward-curling tail evoke the lively atmosphere of royal hunts in the Beyşehir woods.'
+      tr: 'İnce kobalt mavisi gövdesi, başını geriye çeviren dikkatli bakışı ve üst köşeye doğru S kıvrımıyla yükselen kuyruğuyla dostluğu, iz sürmeyi ve koruyuculuğu anlatan çinidir. Çevresini saran koyu rumi kıvrımlar ve mavi yıldız çerçevesi, Beyşehir ormanlarındaki sürek avlarının canlı atmosferini yansıtır.',
+      en: 'A tile depicting friendship, tracking, and vigilance through its slender cobalt-blue body, alert backward glance, and S-curved tail rising to the top point. Surrounding dark rumi scrolls and a blue star border evoke royal hunts in the Beyşehir woods.'
     },
     story: {
-      tr: 'Beyşehir Gölü kıyısındaki ormanlarda sürek avı başladığında keskin gözlerimle kafileye yol gösteren Av Köpeği’yim! Sultanın av gezilerinde sadık bir yol arkadaşıydım; çini ustası beni tetikte duruşum ve etrafımı saran bahar dallarıyla ölümsüzleştirerek dostluğun sembolü kıldı.',
-      en: 'When royal hunts began in the woods along Lake Beyşehir, I was the sharp-eyed Hunting Hound leading the retinue! Immortalized in an alert stance framed by spring vines, I stand as a lasting symbol of loyalty and vigilance.'
+      tr: 'Beyşehir Gölü kıyısındaki ormanlarda sürek avı başladığında keskin gözlerimle kafileye yol gösteren Av Köpeği’yim! Başımı geriye çevirip dik kulaklarımla her sesi dinler, yıldızın üst ucuna uzanan kıvrımlı kuyruğumla sultanın av gezilerinde sadık bir yol arkadaşı olduğumu gösteririm.',
+      en: 'When royal hunts began in the woods along Lake Beyşehir, I was the sharp-eyed Hunting Hound leading the retinue! Looking back with pointed ears alert and my curved tail sweeping to the star’s crown, I stand as a lasting symbol of loyalty and vigilance.'
     },
-    dominantColors: ['patlican-moru', 'firuze'],
+    dominantColors: ['kobalt', 'siyah'],
     hotspots: [
       {
         id: 'kopek-govde',
-        x: 52,
-        y: 50,
-        label: { tr: 'İnce ve Çevik Tazı Formu', en: 'Slender & Agile Hound Form' },
+        x: 42,
+        y: 30,
+        label: { tr: 'Geriye Bakan Baş ve Dik Kulaklar', en: 'Backward Gaze & Pointed Ears' },
         detail: {
-          tr: 'Kavisli bel yapısı, tazının hızını ve av sırasındaki atik hareket kabiliyetini yansıtır.',
-          en: 'The arched torso captures the hound’s speed and agility during royal hunts.'
+          tr: 'Başını arkaya çevirmiş duruşu ve uzun dik kulakları, av köpeğinin tetikte bekleyişini ve keskin dikkatini vurgular.',
+          en: 'Its backward-turned head and long pointed ears emphasize alert watchfulness and keen focus.'
         }
       },
       {
         id: 'kopek-kuyruk',
-        x: 70,
-        y: 42,
-        label: { tr: 'Kıvrımlı Kuyruk Dengesi', en: 'Curled Tail Balance' },
+        x: 64,
+        y: 28,
+        label: { tr: 'Tepeye Uzanan S Kıvrımlı Kuyruk', en: 'S-Curved Tail to the Crown' },
         detail: {
-          tr: 'Yukarı doğru kıvrılan kuyruk, 8 köşeli yıldızın geometrik boşluğunu estetik biçimde tamamlar.',
-          en: 'The upward-curling tail aesthetically balances the geometry of the 8-pointed star.'
+          tr: 'Sırtın üzerinden yukarı doğru zarif bir S yayı çizerek yükselen kuyruk, 8 köşeli yıldızın üst köşesini estetik biçimde doldurur.',
+          en: 'The tail sweeping upward in a graceful S-curve aesthetically fills the upper point of the 8-pointed star.'
         }
       }
     ],
@@ -747,28 +747,28 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Kanatlı Sfenks', en: 'Winged Sphinx' },
     symbolTag: { tr: 'Bilgelik ve Gizem', en: 'Wisdom and Mystery' },
     shortDesc: {
-      tr: 'İnsan başlı, aslan gövdeli ve kanatlı yapısıyla aklı ve fiziksel gücü birleştiren koruyucu mitolojik figürdür. Orta Asya ve Ön Asya sanat geleneklerinin Anadolu Selçuklu potasındaki sentezini temsil eder.',
-      en: 'A protective mythical figure uniting intellect and physical strength with a human head, lion body, and wings. It represents the synthesis of Central and Western Asian art traditions in Anatolian Seljuk culture.'
+      tr: 'İnsan başlı, kobalt ve siyah benekli aslan gövdeli ve tepeye yükselen kıvrımlı kanatlı yapısıyla aklı ve fiziksel gücü birleştiren koruyucu mitolojik figürdür. Orta Asya ve Ön Asya sanat geleneklerinin Anadolu Selçuklu potasındaki sentezini temsil eder.',
+      en: 'A protective mythical figure uniting intellect and physical strength with a human head, cobalt-and-black spotted lion body, and tall curved wing. It represents the synthesis of Central and Western Asian art traditions in Anatolian Seljuk culture.'
     },
     story: {
-      tr: 'İnsan başımla düşünen aklı ve bilgeliği, aslan gövdemle sarsılmaz cesareti, kanatlarımla ise göksel özgürlüğü tek bedende birleştiririm. Kubadabad’ın kemerli duvarlarında nöbet tutarken, içeri adım atan herkese akıl ile güç birleştiğinde kötülüklerin barınamayacağını hatırlatan gizemli bir bekçiyim.',
-      en: 'I unite human intellect and wisdom, the lion’s courage, and celestial wings within one form. Standing watch on Kubadabad’s arched walls, I remind every guest that where wisdom meets strength, no harm can endure.'
+      tr: 'İnsan başımla düşünen aklı ve bilgeliği, benekli aslan gövdemle sarsılmaz cesareti, yıldızın tepesine uzanan kanadım ve kobalt mavisi kıvrık kuyruğumla ise göksel koruyuculuğu tek bedende birleştiririm. Kubadabad’ın duvarlarında nöbet tutarken akıl ile güç birleştiğinde kötülüklerin barınamayacağını hatırlatırım.',
+      en: 'I unite human intellect and wisdom, a spotted lion’s courage, a soaring wing, and a curling cobalt tail within one form. Standing watch on Kubadabad’s walls, I remind every guest that where wisdom meets strength, no harm can endure.'
     },
-    dominantColors: ['firuze', 'siyah'],
+    dominantColors: ['kobalt', 'siyah'],
     hotspots: [
       {
         id: 'sfenks-kanat',
-        x: 56,
-        y: 44,
-        label: { tr: 'Gövdeden Yükselen Kanatlar', en: 'Wings Rising from the Torso' },
+        x: 47,
+        y: 34,
+        label: { tr: 'Tepeye Yükselen Kanat ve Kıvrık Kuyruk', en: 'Soaring Wing & Spiral Cobalt Tail' },
         detail: {
-          tr: 'Aslan gövdesine eklenen kanatlar, bu varlığın göksel koruyucu niteliğini ve sınır tanımaz gücünü anlatır.',
-          en: 'Wings added to the lion body denote its celestial guardianship and boundless strength.'
+          tr: 'Gövdeden yıldızın üst köşesine yükselen siyah kanat ve sağ üstte halka çizen kobalt mavisi kuyruk, varlığın göksel koruyucu niteliğini vurgular.',
+          en: 'The tall black wing rising to the top star point and the curling cobalt tail highlight its celestial guardianship.'
         }
       },
       {
         id: 'sfenks-bas',
-        x: 36,
+        x: 31,
         y: 32,
         label: { tr: 'Bilgelik Simgesi İnsan Başı', en: 'Human Head of Wisdom' },
         detail: {
@@ -832,33 +832,33 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Taçlı Harpi', en: 'Crowned Harpy' },
     symbolTag: { tr: 'Hükümdarlık ve Zarafet', en: 'Sovereignty and Grace' },
     shortDesc: {
-      tr: 'Başındaki üç dilimli Selçuklu tacıyla saray soyluluğunu ve sanatsal inceliği temsil eden yıldız çinidir. Kobalt mavisi ve patlıcan morunun dengeli uyumu, figüre hem masalsı bir hafiflik hem de aristokrat bir saygınlık kazandırır.',
-      en: 'A star tile representing royal nobility and artistic refinement with its three-lobed Seljuk crown. Balanced cobalt blue and aubergine glazes give the figure both mythical lightness and aristocratic dignity.'
+      tr: 'Başındaki halesi ve üç dilimli Selçuklu tacıyla saray soyluluğunu ve sanatsal inceliği temsil eden yıldız çinidir. Kobalt mavisi göğsü, yukarı kıvrılan kuyruğu ve zemini saran siyah rumi kıvrımları figüre hem masalsı bir hafiflik hem de aristokrat bir saygınlık kazandırır.',
+      en: 'A star tile representing royal nobility and artistic refinement with its halo and three-lobed Seljuk crown. Its cobalt-blue chest, upward-sweeping tail, and black rumi background give the figure both mythical lightness and aristocratic dignity.'
     },
     story: {
-      tr: 'Başımdaki üç dilimli Selçuklu tacıyla sarayın en zarif sakinlerinden biriyim. Nakkaş beni çizerken ne yalnızca bir kuşa ne de insana benzetti; gökyüzünde süzülen bir kuşun hafifliğini hükümdarlık makamının saygınlığıyla buluşturarak sanat inceliğinin sessiz tanığı kıldı.',
-      en: 'Wearing my three-lobed Seljuk crown, I am one of the palace’s most graceful residents. Uniting avian lightness with royal dignity, the illuminator made me a timeless witness to Seljuk artistic refinement.'
+      tr: 'Başımdaki hale ve üç dilimli Selçuklu tacıyla sarayın en zarif sakinlerinden biriyim. Nakkaş beni çizerken ne yalnızca bir kuşa ne de insana benzetti; kobalt mavisi tüylerim ve zarif tebessümümle gökyüzünün hafifliğini hükümdarlık makamının saygınlığıyla buluşturdu.',
+      en: 'Wearing my halo and three-lobed Seljuk crown, I am one of the palace’s most graceful residents. Uniting cobalt plumage and avian lightness with royal dignity, the illuminator made me a timeless witness to Seljuk artistic refinement.'
     },
-    dominantColors: ['kobalt', 'patlican-moru'],
+    dominantColors: ['kobalt', 'siyah'],
     hotspots: [
       {
         id: 'tac-detay',
-        x: 44,
-        y: 22,
-        label: { tr: 'Üç Dilimli Selçuklu Tacı', en: 'Three-Lobed Seljuk Crown' },
+        x: 54,
+        y: 20,
+        label: { tr: 'Hale ve Üç Dilimli Selçuklu Tacı', en: 'Halo & Three-Lobed Seljuk Crown' },
         detail: {
-          tr: 'Başındaki bu özel taç, figürü sıradan bir mitolojik kuştan ayırarak doğrudan saray soyluluğuna bağlar.',
-          en: 'This distinct crown distinguishes the figure from an ordinary mythical bird, linking it to royalty.'
+          tr: 'Ay yüzlü portreyi çevreleyen hale ve başındaki üç dilimli taç, figürü sıradan bir mitolojik kuştan ayırarak doğrudan saray soyluluğuna bağlar.',
+          en: 'The halo framing its moon-face and the three-lobed crown link the figure directly to Seljuk royalty.'
         }
       },
       {
         id: 'tac-kanat',
-        x: 62,
+        x: 74,
         y: 48,
-        label: { tr: 'Süslü Kanat ve Kuyruk İşlemesi', en: 'Ornate Wing & Tail Detailing' },
+        label: { tr: 'Yukarı Kıvrılan Kobalt Kuyruk ve Kanatlar', en: 'Sweeping Cobalt Tail & Wings' },
         detail: {
-          tr: 'Kobalt ve patlıcan morunun uyumu, kanat tüylerine derinlik ve hareket kazandırır.',
-          en: 'The harmony of cobalt and aubergine purple gives depth and motion to the wing feathers.'
+          tr: 'Sağa ve yukarı doğru güçlü bir yay çizerek uzanan kobalt mavisi kuyruk ile koyu kanat işlemeleri kompozisyona dinamik bir zarafet katar.',
+          en: 'The sweeping cobalt-blue tail arching upward and dark wing details give dynamic grace to the composition.'
         }
       }
     ],

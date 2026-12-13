@@ -6,6 +6,10 @@ interface MatchGameProps {
   lang: Language;
   highContrast: boolean;
   heybeIds?: string[];
+  roundSeed: number;
+  matchedIds: string[];
+  onMatchTile: (tileId: string) => void;
+  onResetRound: () => void;
   onNextStep: () => void;
 }
 
@@ -13,11 +17,13 @@ export const MatchGame: React.FC<MatchGameProps> = ({
   lang,
   highContrast,
   heybeIds = [],
+  roundSeed,
+  matchedIds,
+  onMatchTile,
+  onResetRound,
   onNextStep,
 }) => {
-  const [roundSeed, setRoundSeed] = useState(0);
   const [selectedTileId, setSelectedTileId] = useState<string | null>(null);
-  const [matchedIds, setMatchedIds] = useState<string[]>([]);
   const [wrongTagId, setWrongTagId] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [lastMatchedTile, setLastMatchedTile] = useState<TileItem | null>(null);
@@ -55,11 +61,18 @@ export const MatchGame: React.FC<MatchGameProps> = ({
     return { roundTiles: chosen, shuffledMeanings: meanings };
   }, [roundSeed, heybeIds]);
 
+  const activeMatchedIds = useMemo(
+    () => matchedIds.filter((id) => roundTiles.some((t) => t.id === id)),
+    [matchedIds, roundTiles]
+  );
+
   // Kullanıcının aktif seçimi yoksa ve henüz eşleşmemiş eser varsa ilkini otomatik aktif tut
   const effectiveSelectedId =
-    selectedTileId && !matchedIds.includes(selectedTileId)
+    selectedTileId &&
+    roundTiles.some((t) => t.id === selectedTileId) &&
+    !activeMatchedIds.includes(selectedTileId)
       ? selectedTileId
-      : roundTiles.find((t) => !matchedIds.includes(t.id))?.id ?? null;
+      : roundTiles.find((t) => !activeMatchedIds.includes(t.id))?.id ?? null;
 
   const activeTile = roundTiles.find((t) => t.id === effectiveSelectedId) ?? null;
 
@@ -69,14 +82,14 @@ export const MatchGame: React.FC<MatchGameProps> = ({
   };
 
   const handleMeaningClick = (targetTileId: string) => {
-    if (!effectiveSelectedId || matchedIds.includes(targetTileId)) return;
+    if (!effectiveSelectedId || activeMatchedIds.includes(targetTileId)) return;
 
     if (effectiveSelectedId === targetTileId) {
       const matchedObj = roundTiles.find((t) => t.id === targetTileId) ?? null;
-      const nextMatched = [...matchedIds, targetTileId];
+      const nextMatched = [...activeMatchedIds, targetTileId];
       const nextUnmatched = roundTiles.find((t) => !nextMatched.includes(t.id))?.id ?? null;
 
-      setMatchedIds(nextMatched);
+      onMatchTile(targetTileId);
       setLastMatchedTile(matchedObj);
       setSelectedTileId(nextUnmatched);
       setWrongTagId(null);
@@ -88,22 +101,29 @@ export const MatchGame: React.FC<MatchGameProps> = ({
   };
 
   const resetRound = () => {
-    setRoundSeed((s) => s + 1);
+    onResetRound();
     setSelectedTileId(null);
-    setMatchedIds([]);
     setWrongTagId(null);
     setShowHint(false);
     setLastMatchedTile(null);
   };
 
-  const allCompleted = matchedIds.length === roundTiles.length;
+  const allCompleted = activeMatchedIds.length === roundTiles.length;
 
   return (
-    <section className="space-y-6 pt-8 border-t border-stone-300/70">
+    <section
+      className={`space-y-6 pt-8 border-t ${
+        highContrast ? 'border-yellow-800' : 'border-stone-300/70'
+      }`}
+    >
       {/* Üst Başlık ve Kontroller */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="text-xs uppercase tracking-[0.18em] text-teal-800 font-semibold block mb-1">
+          <span
+            className={`text-xs uppercase tracking-[0.18em] font-semibold block mb-1 ${
+              highContrast ? 'text-yellow-300' : 'text-teal-800'
+            }`}
+          >
             {lang === 'tr' ? 'Bölüm II • İkonografi Okuması' : 'Part II • Iconography Reading'}
           </span>
           <h2 className="text-3xl font-bold">
@@ -116,9 +136,9 @@ export const MatchGame: React.FC<MatchGameProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-semibold shrink-0">
+        <div className="flex flex-wrap items-center gap-4 text-xs font-semibold shrink-0">
           <span className="opacity-70">
-            {matchedIds.length} / {roundTiles.length}{' '}
+            {activeMatchedIds.length} / {roundTiles.length}{' '}
             {lang === 'tr' ? 'Eşleşti' : 'Matched'}
           </span>
 
@@ -173,7 +193,11 @@ export const MatchGame: React.FC<MatchGameProps> = ({
           ) : (
             lastMatchedTile && (
               <>
-                <span className="font-bold text-teal-900">
+                <span
+                  className={`font-bold ${
+                    highContrast ? 'text-yellow-300' : 'text-teal-900'
+                  }`}
+                >
                   ✓ {lastMatchedTile.title[lang]} — {lastMatchedTile.symbolTag[lang]}:{' '}
                 </span>
                 “{lastMatchedTile.story[lang]}”
@@ -184,82 +208,108 @@ export const MatchGame: React.FC<MatchGameProps> = ({
       ) : null}
 
       {/* İki Sütunlu Eşleştirme Tablosu */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[repeat(5,auto)] md:grid-flow-col gap-3 md:gap-x-6 items-stretch">
         {/* Sol Sütun: Yıldız Çiniler */}
-        <div className="space-y-3">
-          {roundTiles.map((tile) => {
-            const isMatched = matchedIds.includes(tile.id);
-            const isSelected = effectiveSelectedId === tile.id;
-            return (
-              <button
-                key={tile.id}
-                disabled={isMatched}
-                onClick={() => handleSelectTile(tile.id)}
-                className={`w-full h-[84px] px-4 rounded-xl border flex items-center gap-4 text-left transition ${
-                  isMatched
-                    ? 'opacity-40 border-stone-300 bg-stone-100/50'
-                    : isSelected
-                    ? highContrast
-                      ? 'bg-yellow-400/20 border-yellow-400 font-bold'
-                      : 'bg-white border-stone-900 shadow-sm ring-1 ring-stone-900'
-                    : highContrast
-                    ? 'bg-zinc-900 border-yellow-800 hover:border-yellow-400'
-                    : 'bg-[#fcfaf5] border-[#e2dacb] hover:border-stone-500'
-                }`}
-              >
-                <img
-                  src={tile.image}
-                  alt={tile.title[lang]}
-                  className="w-14 h-14 object-contain shrink-0"
-                />
-                <span className="font-semibold text-sm sm:text-base flex-1 truncate">
-                  {tile.title[lang]}
+        {roundTiles.map((tile) => {
+          const isMatched = activeMatchedIds.includes(tile.id);
+          const isSelected = effectiveSelectedId === tile.id;
+          return (
+            <button
+              key={`tile-${tile.id}`}
+              disabled={isMatched}
+              onClick={() => handleSelectTile(tile.id)}
+              className={`w-full h-full min-h-[84px] px-4 py-3 rounded-xl border flex items-center gap-4 text-left transition ${
+                isMatched
+                  ? highContrast
+                    ? 'opacity-45 border-yellow-900 bg-zinc-900/60'
+                    : 'opacity-40 border-stone-300 bg-stone-100/50'
+                  : isSelected
+                  ? highContrast
+                    ? 'bg-yellow-400/20 border-yellow-400 font-bold'
+                    : 'bg-white border-stone-900 shadow-sm ring-1 ring-stone-900'
+                  : highContrast
+                  ? 'bg-zinc-900 border-yellow-800 hover:border-yellow-400'
+                  : 'bg-[#fcfaf5] border-[#e2dacb] hover:border-stone-500'
+              }`}
+            >
+              <img
+                src={tile.image}
+                alt={tile.title[lang]}
+                className="w-14 h-14 object-contain shrink-0"
+              />
+              <span className="font-semibold text-sm sm:text-base leading-snug flex-1 min-w-0">
+                {tile.title[lang]}
+              </span>
+              {isMatched ? (
+                <span
+                  className={`text-xs font-bold shrink-0 ${
+                    highContrast ? 'text-yellow-300' : 'text-teal-800'
+                  }`}
+                >
+                  ✓
                 </span>
-                {isMatched ? (
-                  <span className="text-xs font-bold text-teal-800">✓</span>
-                ) : isSelected ? (
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
-                    {lang === 'tr' ? 'Seçili' : 'Active'}
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
-        </div>
+              ) : isSelected ? (
+                <span
+                  className={`text-[0.6875rem] font-semibold uppercase tracking-wider shrink-0 ${
+                    highContrast ? 'text-yellow-300' : 'text-teal-800'
+                  }`}
+                >
+                  {lang === 'tr' ? 'Seçili' : 'Active'}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
 
         {/* Sağ Sütun: Somut Katalog Açıklamaları (Her Zaman Canlı ve Aktif) */}
-        <div className="space-y-3">
-          {shuffledMeanings.map((tile) => {
-            const isMatched = matchedIds.includes(tile.id);
-            const isWrong = wrongTagId === tile.id;
-            return (
-              <button
-                key={tile.id}
-                disabled={isMatched || !effectiveSelectedId}
-                onClick={() => handleMeaningClick(tile.id)}
-                className={`w-full h-[84px] px-5 rounded-xl border flex items-center justify-between gap-3 text-left transition ${
-                  isMatched
-                    ? 'opacity-40 border-stone-300 bg-stone-100/50'
-                    : isWrong
-                    ? 'border-rose-600 bg-rose-50 text-rose-900'
-                    : highContrast
-                    ? 'bg-zinc-900 border-yellow-500 hover:bg-yellow-400/15 cursor-pointer'
-                    : 'bg-[#fcfaf5] border-[#d6cdbc] hover:bg-white hover:border-teal-800 hover:shadow-sm cursor-pointer'
-                }`}
-              >
-                <div className="min-w-0">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-teal-800 block">
-                    {tile.symbolTag[lang]}
-                  </span>
-                  <span className="text-xs sm:text-sm leading-snug line-clamp-2 opacity-90 mt-0.5 block">
-                    {tile.shortDesc[lang]}
-                  </span>
-                </div>
-                {isMatched && <span className="text-xs font-bold text-teal-800 shrink-0">✓</span>}
-              </button>
-            );
-          })}
-        </div>
+        {shuffledMeanings.map((tile, idx) => {
+          const isMatched = activeMatchedIds.includes(tile.id);
+          const isWrong = wrongTagId === tile.id;
+          return (
+            <button
+              key={`meaning-${tile.id}`}
+              disabled={isMatched || !effectiveSelectedId}
+              onClick={() => handleMeaningClick(tile.id)}
+              className={`w-full h-full min-h-[84px] px-5 py-3.5 rounded-xl border flex items-center justify-between gap-3 text-left transition ${
+                idx === 0 ? 'mt-3 md:mt-0' : ''
+              } ${
+                isMatched
+                  ? highContrast
+                    ? 'opacity-45 border-yellow-900 bg-zinc-900/60'
+                    : 'opacity-40 border-stone-300 bg-stone-100/50'
+                  : isWrong
+                  ? highContrast
+                    ? 'border-rose-400 bg-rose-950 text-rose-200'
+                    : 'border-rose-600 bg-rose-50 text-rose-900'
+                  : highContrast
+                  ? 'bg-zinc-900 border-yellow-500 hover:bg-yellow-400/15 cursor-pointer'
+                  : 'bg-[#fcfaf5] border-[#d6cdbc] hover:bg-white hover:border-teal-800 hover:shadow-sm cursor-pointer'
+              }`}
+            >
+              <span className="min-w-0 flex-1 block">
+                <span
+                  className={`text-[0.6875rem] font-bold uppercase tracking-wider block ${
+                    highContrast ? 'text-yellow-300' : 'text-teal-800'
+                  }`}
+                >
+                  {tile.symbolTag[lang]}
+                </span>
+                <span className="text-xs sm:text-sm leading-relaxed opacity-90 mt-1 block">
+                  {tile.shortDesc[lang]}
+                </span>
+              </span>
+              {isMatched && (
+                <span
+                  className={`text-xs font-bold shrink-0 ${
+                    highContrast ? 'text-yellow-300' : 'text-teal-800'
+                  }`}
+                >
+                  ✓
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {/* Tamamlama Çubuğu */}

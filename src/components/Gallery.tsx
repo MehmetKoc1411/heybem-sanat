@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { TILES_DATA, MINERALS_DATA } from '../data/tilesData';
+import { TileLightbox } from './TileLightbox';
 import type { Language, TileCategory, TileHotspot, TileItem } from '../types';
 
 interface GalleryProps {
@@ -25,12 +26,11 @@ export const Gallery: React.FC<GalleryProps> = ({
   const [activeHotspot, setActiveHotspot] = useState<TileHotspot | null>(
     selectedTile.hotspots[0] ?? null
   );
-  const [isZoomed, setIsZoomed] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   const handleSelectTile = (tile: TileItem) => {
     setSelectedTile(tile);
     setActiveHotspot(tile.hotspots[0] ?? null);
-    setIsZoomed(false);
   };
 
   const categories: { id: 'all' | TileCategory; label: Record<Language, string> }[] = [
@@ -49,7 +49,11 @@ export const Gallery: React.FC<GalleryProps> = ({
   return (
     <section className="space-y-8">
       {/* Üst Filtre ve Heybe Özeti */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-300/70 pb-4">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-4 border-b pb-4 ${
+          highContrast ? 'border-yellow-800' : 'border-stone-300/70'
+        }`}
+      >
         <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
           {categories.map((cat) => (
             <button
@@ -105,7 +109,7 @@ export const Gallery: React.FC<GalleryProps> = ({
                   />
                 )}
               </div>
-              <span className="text-[11px] font-medium leading-tight mt-2 line-clamp-2">
+              <span className="text-[0.6875rem] font-medium leading-tight mt-2 line-clamp-2">
                 {tile.title[lang]}
               </span>
             </button>
@@ -114,57 +118,77 @@ export const Gallery: React.FC<GalleryProps> = ({
       </div>
 
       {/* Ana Katalog Sayfası */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-4 border-t border-stone-300/60">
+      <div
+        className={`grid grid-cols-1 md:grid-cols-12 gap-10 items-start pt-4 border-t ${
+          highContrast ? 'border-yellow-800/80' : 'border-stone-300/60'
+        }`}
+      >
         {/* Sol Sütun: Büyük Yıldız Çini Sahnesi */}
         <div className="md:col-span-6 flex flex-col items-center">
           <div
-            className={`relative w-full max-w-[460px] aspect-square flex items-center justify-center p-5 rounded-2xl border overflow-hidden ${
+            onClick={() => setIsLightboxOpen(true)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setIsLightboxOpen(true);
+              }
+            }}
+            aria-label={
+              lang === 'tr'
+                ? `${selectedTile.title[lang]} görselini büyük ekranda incele`
+                : `Inspect ${selectedTile.title[lang]} in full view`
+            }
+            className={`group relative w-full max-w-[460px] aspect-square flex items-center justify-center p-5 rounded-2xl border overflow-hidden cursor-zoom-in transition ${
               highContrast
-                ? 'bg-zinc-900 border-yellow-700'
-                : 'bg-[#fcfaf5] border-[#e2dacb]'
+                ? 'bg-zinc-900 border-yellow-700 hover:border-yellow-400'
+                : 'bg-[#fcfaf5] border-[#e2dacb] hover:border-stone-400'
             }`}
           >
             <img
               src={selectedTile.image}
               alt={selectedTile.title[lang]}
-              className={`w-full h-full object-contain drop-shadow-sm transition-transform duration-500 ${
-                isZoomed ? 'scale-135' : 'scale-100'
-              }`}
+              width={500}
+              height={500}
+              className="w-full h-full object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
             />
 
-            {!isZoomed &&
-              selectedTile.hotspots.map((spot, idx) => {
-                const isSpotActive = activeHotspot?.id === spot.id;
-                return (
-                  <button
-                    key={spot.id}
-                    onClick={() => setActiveHotspot(spot)}
-                    style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                    title={spot.label[lang]}
-                    className={`-translate-x-1/2 -translate-y-1/2 absolute w-7 h-7 rounded-full text-xs font-bold transition ${
-                      isSpotActive
-                        ? 'bg-amber-700 text-white ring-4 ring-amber-700/25 scale-110'
-                        : 'bg-stone-900/80 text-white hover:bg-teal-800'
-                    }`}
-                  >
-                    {idx + 1}
-                  </button>
-                );
-              })}
+            {selectedTile.hotspots.map((spot, idx) => {
+              const isSpotActive = activeHotspot?.id === spot.id;
+              return (
+                <button
+                  key={spot.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveHotspot(spot);
+                  }}
+                  style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                  title={spot.label[lang]}
+                  className={`-translate-x-1/2 -translate-y-1/2 absolute w-7 h-7 rounded-full text-xs font-bold transition ${
+                    isSpotActive
+                      ? highContrast
+                        ? 'bg-yellow-400 text-black ring-4 ring-yellow-400/35 scale-110'
+                        : 'bg-amber-700 text-white ring-4 ring-amber-700/25 scale-110'
+                      : highContrast
+                      ? 'bg-zinc-950/90 text-yellow-300 border border-yellow-400 hover:bg-yellow-400 hover:text-black'
+                      : 'bg-stone-900/80 text-white hover:bg-teal-800'
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-4 mt-3.5 text-xs opacity-75">
             <button
-              onClick={() => setIsZoomed(!isZoomed)}
+              type="button"
+              onClick={() => setIsLightboxOpen(true)}
               className="underline underline-offset-4 hover:opacity-100 font-medium"
             >
-              {isZoomed
-                ? lang === 'tr'
-                  ? 'Normal Görünüm'
-                  : 'Reset Zoom'
-                : lang === 'tr'
-                ? 'Yakından İncele'
-                : 'Inspect Closely'}
+              {lang === 'tr' ? 'Yakından İncele' : 'Inspect Closely'}
             </button>
             <span>•</span>
             <span>
@@ -177,7 +201,11 @@ export const Gallery: React.FC<GalleryProps> = ({
         <div className="md:col-span-6 space-y-6">
           <div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-xs uppercase tracking-[0.18em] text-teal-800 font-semibold">
+              <span
+                className={`text-xs uppercase tracking-[0.18em] font-semibold ${
+                  highContrast ? 'text-yellow-300' : 'text-teal-800'
+                }`}
+              >
                 {selectedTile.symbolTag[lang]}
               </span>
 
@@ -185,7 +213,11 @@ export const Gallery: React.FC<GalleryProps> = ({
                 onClick={() => toggleHeybe(selectedTile.id)}
                 className={`text-xs font-semibold px-3 py-1 rounded border transition ${
                   isInHeybe
-                    ? 'bg-amber-700 text-white border-amber-700'
+                    ? highContrast
+                      ? 'bg-yellow-400 text-black border-yellow-400'
+                      : 'bg-amber-700 text-white border-amber-700'
+                    : highContrast
+                    ? 'border-yellow-400 text-yellow-200 hover:bg-yellow-400/15'
                     : 'border-stone-400 hover:border-stone-800'
                 }`}
               >
@@ -239,7 +271,11 @@ export const Gallery: React.FC<GalleryProps> = ({
             </blockquote>
           </div>
 
-          <div className="pt-4 border-t border-stone-300/70 flex flex-wrap items-center justify-between gap-4">
+          <div
+            className={`pt-4 border-t flex flex-wrap items-center justify-between gap-4 ${
+              highContrast ? 'border-yellow-800' : 'border-stone-300/70'
+            }`}
+          >
             <div className="flex items-center gap-3 text-xs">
               <span className="opacity-60">
                 {lang === 'tr' ? 'Pigmentler:' : 'Pigments:'}
@@ -274,6 +310,18 @@ export const Gallery: React.FC<GalleryProps> = ({
           </div>
         </div>
       </div>
+      {isLightboxOpen && (
+        <TileLightbox
+          tile={selectedTile}
+          tiles={
+            filteredTiles.some((t) => t.id === selectedTile.id) ? filteredTiles : TILES_DATA
+          }
+          lang={lang}
+          highContrast={highContrast}
+          onSelectTile={handleSelectTile}
+          onClose={() => setIsLightboxOpen(false)}
+        />
+      )}
     </section>
   );
 };

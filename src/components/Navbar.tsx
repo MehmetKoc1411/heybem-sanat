@@ -28,7 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     >
       <div className="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-baseline justify-between gap-4">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.22em] opacity-65 block mb-1">
+          <span className="text-[0.6875rem] uppercase tracking-[0.22em] opacity-65 block mb-1">
             {lang === 'tr'
               ? 'Konya Karatay Medresesi • 13. Yüzyıl Mirası'
               : 'Konya Karatay Madrasa • 13th Century Heritage'}
@@ -43,6 +43,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <div className="flex items-center gap-4 text-xs font-semibold tracking-wide">
           <button
+            type="button"
+            aria-pressed={largeText}
             onClick={() => setLargeText(!largeText)}
             className={`pb-0.5 border-b transition ${
               largeText
@@ -56,6 +58,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="opacity-30">|</span>
 
           <button
+            type="button"
+            aria-pressed={highContrast}
             onClick={() => setHighContrast(!highContrast)}
             className={`pb-0.5 border-b transition ${
               highContrast

@@ -103,9 +103,17 @@ export const StarPuzzle: React.FC<StarPuzzleProps> = ({
   return (
     <section className="space-y-8">
       {/* Üst Başlık ve Zorluk Kontrolleri */}
-      <div className="border-b border-stone-300/70 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div
+        className={`border-b pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4 ${
+          highContrast ? 'border-yellow-800' : 'border-stone-300/70'
+        }`}
+      >
         <div>
-          <span className="text-xs uppercase tracking-[0.18em] text-teal-800 font-semibold block mb-1">
+          <span
+            className={`text-xs uppercase tracking-[0.18em] font-semibold block mb-1 ${
+              highContrast ? 'text-yellow-300' : 'text-teal-800'
+            }`}
+          >
             {lang === 'tr' ? 'Basamak III • Usta Atölyesi' : 'Step III • Master Workshop'}
           </span>
           <h2 className="text-3xl font-bold">
@@ -120,7 +128,11 @@ export const StarPuzzle: React.FC<StarPuzzleProps> = ({
 
         {/* Seviye ve Yardım Seçenekleri */}
         <div className="flex flex-wrap items-center gap-3 text-xs font-semibold shrink-0">
-          <div className="inline-flex rounded-lg border border-stone-300 overflow-hidden">
+          <div
+            className={`inline-flex rounded-lg border overflow-hidden ${
+              highContrast ? 'border-yellow-600' : 'border-stone-300'
+            }`}
+          >
             <button
               onClick={() => handleGridSizeChange(3)}
               className={`px-3 py-1.5 transition ${
@@ -188,6 +200,8 @@ export const StarPuzzle: React.FC<StarPuzzleProps> = ({
                   ? highContrast
                     ? 'bg-yellow-400/20 border-yellow-400'
                     : 'bg-white border-stone-900 shadow-sm ring-1 ring-stone-900'
+                  : highContrast
+                  ? 'bg-zinc-900 border-yellow-800 opacity-80 hover:opacity-100 hover:border-yellow-400'
                   : 'bg-[#fcfaf5] border-[#e2dacb] opacity-75 hover:opacity-100'
               }`}
             >
@@ -196,11 +210,15 @@ export const StarPuzzle: React.FC<StarPuzzleProps> = ({
                 alt={tile.title[lang]}
                 className="w-12 h-12 object-contain"
               />
-              <span className="text-[10px] font-medium leading-tight mt-1.5 line-clamp-1">
+              <span className="text-[0.625rem] font-medium leading-tight mt-1.5 line-clamp-1">
                 {tile.title[lang]}
               </span>
               {isCompleted && (
-                <span className="absolute top-1 right-1 text-[10px] font-bold text-teal-800">
+                <span
+                  className={`absolute top-1 right-1 text-[0.625rem] font-bold ${
+                    highContrast ? 'text-yellow-300' : 'text-teal-800'
+                  }`}
+                >
                   ✓
                 </span>
               )}
@@ -257,7 +275,11 @@ export const StarPuzzle: React.FC<StarPuzzleProps> = ({
                       isSolved
                         ? 'rounded-none border-0 cursor-default'
                         : isPicked
-                        ? 'rounded-md ring-2 ring-amber-700 scale-[0.96] z-10 shadow-md'
+                        ? highContrast
+                          ? 'rounded-md ring-2 ring-yellow-400 scale-[0.96] z-10 shadow-md'
+                          : 'rounded-md ring-2 ring-amber-700 scale-[0.96] z-10 shadow-md'
+                        : highContrast
+                        ? 'rounded-md border border-yellow-800/80 hover:border-yellow-400 cursor-pointer'
                         : 'rounded-md border border-stone-300/80 hover:border-teal-800 cursor-pointer'
                     }`}
                     style={{
@@ -294,7 +316,11 @@ export const StarPuzzle: React.FC<StarPuzzleProps> = ({
         {/* Sağ Sütun: Eser Katalog Kartı, Küçük Referans & Sonraki Adım (5 birim) */}
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <span className="text-xs uppercase tracking-[0.16em] text-teal-800 font-semibold">
+            <span
+              className={`text-xs uppercase tracking-[0.16em] font-semibold ${
+                highContrast ? 'text-yellow-300' : 'text-teal-800'
+              }`}
+            >
               {activeTile.symbolTag[lang]}
             </span>
             <h3 className="text-3xl font-bold mt-1">{activeTile.title[lang]}</h3>
@@ -312,7 +338,11 @@ export const StarPuzzle: React.FC<StarPuzzleProps> = ({
                   : 'bg-[#efeae0] border-teal-800'
               }`}
             >
-              <div className="text-xs font-bold uppercase tracking-wider text-teal-800">
+              <div
+                className={`text-xs font-bold uppercase tracking-wider ${
+                  highContrast ? 'text-yellow-300' : 'text-teal-800'
+                }`}
+              >
                 {lang === 'tr'
                   ? `✓ Eser Tamamlandı (${moves} Hamlede)`
                   : `✓ Artifact Restored (${moves} Moves)`}

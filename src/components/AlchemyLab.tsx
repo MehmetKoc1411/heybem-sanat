@@ -49,28 +49,28 @@ const STYLIZATION_CASES: StylizationCase[] = [
     points: [
       {
         id: 'kus-1',
-        x: 68,
-        y: 62,
+        x: 47,
+        y: 78,
         title: {
-          tr: '1. Kuyruk Tüylerinin Dal Kıvrımına Dönüşmesi',
-          en: '1. Tail Feathers Becoming Branch Scrolls',
+          tr: '1. İkili Kuyruk Tüylerinin Kıvrımına Dönüşmesi',
+          en: '1. Twin Tail Plumes Curling into Scrolls',
         },
         natureReality: {
           tr: 'Doğada kuşların kuyruk tüyleri düz ve birbirine paralel uzanır.',
           en: 'In nature, bird tail feathers grow straight and parallel.',
         },
         artisticStylization: {
-          tr: 'Nakkaş, kuyruğu üçlü bir palmet yaprağı gibi kıvırarak sekiz köşeli yıldızın alt boşluğunu zarifçe doldurmuştur.',
-          en: 'The artist curled the tail like a triple palmette leaf, gracefully filling the lower space of the 8-pointed star.',
+          tr: 'Nakkaş, kobalt mavisi kuyruğu iki uzun kol halinde aşağı indirip uçlarını zarifçe kıvırarak sekiz köşeli yıldızın alt köşesini doldurmuştur.',
+          en: 'The artist extended the cobalt tail in two graceful ribbons curling at the tips to fit the lower point of the 8-pointed star.',
         },
       },
       {
         id: 'kus-2',
-        x: 42,
-        y: 34,
+        x: 50,
+        y: 32,
         title: {
-          tr: '2. Baş ve Boyun Hattının Ritmik S Eğrisi',
-          en: '2. Rhythmic S-Curve of Head & Neck',
+          tr: '2. Baş ve Gövde Hattının Ritmik S Eğrisi',
+          en: '2. Rhythmic S-Curve of Head & Torso',
         },
         natureReality: {
           tr: 'Gerçek bir kuşun duruşu anlık ve değişken açılara sahiptir.',
@@ -83,19 +83,19 @@ const STYLIZATION_CASES: StylizationCase[] = [
       },
       {
         id: 'kus-3',
-        x: 28,
-        y: 52,
+        x: 26,
+        y: 48,
         title: {
-          tr: '3. Kanat ve Zemin Arasındaki Boşluk Dengesi',
-          en: '3. Space Balance Between Wing & Ground',
+          tr: '3. Meyveli Simetrik Dallarla Boşluk Dengesi',
+          en: '3. Space Balance with Fruited Branches',
         },
         natureReality: {
           tr: 'Doğada kuşun çevresinde açık gökyüzü boşluğu bulunur.',
           en: 'In nature, open sky surrounds a bird.',
         },
         artisticStylization: {
-          tr: 'Selçuklu sanatında "boşluk korkusu" (horror vacui) nedeniyle zemin, kuşun silüetini boğmayacak ince yaprak kıvrımlarıyla dengelenmiştir.',
-          en: 'In Seljuk art, the background is balanced with delicate leaf scrolls that frame the bird without crowding its silhouette.',
+          tr: 'Selçuklu sanatında "boşluk korkusu" (horror vacui) nedeniyle iki yan, patlıcan moru yuvarlak meyveler taşıyan simetrik yapraklı dallarla dengelenmiştir.',
+          en: 'In Seljuk art, both sides of the ground are balanced with symmetrical leafy branches bearing aubergine-purple fruit motifs.',
         },
       },
     ],
@@ -134,81 +134,81 @@ const STYLIZATION_CASES: StylizationCase[] = [
     id: 'case-pars',
     tileId: 'tasmali-pars',
     techniqueBadge: {
-      tr: 'Geometrik Ritmik Stilizasyon',
-      en: 'Geometric Rhythmic Stylization',
+      tr: 'Sadeleştirilmiş Silüet ve Rumi Zemin',
+      en: 'Simplified Silhouette & Rumi Ground',
     },
     summary: {
-      tr: 'Doğadaki yırtıcı ve vahşi pars, Kubadabad çinisinde hem saray disiplinine (boynundaki tasma) hem de geometrik bir desen düzenine kavuşturularak üsluplaştırılmıştır.',
-      en: 'In the Kubadabad tile, the wild leopard is stylized through both courtly discipline (its collar) and a rhythmic geometric spot pattern.',
+      tr: 'Doğadaki yırtıcı ve vahşi pars, Kubadabad çinisinde detayları ayıklanmış yekpare kobalt mavisi bir silüete, boynundaki patlıcan moru saray tasmasına ve zemini saran ritmik rumi kıvrımlarına dönüştürülerek üsluplaştırılmıştır.',
+      en: 'In the Kubadabad tile, the wild leopard is stylized into a sleek solid cobalt silhouette adorned with an aubergine-purple palace collar and framed by rhythmic rumi scrolls.'
     },
     points: [
       {
         id: 'pars-1',
-        x: 52,
-        y: 52,
+        x: 38,
+        y: 38,
         title: {
-          tr: '1. Kürk Beneklerinin Geometrik Düzene Girmesi',
-          en: '1. Geometric Ordering of Fur Spots',
-        },
-        natureReality: {
-          tr: 'Doğadaki bir leoparın benekleri düzensiz ve farklı büyüklüklerdedir.',
-          en: 'A wild leopard’s spots are irregular and vary in size.',
-        },
-        artisticStylization: {
-          tr: 'Nakkaş, benekleri birbirine eşit aralıklı küçük çiçek rozetleri ve noktalar halinde sıralayarak kürkü ritmik bir dokuya dönüştürmüştür.',
-          en: 'The illuminator arranged the spots into evenly spaced rosettes and dots, turning fur into a rhythmic pattern.',
-        },
-      },
-      {
-        id: 'pars-2',
-        x: 36,
-        y: 40,
-        title: {
-          tr: '2. Boyundaki Tasma: Doğadan Saray Sembolüne',
-          en: '2. The Collar: From Nature to Court Symbol',
+          tr: '1. Patlıcan Moru Tasma: Doğadan Saray Sembolüne',
+          en: '1. Purple Collar: From Nature to Court Symbol',
         },
         natureReality: {
           tr: 'Vahşi doğadaki pars özgür ve kontrolsüz bir yırtıcıdır.',
           en: 'In the wild, a leopard is an untamed predator.',
         },
         artisticStylization: {
-          tr: 'Boynuna eklenen tasma detayıyla vahşi güç, sultanın hükmü altındaki evcilleşmiş kudrete dönüştürülmüştür.',
-          en: 'By adding a collar, raw wilderness is transformed into tamed power under royal authority.',
+          tr: 'Boynuna eklenen geniş patlıcan moru tasma detayıyla vahşi güç, sultanın hükmü altındaki evcilleşmiş kudrete dönüştürülmüştür.',
+          en: 'By adding a broad aubergine-purple collar, raw wilderness is transformed into tamed power under royal authority.',
+        },
+      },
+      {
+        id: 'pars-2',
+        x: 48,
+        y: 52,
+        title: {
+          tr: '2. Gövdenin Yekpare Renk Bloğuna Sadeleştirilmesi',
+          en: '2. Simplifying the Body into a Pure Color Form',
+        },
+        natureReality: {
+          tr: 'Doğadaki bir parsın kürkü karmaşık benekler ve ışık-gölge geçişleriyle doludur.',
+          en: 'A real leopard’s coat has complex markings and light-and-shadow transitions.',
+        },
+        artisticStylization: {
+          tr: 'Nakkaş karmaşık kürk dokusunu sadeleştirerek gövdeyi derin kobalt mavisi ve patlıcan moru uyumuyla net bir silüete dönüştürmüştür.',
+          en: 'The illuminator simplified the complex fur into a bold, clean silhouette of deep cobalt blue accented with aubergine purple.',
         },
       },
       {
         id: 'pars-3',
-        x: 72,
-        y: 36,
+        x: 68,
+        y: 72,
         title: {
-          tr: '3. Kuyruğun Sırt Üzerinde Kıvrılarak Denge Kurması',
-          en: '3. Tail Curling Over the Back for Balance',
+          tr: '3. Bacak Ardından Kıvrılan Kuyruk ve Rumi Dallar',
+          en: '3. Curving Tail & Rumi Background Balance',
         },
         natureReality: {
-          tr: 'Koşan veya yürüyen bir parsın kuyruğu çoğunlukla arkaya doğru uzanır.',
-          en: 'A walking leopard’s tail usually trails behind.',
+          tr: 'Yürüyen bir parsın kuyruğu arkaya doğru serbestçe uzanır.',
+          en: 'A walking leopard’s tail trails freely behind.',
         },
         artisticStylization: {
-          tr: 'Yıldızın dışına taşmaması için kuyruk sırtın üzerine doğru zarif bir yay çizerek kompozisyonun üst boşluğunu kapatır.',
-          en: 'To stay within the star frame, the tail arches gracefully over the back, closing the upper composition.',
+          tr: 'Yıldız çerçevesine sığması için kuyruk arka bacakların ardından zarif bir yayla kıvrılır; boş kalan tüm zemin ince siyah rumi dallarla dengelenir.',
+          en: 'To fit the star frame, the tail curves gracefully behind the hind legs while fine black rumi scrolls balance the background.',
         },
       },
     ],
     challengeQuestion: {
-      tr: 'Tasmalı Pars çinisinde sanatçının kürk beneklerini eşit aralıklı noktalara dönüştürmesi hangi sanat kavramına örnektir?',
-      en: 'Turning irregular leopard spots into evenly spaced dots is an example of which art concept?',
+      tr: 'Tasmalı Pars çinisinde sanatçının karmaşık kürk detaylarını ayıklayıp gövdeyi net bir kobalt silüete dönüştürmesi hangi sanat kavramına örnektir?',
+      en: 'Simplifying complex fur details into a clean cobalt silhouette in the Collared Leopard tile illustrates which art concept?',
     },
     options: [
       {
         id: 'opt-1',
         label: {
-          tr: 'Stilizasyon (Doğadaki dokuyu sadeleştirip ritmik bir desene dönüştürme)',
-          en: 'Stylization (Simplifying natural texture into a rhythmic pattern)',
+          tr: 'Stilizasyon (Doğadaki formu sadeleştirip malzemenin diline uyarlama)',
+          en: 'Stylization (Simplifying natural form to suit the artistic medium)',
         },
         isCorrect: true,
         explanation: {
-          tr: 'Kesinlikle! Doğadaki karmaşık dokuların sanatçı eliyle sadeleştirilip ritmik desenlere dönüştürülmesi üsluplaştırmanın en güzel örneğidir.',
-          en: 'Exactly! Simplifying complex natural textures into rhythmic decorative motifs is a hallmark of stylization.',
+          tr: 'Kesinlikle! Doğadaki karmaşık dokuların sanatçı eliyle sadeleştirilip güçlü ve yalın biçimlere dönüştürülmesi üsluplaştırmanın en güzel örneğidir.',
+          en: 'Exactly! Distilling complex natural textures into bold, simplified forms is a hallmark of stylization.',
         },
       },
       {
@@ -219,8 +219,8 @@ const STYLIZATION_CASES: StylizationCase[] = [
         },
         isCorrect: false,
         explanation: {
-          tr: 'Selçuklu çinilerinde ışık-gölge perspektifi yerine iki boyutlu yüzey estetiği ve çizgisel desen ritmi ön plandadır.',
-          en: 'Seljuk tiles emphasize two-dimensional surface beauty and linear rhythm rather than 3D light-and-shadow perspective.',
+          tr: 'Selçuklu çinilerinde ışık-gölge perspektifi yerine iki boyutlu yüzey estetiği ve yalın silüet-desen dengesi ön plandadır.',
+          en: 'Seljuk tiles emphasize two-dimensional surface beauty and silhouette-pattern balance rather than 3D light-and-shadow perspective.',
         },
       },
     ],
@@ -334,8 +334,8 @@ const STYLIZATION_CASES: StylizationCase[] = [
     points: [
       {
         id: 'at-1',
-        x: 34,
-        y: 34,
+        x: 47,
+        y: 38,
         title: {
           tr: '1. Yele ve Boyun Eğrisinde Hareket Çizgisi',
           en: '1. Line of Action in Neck & Mane',
@@ -351,7 +351,7 @@ const STYLIZATION_CASES: StylizationCase[] = [
       },
       {
         id: 'at-2',
-        x: 56,
+        x: 34,
         y: 66,
         title: {
           tr: '2. Bacakların Yıldız Köşelerine Uyumlu Açılımı',
@@ -362,25 +362,25 @@ const STYLIZATION_CASES: StylizationCase[] = [
           en: 'Galloping horse legs take varied angles at each stride.',
         },
         artisticStylization: {
-          tr: 'Ön ve arka bacaklar yıldızın alt köşelerine doğru açılarak figüre havada süzülüyormuş gibi hafif ve ritmik bir adım kazandırır.',
-          en: 'Front and hind legs extend toward the lower star points, giving the horse a buoyant, rhythmic stride.',
+          tr: 'Ön ve arka bacaklar yıldızın alt ve yan köşelerine doğru açılarak figüre havada süzülüyormuş gibi hafif ve ritmik bir adım kazandırır.',
+          en: 'Front and hind legs extend toward the star points, giving the horse a buoyant, rhythmic stride.',
         },
       },
       {
         id: 'at-3',
-        x: 72,
-        y: 44,
+        x: 73,
+        y: 43,
         title: {
-          tr: '3. Düğümlü Kuyruk Geleneği',
-          en: '3. The Knotted Tail Tradition',
+          tr: '3. Yatay Uzanan Kuyruk ve Çift Yıldız Bordürü',
+          en: '3. Streaming Tail & Double Star Border',
         },
         natureReality: {
-          tr: 'Doğadaki atların kuyruğu serbestçe aşağı sarkar.',
-          en: 'In nature, a horse’s tail hangs freely.',
+          tr: 'Doğadaki atların kuyruğu dururken aşağı sarkar.',
+          en: 'In nature, a resting horse’s tail hangs down.',
         },
         artisticStylization: {
-          tr: 'Türk sanatında savaş ve av atlarının kuyruğunun düğümlenmesi geleneği, nakkaş tarafından kıvrımlı bir süs motifine dönüştürülmüştür.',
-          en: 'The Turkic tradition of knotting war and hunting horse tails is rendered by the illuminator as a graceful ornamental loop.',
+          tr: 'Kuyruk dörtnala hızını vurgulamak için yatay biçimde geriye uzatılmış; figür koyu rumi kıvrımlar ve çift sıralı kobalt yıldız çerçevesiyle sarılmıştır.',
+          en: 'The tail streams horizontally to emphasize galloping speed, framed by bold dark rumi scrolls and a double cobalt star border.',
         },
       },
     ],
@@ -420,6 +420,8 @@ const STYLIZATION_CASES: StylizationCase[] = [
 export const AlchemyLab: React.FC<AlchemyLabProps> = ({
   lang,
   highContrast,
+  heybeIds,
+  glazedTileIds,
   onMarkTileGlazed,
 }) => {
   const [selectedCaseId, setSelectedCaseId] = useState<string>(STYLIZATION_CASES[0].id);
@@ -428,7 +430,10 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
   );
   const [stylizationLevel, setStylizationLevel] = useState<number>(100);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [completedCaseIds, setCompletedCaseIds] = useState<string[]>([]);
+
+  const completedCount = STYLIZATION_CASES.filter((c) =>
+    glazedTileIds.includes(c.tileId)
+  ).length;
 
   const activeCase =
     STYLIZATION_CASES.find((c) => c.id === selectedCaseId) ?? STYLIZATION_CASES[0];
@@ -447,9 +452,6 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
   const handleAnswerSelect = (optionId: string, isCorrect: boolean) => {
     setSelectedOptionId(optionId);
     if (isCorrect) {
-      setCompletedCaseIds((prev) =>
-        prev.includes(activeCase.id) ? prev : [...prev, activeCase.id]
-      );
       onMarkTileGlazed(activeCase.tileId);
     }
   };
@@ -467,9 +469,17 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
   return (
     <section className="space-y-8">
       {/* Üst Başlık ve İlerleme */}
-      <div className="border-b border-stone-300/70 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div
+        className={`border-b pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4 ${
+          highContrast ? 'border-yellow-800' : 'border-stone-300/70'
+        }`}
+      >
         <div>
-          <span className="text-xs uppercase tracking-[0.18em] text-teal-800 font-semibold block mb-1">
+          <span
+            className={`text-xs uppercase tracking-[0.18em] font-semibold block mb-1 ${
+              highContrast ? 'text-yellow-300' : 'text-teal-800'
+            }`}
+          >
             {lang === 'tr'
               ? 'Bölüm I • Görsel Sanatlar Kavram Atölyesi'
               : 'Part I • Visual Arts Concept Studio'}
@@ -488,8 +498,8 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
 
         <div className="text-xs font-semibold opacity-75 shrink-0">
           {lang === 'tr'
-            ? `Çözümlenen Üslup İncelemesi: ${completedCaseIds.length} / ${STYLIZATION_CASES.length}`
-            : `Completed Style Analyses: ${completedCaseIds.length} / ${STYLIZATION_CASES.length}`}
+            ? `Çözümlenen Üslup İncelemesi: ${completedCount} / ${STYLIZATION_CASES.length}`
+            : `Completed Style Analyses: ${completedCount} / ${STYLIZATION_CASES.length}`}
         </div>
       </div>
 
@@ -498,12 +508,13 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
         {STYLIZATION_CASES.map((item) => {
           const tile = TILES_DATA.find((t) => t.id === item.tileId) ?? TILES_DATA[0];
           const isSelected = item.id === activeCase.id;
-          const isDone = completedCaseIds.includes(item.id);
+          const isDone = glazedTileIds.includes(item.tileId);
+          const isInHeybe = heybeIds.includes(item.tileId);
           return (
             <button
               key={item.id}
               onClick={() => handleSelectCase(item)}
-              className={`p-3 rounded-xl border text-left transition flex items-center gap-3 ${
+              className={`relative p-3 rounded-xl border text-left transition flex items-center gap-3 ${
                 isSelected
                   ? highContrast
                     ? 'bg-yellow-400/15 border-yellow-400'
@@ -513,17 +524,29 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
                   : 'bg-[#fcfaf5] border-[#e2dacb] hover:border-stone-500'
               }`}
             >
-              <img
-                src={tile.image}
-                alt={tile.title[lang]}
-                className="w-12 h-12 object-contain shrink-0"
-              />
+              <div className="relative shrink-0">
+                <img
+                  src={tile.image}
+                  alt={tile.title[lang]}
+                  className="w-12 h-12 object-contain"
+                />
+                {isInHeybe && (
+                  <span
+                    className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full ring-2 ${
+                      highContrast
+                        ? 'bg-yellow-400 ring-zinc-900'
+                        : 'bg-amber-600 ring-white'
+                    }`}
+                    title={lang === 'tr' ? 'Heybemde' : 'In Bag'}
+                  />
+                )}
+              </div>
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-bold truncate">
                   {isDone ? '✓ ' : ''}
                   {tile.title[lang]}
                 </div>
-                <div className="text-[11px] opacity-65 truncate mt-0.5">
+                <div className="text-[0.6875rem] opacity-65 truncate mt-0.5">
                   {item.techniqueBadge[lang]}
                 </div>
               </div>
@@ -558,7 +581,11 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
                   title={pt.title[lang]}
                   className={`-translate-x-1/2 -translate-y-1/2 absolute w-7 h-7 rounded-full text-xs font-bold transition ${
                     isPtActive
-                      ? 'bg-amber-700 text-white ring-4 ring-amber-700/25 scale-110'
+                      ? highContrast
+                        ? 'bg-yellow-400 text-black ring-4 ring-yellow-400/35 scale-110'
+                        : 'bg-amber-700 text-white ring-4 ring-amber-700/25 scale-110'
+                      : highContrast
+                      ? 'bg-zinc-950/90 text-yellow-300 border border-yellow-400 hover:bg-yellow-400 hover:text-black'
                       : 'bg-stone-900/85 text-white hover:bg-teal-800'
                   }`}
                 >
@@ -570,7 +597,7 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
 
           {/* Yalın Form -> Nakkaş Üslubu Karşılaştırma Çubuğu */}
           <div className="w-full max-w-[380px] space-y-1.5">
-            <div className="flex justify-between text-[11px] font-semibold opacity-70">
+            <div className="flex justify-between text-[0.6875rem] font-semibold opacity-70">
               <span>{lang === 'tr' ? 'Yalın Gözlem Eskizi' : 'Plain Sketch View'}</span>
               <span>{lang === 'tr' ? 'Nakkaşın Sırlı Üslubu' : 'Illuminator’s Glazed Style'}</span>
             </div>
@@ -580,7 +607,12 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
               max={100}
               value={stylizationLevel}
               onChange={(e) => setStylizationLevel(Number(e.target.value))}
-              className="w-full accent-teal-800 cursor-pointer"
+              aria-label={
+                lang === 'tr' ? 'Stilizasyon seviyesi' : 'Stylization level'
+              }
+              className={`w-full cursor-pointer ${
+                highContrast ? 'accent-yellow-400' : 'accent-teal-800'
+              }`}
             />
           </div>
         </div>
@@ -588,7 +620,11 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
         {/* Sağ Sütun: Başlık, Üslup Özeti ve Doğadaki Gerçeklik vs Sanatçının Yorumu (7 birim) */}
         <div className="lg:col-span-7 space-y-6">
           <div>
-            <span className="text-xs uppercase tracking-[0.16em] text-teal-800 font-semibold">
+            <span
+              className={`text-xs uppercase tracking-[0.16em] font-semibold ${
+                highContrast ? 'text-yellow-300' : 'text-teal-800'
+              }`}
+            >
               {activeCase.techniqueBadge[lang]}
             </span>
             <h3 className="text-3xl font-bold mt-1">{activeTile.title[lang]}</h3>
@@ -610,7 +646,11 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
                     onClick={() => setActivePointId(pt.id)}
                     className={`w-6 h-6 rounded text-xs font-bold border transition ${
                       pt.id === activePoint.id
-                        ? 'bg-amber-700 text-white border-amber-700'
+                        ? highContrast
+                          ? 'bg-yellow-400 text-black border-yellow-400'
+                          : 'bg-amber-700 text-white border-amber-700'
+                        : highContrast
+                        ? 'border-yellow-700 text-yellow-200 opacity-75 hover:opacity-100'
                         : 'border-stone-300 opacity-70 hover:opacity-100'
                     }`}
                   >
@@ -620,16 +660,28 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3 border-t border-stone-300/60 text-xs sm:text-sm">
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3 border-t text-xs sm:text-sm ${
+                highContrast ? 'border-yellow-800/80' : 'border-stone-300/60'
+              }`}
+            >
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider opacity-60 block">
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wider opacity-60 block">
                   {lang === 'tr' ? 'Doğadaki Hali' : 'In Nature'}
                 </span>
                 <p className="leading-relaxed opacity-85">{activePoint.natureReality[lang]}</p>
               </div>
 
-              <div className="space-y-1.5 sm:border-l sm:border-stone-300/60 sm:pl-5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-800 block">
+              <div
+                className={`space-y-1.5 sm:border-l sm:pl-5 ${
+                  highContrast ? 'sm:border-yellow-800/80' : 'sm:border-stone-300/60'
+                }`}
+              >
+                <span
+                  className={`text-[0.6875rem] font-bold uppercase tracking-wider block ${
+                    highContrast ? 'text-yellow-300' : 'text-teal-800'
+                  }`}
+                >
                   {lang === 'tr' ? 'Nakkaşın Üsluplaştırması' : 'Artist’s Stylization'}
                 </span>
                 <p className="leading-relaxed font-medium">
@@ -648,7 +700,11 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
         }`}
       >
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-teal-800 block">
+          <span
+            className={`text-[0.6875rem] font-bold uppercase tracking-[0.16em] block ${
+              highContrast ? 'text-yellow-300' : 'text-teal-800'
+            }`}
+          >
             {lang === 'tr' ? 'Sanat Okuryazarlığı Değerlendirmesi' : 'Art Literacy Check'}
           </span>
           <p className="text-sm sm:text-base font-semibold mt-0.5">
@@ -666,7 +722,11 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
                 className={`p-4 rounded-xl border text-left text-xs sm:text-sm transition flex items-center ${
                   isChosen
                     ? opt.isCorrect
-                      ? 'bg-teal-800/10 border-teal-800 font-semibold'
+                      ? highContrast
+                        ? 'bg-yellow-400/20 border-yellow-400 text-yellow-100 font-semibold'
+                        : 'bg-teal-800/10 border-teal-800 font-semibold'
+                      : highContrast
+                      ? 'bg-rose-950 border-rose-400 text-rose-200'
                       : 'bg-rose-900/10 border-rose-700'
                     : highContrast
                     ? 'bg-zinc-950 border-yellow-800 hover:border-yellow-400'
@@ -683,7 +743,11 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
           <div
             className={`p-3.5 border-l-2 text-xs sm:text-sm leading-relaxed ${
               chosenOption.isCorrect
-                ? 'border-teal-800 bg-teal-900/5 text-teal-950'
+                ? highContrast
+                  ? 'border-yellow-400 bg-zinc-950 text-yellow-200'
+                  : 'border-teal-800 bg-teal-900/5 text-teal-950'
+                : highContrast
+                ? 'border-rose-400 bg-zinc-950 text-rose-200'
                 : 'border-amber-700 bg-amber-900/5 text-amber-950'
             }`}
           >
