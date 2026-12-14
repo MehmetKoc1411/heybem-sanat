@@ -3,6 +3,7 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-brand: "Poppins", system-ui, -apple-system, sans-serif;
   --color-seljuk-firuze: #0f766e;
   --color-seljuk-kobalt: #1e3a8a;
   --color-seljuk-mor: #581c87;

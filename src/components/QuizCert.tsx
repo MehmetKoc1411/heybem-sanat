@@ -747,8 +747,8 @@ export const QuizCert: React.FC<QuizCertProps> = ({
                   <div className="flex justify-center">
                     <div className="w-24 h-24 rounded-full border-2 border-[#0f766e] bg-[#0f766e]/10 flex items-center justify-center p-1">
                       <div className="w-full h-full rounded-full border border-[#b47b2b] flex flex-col items-center justify-center leading-tight">
-                        <span className="text-[0.625rem] font-bold tracking-wider text-[#0f766e]">
-                          HEYBEM SANAT
+                        <span className="font-brand text-[0.625rem] font-medium tracking-wide text-[#0f766e]">
+                          heybem sanat
                         </span>
                         <span className="font-serif text-xs font-bold text-[#1e3a8a] my-0.5">
                           {lang === 'tr' ? 'İCAZET MÜHRÜ' : 'OFFICIAL SEAL'}
@@ -764,8 +764,14 @@ export const QuizCert: React.FC<QuizCertProps> = ({
                     <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-stone-500 block">
                       {lang === 'tr' ? 'Dijital Kültür Atölyesi' : 'Digital Heritage Studio'}
                     </span>
-                    <span className="font-serif text-xl font-bold text-stone-900 block border-b border-[#c4b596] pb-1 mx-auto max-w-[180px]">
-                      Heybem Sanat
+                    <span className="flex justify-center border-b border-[#c4b596] pb-1.5 pt-0.5 mx-auto max-w-[180px]">
+                      <img
+                        src="/images/heybem-sanat-logo.png"
+                        alt="heybem sanat"
+                        width={908}
+                        height={154}
+                        className="h-5 w-auto object-contain"
+                      />
                     </span>
                   </div>
                 </div>

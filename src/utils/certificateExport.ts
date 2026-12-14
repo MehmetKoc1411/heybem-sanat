@@ -303,8 +303,8 @@ export async function renderCertificateBlob(data: CertificateRenderData): Promis
   ctx.stroke();
 
   ctx.fillStyle = '#0f766e';
-  ctx.font = '700 13px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('HEYBEM SANAT', 0, -14);
+  ctx.font = '500 13px "Poppins", system-ui, sans-serif';
+  ctx.fillText('heybem sanat', 0, -14);
   ctx.fillStyle = '#1e3a8a';
   ctx.font = '700 15px "Cormorant Garamond", Georgia, serif';
   ctx.fillText(data.lang === 'tr' ? 'İCAZET MÜHRÜ' : 'OFFICIAL SEAL', 0, 6);
@@ -313,7 +313,7 @@ export async function renderCertificateBlob(data: CertificateRenderData): Promis
   ctx.fillText('KUBADABAD', 0, 24);
   ctx.restore();
 
-  // Sağ: Program İmzası
+  // Sağ: Program İmzası (heybem sanat logosu)
   ctx.fillStyle = '#78716c';
   ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
   ctx.fillText(
@@ -321,9 +321,16 @@ export async function renderCertificateBlob(data: CertificateRenderData): Promis
     W - 330,
     footerY - 22
   );
-  ctx.fillStyle = '#1c1917';
-  ctx.font = '700 24px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText('Heybem Sanat', W - 330, footerY + 12);
+  const logoImg = await loadImage('/images/heybem-sanat-logo.png');
+  if (logoImg) {
+    const logoH = 28;
+    const logoW = (logoImg.width / logoImg.height) * logoH;
+    ctx.drawImage(logoImg, W - 330 - logoW / 2, footerY + 12 - logoH / 2, logoW, logoH);
+  } else {
+    ctx.fillStyle = '#1c1917';
+    ctx.font = '400 24px "Poppins", system-ui, sans-serif';
+    ctx.fillText('heybem sanat', W - 330, footerY + 12);
+  }
   ctx.strokeStyle = '#c4b596';
   ctx.lineWidth = 1;
   ctx.beginPath();

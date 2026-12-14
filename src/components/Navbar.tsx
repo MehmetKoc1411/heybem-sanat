@@ -33,8 +33,24 @@ export const Navbar: React.FC<NavbarProps> = ({
               ? 'Konya Karatay Medresesi • 13. Yüzyıl Mirası'
               : 'Konya Karatay Madrasa • 13th Century Heritage'}
           </span>
-          <div className="flex items-baseline gap-3">
-            <h1 className="text-3xl font-bold tracking-tight">Heybem Sanat</h1>
+          <div className="flex items-center gap-3">
+            <h1 className="flex items-center">
+              <span className="sr-only">heybem sanat</span>
+              <span
+                aria-hidden="true"
+                className="inline-block h-7 sm:h-8 aspect-[908/154] bg-current"
+                style={{
+                  WebkitMaskImage: 'url(/images/heybem-sanat-logo.png)',
+                  maskImage: 'url(/images/heybem-sanat-logo.png)',
+                  WebkitMaskSize: 'contain',
+                  maskSize: 'contain',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskPosition: 'left center',
+                  maskPosition: 'left center',
+                }}
+              />
+            </h1>
             <span className="text-sm opacity-70 hidden sm:inline">
               — {lang === 'tr' ? 'Kubadabad’ın Konuşan Yıldızları' : 'The Talking Stars of Kubadabad'}
             </span>
