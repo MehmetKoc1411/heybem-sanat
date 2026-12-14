@@ -15,10 +15,10 @@ export const StepTracker: React.FC<StepTrackerProps> = ({
   highContrast,
 }) => {
   const steps: { id: StepId; num: string; label: Record<Language, string> }[] = [
-    { id: 'cirak', num: 'I', label: { tr: 'Yıldızlı Sergi (Çırak)', en: 'Star Exhibition (Apprentice)' } },
-    { id: 'kalfa', num: 'II', label: { tr: 'Üslup ve Stilizasyon (Kalfa)', en: 'Style & Stylization (Journeyman)' } },
-    { id: 'usta', num: 'III', label: { tr: 'Yıldız Kurgusu (Usta)', en: 'Star Assembly (Master)' } },
-    { id: 'elci', num: 'IV', label: { tr: 'Kültür Elçisi İcazeti', en: 'Ambassador Certificate' } },
+    { id: 'cirak', num: 'I', label: { tr: 'Yıldızlı Sergi', en: 'Star Exhibition' } },
+    { id: 'kalfa', num: 'II', label: { tr: 'Üslup ve Stilizasyon', en: 'Style & Stylization' } },
+    { id: 'usta', num: 'III', label: { tr: 'Yıldız Kurgusu', en: 'Star Assembly' } },
+    { id: 'elci', num: 'IV', label: { tr: 'Kültür Elçisi İcazeti', en: 'Certificate' } },
     { id: 'rehber', num: 'V', label: { tr: 'Öğretmen Rehberi', en: 'Teacher Guide' } },
     { id: 'kaynakca', num: 'VI', label: { tr: 'Kaynakça', en: 'References' } },
   ];
@@ -29,14 +29,15 @@ export const StepTracker: React.FC<StepTrackerProps> = ({
         highContrast ? 'bg-zinc-950 border-yellow-800' : 'bg-[#efeae0] border-[#dfd8c8]'
       }`}
     >
-      <div className="max-w-5xl mx-auto px-6 flex items-center gap-6 overflow-x-auto">
+      <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-start md:justify-between gap-x-4 gap-y-0.5">
         {steps.map((step) => {
           const active = currentStep === step.id;
           return (
             <button
               key={step.id}
+              type="button"
               onClick={() => setCurrentStep(step.id)}
-              className={`py-3.5 text-sm whitespace-nowrap border-b-2 transition flex items-center gap-2 ${
+              className={`py-3 text-[0.8125rem] sm:text-sm whitespace-nowrap border-b-2 transition flex items-center gap-1.5 ${
                 active
                   ? highContrast
                     ? 'border-yellow-400 text-yellow-300 font-bold'

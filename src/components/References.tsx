@@ -63,8 +63,8 @@ const REFERENCES_LIST: ReferenceEntry[] = [
       'Uğurlu, K. (2002). Kubâdâbâd Sarayı. Türkiye Diyanet Vakfı İslâm Ansiklopedisi (Cilt 26, ss. 299–300). Ankara: TDV Yayınları.',
     url: 'https://islamansiklopedisi.org.tr/kubadabad-sarayi',
     scope: {
-      tr: 'Kubadabad Sarayı’nın Beyşehir Gölü kıyısındaki konumu, I. Alâeddin Keykubad dönemi inşası (1236 civarı) ve kazı tarihçesi.',
-      en: 'Location of Kubadabad Palace on Lake Beyşehir, construction under Sultan Alaeddin Keykubad I (c. 1236), and excavation history.',
+      tr: 'Kubadabad Sarayı’nın Beyşehir Gölü kıyısındaki konumu, I. Alâeddin Keykubad dönemi inşası (1226–1236) ve kazı tarihçesi.',
+      en: 'Location of Kubadabad Palace on Lake Beyşehir, construction under Sultan Alaeddin Keykubad I (1226–1236), and excavation history.',
     },
   },
   {
@@ -125,8 +125,8 @@ export const References: React.FC<ReferencesProps> = ({ lang, highContrast }) =>
     {
       label: { tr: 'Dönem ve Bânisi', en: 'Era & Patron' },
       value: {
-        tr: '13. yüzyıl (1236 civarı) — Anadolu Selçuklu Sultanı I. Alâeddin Keykubad',
-        en: '13th Century (c. 1236) — Anatolian Seljuk Sultan Alaeddin Keykubad I',
+        tr: '13. yüzyıl (1226–1236) — Anadolu Selçuklu Sultanı I. Alâeddin Keykubad',
+        en: '13th Century (1226–1236) — Anatolian Seljuk Sultan Alaeddin Keykubad I',
       },
     },
     {
