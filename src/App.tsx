@@ -6,6 +6,7 @@ import { AlchemyLab } from './components/AlchemyLab';
 import { MatchGame } from './components/MatchGame';
 import { StarPuzzle } from './components/StarPuzzle';
 import { QuizCert } from './components/QuizCert';
+import { TeacherGuide } from './components/TeacherGuide';
 import { References } from './components/References';
 import { TILES_DATA } from './data/tilesData';
 import { loadAppState, saveAppState } from './utils/storage';
@@ -188,15 +189,7 @@ export function App() {
         )}
 
         {currentStep === 'rehber' && (
-          <div
-            className={`p-10 rounded-xl border text-center opacity-80 ${
-              highContrast ? 'bg-zinc-900 border-yellow-700' : 'border-stone-300/80'
-            }`}
-          >
-            {lang === 'tr'
-              ? 'Sıradaki adımda 5. Basamak (Öğretmen Rehberi) bileşenini ekleyeceğiz.'
-              : 'Next, we will add Step 5 (Teacher Guide) component.'}
-          </div>
+          <TeacherGuide lang={lang} highContrast={highContrast} />
         )}
 
         {currentStep === 'kaynakca' && (
