@@ -200,21 +200,6 @@ export const TILES_DATA: TileItem[] = [
       },
       {
         question: {
-          tr: 'Bu çinide figür ve meyve motiflerinde öne çıkan iki geleneksel renk hangisidir?',
-          en: 'Which two traditional colors stand out in the bird and fruit motifs of this tile?'
-        },
-        options: {
-          tr: ['Kobalt mavisi ve patlıcan moru', 'Sarı ve turuncu', 'Kırmızı ve pembe'],
-          en: ['Cobalt blue and aubergine purple', 'Yellow and orange', 'Red and pink']
-        },
-        correctIndex: 0,
-        hint: {
-          tr: 'Kuşun gövde rengi ile yan dallardaki yuvarlak meyvelerin rengine bak.',
-          en: 'Look at the color of the bird’s body and the round fruits on the branches.'
-        }
-      },
-      {
-        question: {
           tr: 'Kubadabad çinileri günümüzde hangi müzede sergilenmektedir?',
           en: 'In which museum are Kubadabad tiles exhibited today?'
         },
@@ -297,21 +282,6 @@ export const TILES_DATA: TileItem[] = [
           tr: 'Kubadabad çinilerinin tamamının ortak yıldız formunu hatırla.',
           en: 'Remember the signature star form of Kubadabad tiles.'
         }
-      },
-      {
-        question: {
-          tr: 'Bu figür Selçuklu saray yaşamının hangi geleneğine ışık tutar?',
-          en: 'Which tradition of Seljuk palace life does this figure illuminate?'
-        },
-        options: {
-          tr: ['Saray av törenleri', 'Deniz ticareti', 'Tarım hasadı'],
-          en: ['Royal hunting ceremonies', 'Maritime trade', 'Agricultural harvest']
-        },
-        correctIndex: 0,
-        hint: {
-          tr: 'Hikâyede sultanın hangi törenlerinde yürüdüğünü söylüyordu?',
-          en: 'Which ceremonies of the Sultan did it mention walking in?'
-        }
       }
     ]
   },
@@ -370,32 +340,17 @@ export const TILES_DATA: TileItem[] = [
       },
       {
         question: {
-          tr: 'Hayat Ağacı motifinin temel sembolik anlamı nedir?',
-          en: 'What is the core symbolic meaning of the Tree of Life?'
-        },
-        options: {
-          tr: ['Bereket ve yaşamın sürekliliği', 'Yalnızlık', 'Korku'],
-          en: ['Abundance and continuity of life', 'Solitude', 'Fear']
-        },
-        correctIndex: 0,
-        hint: {
-          tr: 'Doğanın canlılığını ve çoğalmasını simgeleyen kavram.',
-          en: 'The concept symbolizing nature’s vitality and growth.'
-        }
-      },
-      {
-        question: {
           tr: 'Anadolu Selçuklu çinilerinde Hayat Ağacı genellikle ne ile birlikte tasvir edilir?',
           en: 'What is often depicted alongside the Tree of Life in Seljuk tiles?'
         },
         options: {
-          tr: ['Dallarına konan kuşlar', 'Yelkenli gemiler', 'Saat kuleleri'],
-          en: ['Birds perched on its branches', 'Sailing ships', 'Clock towers']
+          tr: ['İki yanında duran simetrik kuşlar', 'Yelkenli gemiler', 'Saat kuleleri'],
+          en: ['Symmetrical birds flanking the tree', 'Sailing ships', 'Clock towers']
         },
         correctIndex: 0,
         hint: {
-          tr: 'Dallarına konan kanatlı canlıları hatırla.',
-          en: 'Recall the winged creatures perching on its branches.'
+          tr: 'Ağacın iki yanındaki kanatlı canlılara bak.',
+          en: 'Look at the winged creatures flanking the tree.'
         }
       }
     ]
@@ -552,21 +507,6 @@ export const TILES_DATA: TileItem[] = [
           tr: 'Çinideki yüz ve kanat detaylarına dikkat et.',
           en: 'Look closely at the face and wings on the tile.'
         }
-      },
-      {
-        question: {
-          tr: 'Balık motifi Anadolu kültüründe neyin sembolüdür?',
-          en: 'What does the fish motif symbolize in Anatolian culture?'
-        },
-        options: {
-          tr: ['Bolluk ve bereketin', 'Kuraklığın', 'Karanlığın'],
-          en: ['Abundance and fertility', 'Drought', 'Darkness']
-        },
-        correctIndex: 0,
-        hint: {
-          tr: 'Gölün insanlara sunduğu nimetleri düşün.',
-          en: 'Think about the bounty a lake provides.'
-        }
       }
     ]
   },
@@ -608,21 +548,6 @@ export const TILES_DATA: TileItem[] = [
       }
     ],
     quiz: [
-      {
-        question: {
-          tr: 'İnsan Yüzlü Güneş çinisindeki yüz tasviri hangi Selçuklu sanat üslubuna örnektir?',
-          en: 'Which Seljuk artistic style is exemplified by the face on the Human-Faced Sun tile?'
-        },
-        options: {
-          tr: ['Badem gözlü, dolgun yanaklı "Ay Yüzlü" üslup', 'Soyut kübist portre', 'Keskin profilli heykel üslubu'],
-          en: ['Almond-eyed, full-cheeked "Moon-Faced" style', 'Abstract cubist portrait', 'Sharp profile sculpture style']
-        },
-        correctIndex: 0,
-        hint: {
-          tr: 'Yüzün yuvarlaklığına, badem gözlerine ve yanaklarındaki beneklere bak.',
-          en: 'Look at the round face, almond eyes, and delicate cheek dots.'
-        }
-      },
       {
         question: {
           tr: 'Güneş kursunun çevresinden yıldız köşelerine uzanan çiftli çizgiler neyi betimler?',
@@ -710,21 +635,6 @@ export const TILES_DATA: TileItem[] = [
       },
       {
         question: {
-          tr: 'Av Köpeği çinisinde arka plan bitkisel desenleri neyi ifade eder?',
-          en: 'What do the floral background patterns in the Hunting Hound tile represent?'
-        },
-        options: {
-          tr: ['Doğal av ortamını ve bahçeleri', 'Deniz dalgalarını', 'Bulutları'],
-          en: ['Natural hunting grounds and gardens', 'Sea waves', 'Clouds']
-        },
-        correctIndex: 0,
-        hint: {
-          tr: 'Figürün etrafındaki yaprak ve dal kıvrımlarına bak.',
-          en: 'Look at the leaves and vines around the figure.'
-        }
-      },
-      {
-        question: {
           tr: 'Bu eser hangi yüzyıla aittir?',
           en: 'To which century does this artifact belong?'
         },
@@ -795,21 +705,6 @@ export const TILES_DATA: TileItem[] = [
       },
       {
         question: {
-          tr: 'Sfenks figürünün insan başı neyi simgeler?',
-          en: 'What does the human head of the Sphinx symbolize?'
-        },
-        options: {
-          tr: ['Aklı ve bilgeliği', 'Hızlı koşmayı', 'Yüzmeyi'],
-          en: ['Intellect and wisdom', 'Fast running', 'Swimming']
-        },
-        correctIndex: 0,
-        hint: {
-          tr: 'İnsanı diğer canlılardan ayıran düşünme gücünü düşün.',
-          en: 'Think of the reasoning power unique to humans.'
-        }
-      },
-      {
-        question: {
           tr: 'Kanatlı Sfenks saray mimarisinde hangi amaçla kullanılmıştır?',
           en: 'For what purpose was the Winged Sphinx used in palace architecture?'
         },
@@ -876,21 +771,6 @@ export const TILES_DATA: TileItem[] = [
         hint: {
           tr: 'Figürün ismindeki ilk kelimeye dikkat et.',
           en: 'Pay attention to the first word in the figure’s name.'
-        }
-      },
-      {
-        question: {
-          tr: 'Taçlı Harpi figürü hangi değerleri bir araya getirir?',
-          en: 'Which values does the Crowned Harpy unite?'
-        },
-        options: {
-          tr: ['Hükümdarlık saygınlığı ve sanatsal zarafet', 'Tarımsal üretim', 'Denizcilik'],
-          en: ['Royal dignity and artistic grace', 'Agricultural production', 'Seafaring']
-        },
-        correctIndex: 0,
-        hint: {
-          tr: 'Taç ve kuş zarafetinin birleşimini düşün.',
-          en: 'Think about the combination of a crown and avian grace.'
         }
       },
       {

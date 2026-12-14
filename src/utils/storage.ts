@@ -14,6 +14,9 @@ export interface PersistedAppState {
   completedPuzzleIds: string[];
   matchRoundSeed: number;
   matchedTileIds: string[];
+  studentName: string;
+  studentSchool: string;
+  bestQuizScore: number | null;
 }
 
 const VALID_STEPS: StepId[] = ['cirak', 'kalfa', 'usta', 'elci', 'rehber'];
@@ -30,6 +33,9 @@ export const DEFAULT_APP_STATE: PersistedAppState = {
   completedPuzzleIds: [],
   matchRoundSeed: 0,
   matchedTileIds: [],
+  studentName: '',
+  studentSchool: '',
+  bestQuizScore: null,
 };
 
 function filterValidTileIds(value: unknown): string[] | null {
@@ -75,6 +81,16 @@ export function loadAppState(): PersistedAppState {
       data.matchRoundSeed >= 0
         ? data.matchRoundSeed
         : 0;
+    const studentName = typeof data.studentName === 'string' ? data.studentName.slice(0, 48) : '';
+    const studentSchool =
+      typeof data.studentSchool === 'string' ? data.studentSchool.slice(0, 56) : '';
+    const bestQuizScore =
+      typeof data.bestQuizScore === 'number' &&
+      Number.isInteger(data.bestQuizScore) &&
+      data.bestQuizScore >= 0 &&
+      data.bestQuizScore <= 6
+        ? data.bestQuizScore
+        : null;
 
     return {
       lang,
@@ -87,6 +103,9 @@ export function loadAppState(): PersistedAppState {
       completedPuzzleIds,
       matchRoundSeed,
       matchedTileIds,
+      studentName,
+      studentSchool,
+      bestQuizScore,
     };
   } catch {
     return DEFAULT_APP_STATE;

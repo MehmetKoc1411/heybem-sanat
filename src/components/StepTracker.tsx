@@ -18,7 +18,7 @@ export const StepTracker: React.FC<StepTrackerProps> = ({
     { id: 'cirak', num: 'I', label: { tr: 'Yıldızlı Sergi (Çırak)', en: 'Star Exhibition (Apprentice)' } },
     { id: 'kalfa', num: 'II', label: { tr: 'Üslup ve Stilizasyon (Kalfa)', en: 'Style & Stylization (Journeyman)' } },
     { id: 'usta', num: 'III', label: { tr: 'Yıldız Kurgusu (Usta)', en: 'Star Assembly (Master)' } },
-    { id: 'elci', num: 'IV', label: { tr: 'Kalfalık İcazeti (Elçi)', en: 'Certificate (Ambassador)' } },
+    { id: 'elci', num: 'IV', label: { tr: 'Kültür Elçisi İcazeti', en: 'Ambassador Certificate' } },
     { id: 'rehber', num: 'V', label: { tr: 'Öğretmen Rehberi', en: 'Teacher Guide' } },
   ];
 

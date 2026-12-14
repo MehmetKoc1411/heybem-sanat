@@ -5,6 +5,7 @@ import { Gallery } from './components/Gallery';
 import { AlchemyLab } from './components/AlchemyLab';
 import { MatchGame } from './components/MatchGame';
 import { StarPuzzle } from './components/StarPuzzle';
+import { QuizCert } from './components/QuizCert';
 import { TILES_DATA } from './data/tilesData';
 import { loadAppState, saveAppState } from './utils/storage';
 import type { Language, StepId, TileItem } from './types';
@@ -24,6 +25,9 @@ export function App() {
   );
   const [matchRoundSeed, setMatchRoundSeed] = useState<number>(initialState.matchRoundSeed);
   const [matchedTileIds, setMatchedTileIds] = useState<string[]>(initialState.matchedTileIds);
+  const [studentName, setStudentName] = useState<string>(initialState.studentName);
+  const [studentSchool, setStudentSchool] = useState<string>(initialState.studentSchool);
+  const [bestQuizScore, setBestQuizScore] = useState<number | null>(initialState.bestQuizScore);
 
   const selectedTile: TileItem =
     TILES_DATA.find((t) => t.id === selectedTileId) ?? TILES_DATA[0];
@@ -40,6 +44,9 @@ export function App() {
       completedPuzzleIds,
       matchRoundSeed,
       matchedTileIds,
+      studentName,
+      studentSchool,
+      bestQuizScore,
     });
   }, [
     lang,
@@ -52,6 +59,9 @@ export function App() {
     completedPuzzleIds,
     matchRoundSeed,
     matchedTileIds,
+    studentName,
+    studentSchool,
+    bestQuizScore,
   ]);
 
   useEffect(() => {
@@ -158,15 +168,33 @@ export function App() {
           />
         )}
 
-        {(currentStep === 'elci' || currentStep === 'rehber') && (
+        {currentStep === 'elci' && (
+          <QuizCert
+            lang={lang}
+            highContrast={highContrast}
+            heybeIds={heybeIds}
+            glazedTileIds={glazedTileIds}
+            completedPuzzleIds={completedPuzzleIds}
+            studentName={studentName}
+            setStudentName={setStudentName}
+            studentSchool={studentSchool}
+            setStudentSchool={setStudentSchool}
+            bestQuizScore={bestQuizScore}
+            onFinishQuiz={(newScore) =>
+              setBestQuizScore((prev) => (prev === null ? newScore : Math.max(prev, newScore)))
+            }
+          />
+        )}
+
+        {currentStep === 'rehber' && (
           <div
             className={`p-10 rounded-xl border text-center opacity-80 ${
               highContrast ? 'bg-zinc-900 border-yellow-700' : 'border-stone-300/80'
             }`}
           >
             {lang === 'tr'
-              ? 'Sıradaki adımda 4. Basamak (Kalfalık İcazeti & Bilgi Yarışması) ve 5. Basamak (Öğretmen Rehberi) bileşenlerini ekleyeceğiz.'
-              : 'Next, we will add Step 4 (Certificate & Quiz) and Step 5 (Teacher Guide) components.'}
+              ? 'Sıradaki adımda 5. Basamak (Öğretmen Rehberi) bileşenini ekleyeceğiz.'
+              : 'Next, we will add Step 5 (Teacher Guide) component.'}
           </div>
         )}
       </main>

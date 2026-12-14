@@ -360,7 +360,7 @@ export const StarPuzzle: React.FC<StarPuzzleProps> = ({
                   }`}
                 >
                   {lang === 'tr'
-                    ? '4. Basamağa Geç (Kalfalık İcazeti) →'
+                    ? '4. Basamağa Geç (Kültür Elçisi İcazeti) →'
                     : 'Proceed to Step 4 (Certificate) →'}
                 </button>
               </div>
