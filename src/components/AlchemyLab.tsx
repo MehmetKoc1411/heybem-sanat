@@ -43,8 +43,8 @@ const STYLIZATION_CASES: StylizationCase[] = [
       en: 'Vegetal Scroll Stylization',
     },
     summary: {
-      tr: 'Selçuklu nakkaşı doğadaki kuşu birebir kopyalamamış; kuyruk ve kanat tüylerini saray süslemelerindeki kıvrık dallara (rumi motifine) dönüştürerek yıldız çerçevesine uydurmuştur.',
-      en: 'Instead of copying a bird literally, the Seljuk illuminator transformed its tail and wing feathers into swirling vegetal scrolls (rumi motifs) to fit the star frame.',
+      tr: 'Selçuklu çini sanatçısı doğadaki kuşu birebir kopyalamamış; kuyruk ve kanat tüylerini saray süslemelerindeki kıvrık dallara (rumi motifine) dönüştürerek yıldız çerçevesine uydurmuştur.',
+      en: 'Instead of copying a bird literally, the Seljuk tile artist transformed its tail and wing feathers into swirling vegetal scrolls (rumi motifs) to fit the star frame.',
     },
     points: [
       {
@@ -60,7 +60,7 @@ const STYLIZATION_CASES: StylizationCase[] = [
           en: 'In nature, bird tail feathers grow straight and parallel.',
         },
         artisticStylization: {
-          tr: 'Nakkaş, kobalt mavisi kuyruğu iki uzun kol halinde aşağı indirip uçlarını zarifçe kıvırarak sekiz köşeli yıldızın alt köşesini doldurmuştur.',
+          tr: 'Çini sanatçısı, kobalt mavisi kuyruğu iki uzun kol halinde aşağı indirip uçlarını zarifçe kıvırarak sekiz köşeli yıldızın alt köşesini doldurmuştur.',
           en: 'The artist extended the cobalt tail in two graceful ribbons curling at the tips to fit the lower point of the 8-pointed star.',
         },
       },
@@ -172,8 +172,8 @@ const STYLIZATION_CASES: StylizationCase[] = [
           en: 'A real leopard’s coat has complex markings and light-and-shadow transitions.',
         },
         artisticStylization: {
-          tr: 'Nakkaş karmaşık kürk dokusunu sadeleştirerek gövdeyi derin kobalt mavisi ve patlıcan moru uyumuyla net bir silüete dönüştürmüştür.',
-          en: 'The illuminator simplified the complex fur into a bold, clean silhouette of deep cobalt blue accented with aubergine purple.',
+          tr: 'Çini sanatçısı karmaşık kürk dokusunu sadeleştirerek gövdeyi derin kobalt mavisi ve patlıcan moru uyumuyla net bir silüete dönüştürmüştür.',
+          en: 'The tile artist simplified the complex fur into a bold, clean silhouette of deep cobalt blue accented with aubergine purple.',
         },
       },
       {
@@ -284,8 +284,8 @@ const STYLIZATION_CASES: StylizationCase[] = [
           en: 'A real bird’s chest has only plumage.',
         },
         artisticStylization: {
-          tr: 'Nakkaş, figürün merkezine "Es-Sultan" yazısını yerleştirerek canlı figürü doğrudan devlet mührüne dönüştürmüştür.',
-          en: 'The illuminator placed the inscription "Al-Sultan" at the chest, turning a living creature into a royal seal.',
+          tr: 'Çini sanatçısı, figürün merkezine "Es-Sultan" yazısını yerleştirerek canlı figürü doğrudan devlet mührüne dönüştürmüştür.',
+          en: 'The tile artist placed the inscription "Al-Sultan" at the chest, turning a living creature into a royal seal.',
         },
       },
     ],
@@ -491,8 +491,8 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
           </h2>
           <p className="text-sm opacity-75 mt-1 max-w-3xl">
             {lang === 'tr'
-              ? 'Selçuklu nakkaşı doğadaki bir canlıyı fotoğraf gibi birebir çizmez; onu kendi sanat diline göre sadeleştirir, bitkisel kıvrımlarla süsler ve yıldız formuna uydurur.'
-              : 'Seljuk illuminators never copied living creatures literally; they simplified forms, enriched them with vegetal curves, and harmonized them with the star frame.'}
+              ? 'Selçuklu çini sanatçısı doğadaki bir canlıyı fotoğraf gibi birebir çizmez; onu kendi sanat diline göre sadeleştirir, bitkisel kıvrımlarla süsler ve yıldız formuna uydurur.'
+              : 'Seljuk tile artists never copied living creatures literally; they simplified forms, enriched them with vegetal curves, and harmonized them with the star frame.'}
           </p>
         </div>
 
@@ -595,11 +595,13 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
             })}
           </div>
 
-          {/* Yalın Form -> Nakkaş Üslubu Karşılaştırma Çubuğu */}
+          {/* Yalın Form -> Çini Sanatçısı Üslubu Karşılaştırma Çubuğu */}
           <div className="w-full max-w-[380px] space-y-1.5">
             <div className="flex justify-between text-[0.6875rem] font-semibold opacity-70">
               <span>{lang === 'tr' ? 'Yalın Gözlem Eskizi' : 'Plain Sketch View'}</span>
-              <span>{lang === 'tr' ? 'Nakkaşın Sırlı Üslubu' : 'Illuminator’s Glazed Style'}</span>
+              <span>
+                {lang === 'tr' ? 'Çini Sanatçısının Sırlı Üslubu' : 'Tile Artist’s Glazed Style'}
+              </span>
             </div>
             <input
               type="range"
@@ -682,7 +684,7 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
                     highContrast ? 'text-yellow-300' : 'text-teal-800'
                   }`}
                 >
-                  {lang === 'tr' ? 'Nakkaşın Üsluplaştırması' : 'Artist’s Stylization'}
+                  {lang === 'tr' ? 'Çini Sanatçısının Üsluplaştırması' : 'Tile Artist’s Stylization'}
                 </span>
                 <p className="leading-relaxed font-medium">
                   {activePoint.artisticStylization[lang]}

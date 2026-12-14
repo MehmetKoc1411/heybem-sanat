@@ -366,7 +366,7 @@ export const TILES_DATA: TileItem[] = [
       en: 'A dynamic tile figure reflecting the energy, movement, and valor of the Anatolian steppes. Raised forelegs and a windblown mane create a vivid sense of momentum even on static ceramic.'
     },
     story: {
-      tr: 'Orta Asya bozkırlarından Anadolu yaylalarına uzanan yolculukta rüzgârı yelelerimde taşıyan Koşan At’ım! Nakkaş beni sekiz köşeli yıldızın içine yerleştirirken durgun bir heykel gibi değil, rüzgârla yarışan bir adımın tam ortasında yakaladı. Bakışlarımdaki canlılık, Anadolu’nun bitmeyen enerjisidir.',
+      tr: 'Orta Asya bozkırlarından Anadolu yaylalarına uzanan yolculukta rüzgârı yelelerimde taşıyan Koşan At’ım! Çini sanatçısı beni sekiz köşeli yıldızın içine yerleştirirken durgun bir heykel gibi değil, rüzgârla yarışan bir adımın tam ortasında yakaladı. Bakışlarımdaki canlılık, Anadolu’nun bitmeyen enerjisidir.',
       en: 'From the steppes of Central Asia to the plateaus of Anatolia, I am the Galloping Horse carrying the wind in my mane! Captured mid-stride racing the wind, I bring the freedom of the steppes and swiftness to the palace walls.'
     },
     dominantColors: ['kobalt', 'siyah', 'patlican-moru'],
@@ -521,7 +521,7 @@ export const TILES_DATA: TileItem[] = [
       en: 'Set at the heart of the eight-pointed star, this solar disc frames a classic almond-eyed, cheek-freckled "Moon-Faced" Seljuk portrait with curling side locks. Its scalloped halo and paired radiating rays symbolize celestial light, vitality, and cosmic order.'
     },
     story: {
-      tr: 'Ben Kubadabad Sarayı’nın duvarlarından etrafa ışık ve sıcaklık saçan İnsan Yüzlü Güneş’im! Selçuklu nakkaşları güneşi yalnızca gökteki bir ateş küresi değil, hayata nefes veren dingin bir yüz olarak düşledi. Badem gözlerim, yanaklarımdaki üçlü benekler ve sekiz yöne uzanan ışınlarımla saraya aydınlık ve düzen taşırım.',
+      tr: 'Ben Kubadabad Sarayı’nın duvarlarından etrafa ışık ve sıcaklık saçan İnsan Yüzlü Güneş’im! Selçuklu çini sanatçıları güneşi yalnızca gökteki bir ateş küresi değil, hayata nefes veren dingin bir yüz olarak düşledi. Badem gözlerim, yanaklarımdaki üçlü benekler ve sekiz yöne uzanan ışınlarımla saraya aydınlık ve düzen taşırım.',
       en: 'I am the Human-Faced Sun radiating light and warmth from the walls of Kubadabad Palace! Seljuk artists envisioned the sun not merely as a celestial orb, but as a serene, life-giving face whose rays carry clarity and cosmic order across the palace.'
     },
     dominantColors: ['siyah', 'kobalt', 'firuze'],
@@ -731,8 +731,8 @@ export const TILES_DATA: TileItem[] = [
       en: 'A star tile representing royal nobility and artistic refinement with its halo and three-lobed Seljuk crown. Its cobalt-blue chest, upward-sweeping tail, and black rumi background give the figure both mythical lightness and aristocratic dignity.'
     },
     story: {
-      tr: 'Başımdaki hale ve üç dilimli Selçuklu tacıyla sarayın en zarif sakinlerinden biriyim. Nakkaş beni çizerken ne yalnızca bir kuşa ne de insana benzetti; kobalt mavisi tüylerim ve zarif tebessümümle gökyüzünün hafifliğini hükümdarlık makamının saygınlığıyla buluşturdu.',
-      en: 'Wearing my halo and three-lobed Seljuk crown, I am one of the palace’s most graceful residents. Uniting cobalt plumage and avian lightness with royal dignity, the illuminator made me a timeless witness to Seljuk artistic refinement.'
+      tr: 'Başımdaki hale ve üç dilimli Selçuklu tacıyla sarayın en zarif sakinlerinden biriyim. Çini sanatçısı beni çizerken ne yalnızca bir kuşa ne de insana benzetti; kobalt mavisi tüylerim ve zarif tebessümümle gökyüzünün hafifliğini hükümdarlık makamının saygınlığıyla buluşturdu.',
+      en: 'Wearing my halo and three-lobed Seljuk crown, I am one of the palace’s most graceful residents. Uniting cobalt plumage and avian lightness with royal dignity, the tile artist made me a timeless witness to Seljuk artistic refinement.'
     },
     dominantColors: ['kobalt', 'siyah'],
     hotspots: [
