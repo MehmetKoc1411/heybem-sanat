@@ -20,6 +20,7 @@ export const StepTracker: React.FC<StepTrackerProps> = ({
     { id: 'usta', num: 'III', label: { tr: 'Yıldız Kurgusu (Usta)', en: 'Star Assembly (Master)' } },
     { id: 'elci', num: 'IV', label: { tr: 'Kültür Elçisi İcazeti', en: 'Ambassador Certificate' } },
     { id: 'rehber', num: 'V', label: { tr: 'Öğretmen Rehberi', en: 'Teacher Guide' } },
+    { id: 'kaynakca', num: 'VI', label: { tr: 'Kaynakça', en: 'References' } },
   ];
 
   return (

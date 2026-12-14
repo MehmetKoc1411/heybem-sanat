@@ -6,6 +6,7 @@ import { AlchemyLab } from './components/AlchemyLab';
 import { MatchGame } from './components/MatchGame';
 import { StarPuzzle } from './components/StarPuzzle';
 import { QuizCert } from './components/QuizCert';
+import { References } from './components/References';
 import { TILES_DATA } from './data/tilesData';
 import { loadAppState, saveAppState } from './utils/storage';
 import type { Language, StepId, TileItem } from './types';
@@ -196,6 +197,10 @@ export function App() {
               ? 'Sıradaki adımda 5. Basamak (Öğretmen Rehberi) bileşenini ekleyeceğiz.'
               : 'Next, we will add Step 5 (Teacher Guide) component.'}
           </div>
+        )}
+
+        {currentStep === 'kaynakca' && (
+          <References lang={lang} highContrast={highContrast} />
         )}
       </main>
     </div>

@@ -45,16 +45,16 @@ export const MINERALS_DATA: MineralItem[] = [
   },
   {
     id: 'siyah',
-    name: { tr: 'Krom ve Demir Oksit', en: 'Chromium & Iron Oxide' },
+    name: { tr: 'Demir, Manganez ve Krom Oksitleri', en: 'Iron, Manganese & Chromium Oxides' },
     colorName: { tr: 'Çini Siyahı (Kontür)', en: 'Tile Black (Contour)' },
     hex: '#1c1917',
     origin: {
-      tr: 'Kromit ve demir oksit karışımının yüksek sıcaklıkta akmadan sabitlenmesiyle elde edilir.',
-      en: 'Obtained by stabilizing a chromite and iron oxide mix without bleeding at high heat.'
+      tr: 'Demir ve manganez oksitleri (bazı örneklerde kromit katkısıyla) öğütülüp şeffaf sır altına uygulanarak elde edilir.',
+      en: 'Obtained by grinding iron and manganese oxides (with chromite traces in some tiles) and firing them beneath a transparent glaze.'
     },
     story: {
-      tr: 'Figürlerin keskin hatlarını çizen ve diğer renklerin birbirine karışmasını önleyen iskelettir.',
-      en: 'The skeleton that draws sharp figure outlines and prevents other glazes from bleeding.'
+      tr: 'Figürlerin keskin hatlarını çizen ve sır altı boyaların fırında birbirine karışmasını sınırlandıran kontür rengidir.',
+      en: 'The contour pigment that draws crisp figure outlines and frames underglaze colors during firing.'
     }
   }
 ];
@@ -67,12 +67,12 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Çift Başlı Kartal', en: 'Double-Headed Eagle' },
     symbolTag: { tr: 'Koruyuculuk ve Kudret', en: 'Protection and Power' },
     shortDesc: {
-      tr: 'Anadolu Selçuklu Devleti’nin en yüce koruyucu arması olan Çift Başlı Kartal, sekiz köşeli yıldızın tam merkezine mutlak simetriyle işlenmiştir. Göğsündeki madalyonda yer alan "Es-Sultan" yazısı, bu çininin doğrudan Sultan Alâeddin Keykubad’ın taht salonu duvarları için üretildiğini belgeleyen nadir bir saray mührüdür.',
-      en: 'The supreme protective emblem of the Anatolian Seljuk State, the Double-Headed Eagle is set in strict symmetry at the heart of the eight-pointed star. The "Es-Sultan" inscription on its chest proves this tile was crafted specifically for Sultan Alaeddin Keykubad’s throne hall.'
+      tr: 'Anadolu Selçuklu sanatının en güçlü hükümdarlık ve koruyuculuk sembollerinden biri olan Çift Başlı Kartal, sekiz köşeli yıldızın merkezine eksensel simetriyle işlenmiştir. Göğsündeki madalyonda yer alan "Es-Sultan" yazısı, bu çininin Sultan I. Alâeddin Keykubad’ın yaptırdığı Kubadabad Sarayı’nda hükümdarlık simgesi olarak kullanıldığını gösterir.',
+      en: 'One of the foremost emblems of royal sovereignty and protection in Anatolian Seljuk art, the Double-Headed Eagle is composed in axial symmetry at the center of the eight-pointed star. The "Es-Sultan" inscription on its chest links the tile directly to sultanic authority in Kubadabad Palace, built under Sultan Alaeddin Keykubad I.'
     },
     story: {
-      tr: 'Ben Kubadabad Sarayı’nın en yüksek duvarından Beyşehir Gölü’nün ufuklarını gözleyen Çift Başlı Kartal’ım! Bir başım doğudan doğan güneşi, diğer başım batıya uzanan yolları kollar; kanatlarımı açtığımda sarayın üzerine sarsılmaz bir huzur gölgesi düşer. Ustalar göğsümün tam ortasına Sultan Alâeddin Keykubad’ın unvanını işlerken, kobalt mavisi fırça darbeleriyle beni devletin koruyucu mührü kıldılar.',
-      en: 'I am the Double-Headed Eagle watching the horizons of Lake Beyşehir from the highest wall of Kubadabad Palace! One head guards the rising sun in the East while the other watches the western roads, casting a shadow of peace over the court. Bearing Sultan Alaeddin Keykubad’s title upon my chest in deep cobalt, I stand as the protective seal of the realm.'
+      tr: 'Ben Kubadabad Sarayı’nın duvarlarından Beyşehir Gölü’nün ufuklarını gözleyen Çift Başlı Kartal’ım! Bir başım doğudan doğan güneşi, diğer başım batıya uzanan yolları kollar; kanatlarımı açtığımda sarayın üzerine sarsılmaz bir koruyuculuk gölgesi düşer. Ustalar göğsümün tam ortasına "Es-Sultan" unvanını işlerken, kobalt ve firuze tonlarıyla beni hükümdarlığın koruyucu simgesi kıldılar.',
+      en: 'I am the Double-Headed Eagle watching the horizons of Lake Beyşehir from the walls of Kubadabad Palace! One head watches the East while the other guards the West, symbolizing vigilance and protection over the realm. Bearing the title "Es-Sultan" upon my chest in deep cobalt and turquoise, I stand as a royal emblem.'
     },
     dominantColors: ['kobalt', 'firuze', 'siyah'],
     hotspots: [
@@ -82,8 +82,8 @@ export const TILES_DATA: TileItem[] = [
         y: 52,
         label: { tr: 'Göğüsteki "Es-Sultan" Yazısı', en: '"Es-Sultan" Inscription' },
         detail: {
-          tr: 'Kartalın tam göğsünde yer alan bu Arapça yazı, eserin doğrudan Sultan Alâeddin Keykubad’ın saray arması olduğunu kanıtlar.',
-          en: 'This calligraphy on the eagle’s chest proves it served as the royal coat of arms for Sultan Alaeddin Keykubad.'
+          tr: 'Kartalın göğsündeki madalyonda yer alan Arapça "Es-Sultan" ibaresi, eserin Anadolu Selçuklu hükümdarlık ikonografisiyle doğrudan bağını gösterir.',
+          en: 'The Arabic "Es-Sultan" inscription on the eagle’s chest medallion highlights its direct connection to Anatolian Seljuk royal iconography.'
         }
       },
       {
@@ -92,8 +92,8 @@ export const TILES_DATA: TileItem[] = [
         y: 26,
         label: { tr: 'Doğu ve Batıya Bakan İki Baş', en: 'Two Heads Facing East & West' },
         detail: {
-          tr: 'İki farklı yöne bakan başlar, devletin hem doğu hem batı sınırlarındaki uyanıklığını ve koruyucu gücünü simgeler.',
-          en: 'Heads facing opposite directions symbolize vigilance and protective dominion over both East and West.'
+          tr: 'İki farklı yöne bakan başlar, Selçuklu ikonografisinde doğu ve batı üzerindeki hâkimiyeti, uyanıklığı ve koruyucu kudreti simgeler.',
+          en: 'Heads facing opposite directions symbolize dominion over East and West, vigilance, and protective power in Seljuk iconography.'
         }
       }
     ],
@@ -237,8 +237,8 @@ export const TILES_DATA: TileItem[] = [
         y: 38,
         label: { tr: 'Patlıcan Moru Saray Tasması', en: 'Aubergine-Purple Palace Collar' },
         detail: {
-          tr: 'Manganez oksitle elde edilen bu geniş patlıcan moru tasma, parsın vahşi doğadan alınıp sultanın özel av maiyetinde eğitildiğini gösterir.',
-          en: 'This broad manganese-purple collar indicates the leopard was trained for the Sultan’s royal hunting retinue.'
+          tr: 'Manganez oksitle elde edilen bu geniş patlıcan moru tasma, Selçuklu saray av kültüründe evcilleştirilip eğitilen pars geleneğini ve hükümdara bağlılığı yansıtır.',
+          en: 'This broad manganese-purple collar reflects the Seljuk court hunting tradition of tamed leopards and loyalty to the ruler.'
         }
       },
       {
@@ -447,8 +447,8 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Harpi ve Balıklar', en: 'Harpy and Fishes' },
     symbolTag: { tr: 'Gökyüzü ve Su Uyumu', en: 'Harmony of Sky and Water' },
     shortDesc: {
-      tr: 'İnsan başlı kuş figürü ile etrafını saran balıkların Beyşehir Gölü’nün bereketiyle buluştuğu özgün kompozisyondur. Dolgun yanaklı, badem gözlü "Ay Yüzlü" Selçuklu portre üslubunu ve su kültürünü bir arada belgeleyen nadir bir eserdir.',
-      en: 'A distinctive composition where a human-headed bird meets surrounding fishes, reflecting Lake Beyşehir’s abundance. It unites the classic moon-faced Seljuk portrait ideal with lakefront culture.'
+      tr: 'Sanat tarihinde siren (harpi) olarak adlandırılan insan başlı kuş figürü ile etrafındaki balıkların bir arada işlendiği özgün kompozisyondur. Dolgun yanaklı, badem gözlü "Ay Yüzlü" Selçuklu portre üslubunu ve Beyşehir Gölü kıyısındaki sarayın bereketli su kültürünü bir araya getirir.',
+      en: 'A distinctive composition combining a human-headed bird—known in art history as a siren (harpy)—with surrounding fishes. It unites the classic moon-faced Seljuk portrait ideal with the abundant lakefront culture of Lake Beyşehir.'
     },
     story: {
       tr: 'Ben gökyüzünün masalsı yolcusu Harpi, etrafımdakiler ise Beyşehir Gölü’nün bereketli balıkları! Sarayımız göl kıyısında kurulduğu için suyun bolluğu ile göğün bilgeliği benim yıldızımda buluştu. Ay yüzlü tebessümümle, doğanın cömertliğine duyulan şükrü yüzyıllar ötesine taşırım.',
@@ -727,8 +727,8 @@ export const TILES_DATA: TileItem[] = [
     title: { tr: 'Taçlı Harpi', en: 'Crowned Harpy' },
     symbolTag: { tr: 'Hükümdarlık ve Zarafet', en: 'Sovereignty and Grace' },
     shortDesc: {
-      tr: 'Başındaki halesi ve üç dilimli Selçuklu tacıyla saray soyluluğunu ve sanatsal inceliği temsil eden yıldız çinidir. Kobalt mavisi göğsü, yukarı kıvrılan kuyruğu ve zemini saran siyah rumi kıvrımları figüre hem masalsı bir hafiflik hem de aristokrat bir saygınlık kazandırır.',
-      en: 'A star tile representing royal nobility and artistic refinement with its halo and three-lobed Seljuk crown. Its cobalt-blue chest, upward-sweeping tail, and black rumi background give the figure both mythical lightness and aristocratic dignity.'
+      tr: 'Sanat tarihinde siren (harpi) olarak bilinen insan başlı kuş figürünün, başındaki hale ve üç dilimli Selçuklu tacıyla betimlendiği yıldız çinidir. Kobalt mavisi göğsü, yukarı kıvrılan kuyruğu ve zemini saran siyah rumi kıvrımları figüre hem mitolojik bir zarafet hem de saray saygınlığı kazandırır.',
+      en: 'A star tile depicting a crowned siren (harpy)—a mythical human-headed bird—wearing a halo and three-lobed Seljuk crown. Its cobalt-blue chest, upward-sweeping tail, and black rumi background give the figure both mythical grace and courtly dignity.'
     },
     story: {
       tr: 'Başımdaki hale ve üç dilimli Selçuklu tacıyla sarayın en zarif sakinlerinden biriyim. Çini sanatçısı beni çizerken ne yalnızca bir kuşa ne de insana benzetti; kobalt mavisi tüylerim ve zarif tebessümümle gökyüzünün hafifliğini hükümdarlık makamının saygınlığıyla buluşturdu.',
