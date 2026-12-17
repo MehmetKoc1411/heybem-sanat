@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Volume2 } from 'lucide-react';
 import { TILES_DATA, MINERALS_DATA } from '../data/tilesData';
 import { TileLightbox } from './TileLightbox';
 import type { Language, TileCategory, TileHotspot, TileItem } from '../types';
@@ -108,6 +109,7 @@ export const Gallery: React.FC<GalleryProps> = ({
         {filteredTiles.map((tile) => {
           const isSelected = tile.id === selectedTile.id;
           const isSaved = heybeIds.includes(tile.id);
+          const hasAudio = Boolean(tile.audioUrl?.[lang]);
           return (
             <button
               key={tile.id}
@@ -131,6 +133,18 @@ export const Gallery: React.FC<GalleryProps> = ({
                     className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-600 ring-2 ring-white"
                     title={lang === 'tr' ? 'Heybemde' : 'In Bag'}
                   />
+                )}
+                {hasAudio && (
+                  <span
+                    className={`absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center shadow-xs ${
+                      highContrast
+                        ? 'bg-yellow-400 text-black'
+                        : 'bg-teal-800 text-white'
+                    }`}
+                    title={lang === 'tr' ? 'Sesli anlatım mevcut' : 'Audio narration available'}
+                  >
+                    <Volume2 className="w-2.5 h-2.5" />
+                  </span>
                 )}
               </div>
               <span className="text-[0.6875rem] font-medium leading-tight mt-2 line-clamp-2">
@@ -309,13 +323,25 @@ export const Gallery: React.FC<GalleryProps> = ({
             </p>
           </div>
 
-          <div className="space-y-2 pt-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-[0.16em] opacity-60 font-semibold">
+          <div className="space-y-2.5 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs uppercase tracking-[0.16em] opacity-60 font-semibold inline-flex items-center gap-1.5">
+                {activeAudio && (
+                  <Volume2
+                    className={`w-3.5 h-3.5 ${highContrast ? 'text-yellow-300' : 'text-teal-800'}`}
+                  />
+                )}
                 {lang === 'tr' ? 'Yıldızın Anlattığı' : 'Voice of the Star'}
               </span>
               {activeAudio ? (
-                <audio controls src={activeAudio} className="h-8" />
+                <audio
+                  key={activeAudio}
+                  controls
+                  preload="metadata"
+                  className="h-9 max-w-full"
+                >
+                  <source src={activeAudio} type="audio/mp4" />
+                </audio>
               ) : (
                 <span className="text-xs opacity-50 italic">
                   {lang === 'tr' ? 'Sesli anlatım hazırlanıyor' : 'Audio narration pending'}

@@ -173,6 +173,7 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Beyşehir Gölü’nün sabah rüzgârı saray pencerelerinden içeri süzüldüğünde, kobalt mavisi tüylerim ve iki yanımdaki meyveli bahar dalları suyun üzerindeki ışık oyunlarına karışırdı. Selçuklu ustaları beni zarafetin ve cennet bahçelerinin habercisi olarak yıldızın tam kalbine işledi; kıvrımlı kuyruğumla yüzyıllardır güzelliğin ölümsüzlüğünü fısıldarım.',
       en: 'When the morning breeze of Lake Beyşehir drifted through palace windows, my cobalt-blue plumage and flanking fruited branches mingled with sunlight on the water. Set at the heart of the star by Seljuk masters, my curling twin tail whispers across the centuries that grace endures.'
     },
+    audioUrl: { tr: '/audio/tiles/tavus-kusu.mp4' },
     dominantColors: ['kobalt', 'patlican-moru', 'siyah'],
     hotspots: [
       {
@@ -327,6 +328,7 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Köklerim yıldızın alt ucundan filizlenir, yapraklı dallarım ve koyu meyve tomurcuklarımla göğe yükselerek tepedeki iri palmet çiçeğinde açılırım. İki yanımda karşılıklı nöbet tutan kobalt mavisi kuşlarla birlikte yer ile gök arasındaki dengeyi, bereketi ve yaşamın hiç kesilmeyen döngüsünü anlatırım.',
       en: 'Sprouting from the lower point of the star, my leafy sprigs and dark fruit buds rise toward a bold palmette crown at the summit. Flanked by twin cobalt-blue guardian birds, I tell of balance between earth and sky, abundance, and the unbroken cycle of life.'
     },
+    audioUrl: { tr: '/audio/tiles/hayat-agaci.mp4' },
     dominantColors: ['kobalt', 'siyah', 'patlican-moru'],
     hotspots: [
       {
@@ -404,6 +406,7 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Orta Asya bozkırlarından Anadolu yaylalarına uzanan yolculukta rüzgârı yelelerimde taşıyan Koşan At’ım! Çini sanatçısı beni sekiz köşeli yıldızın içine yerleştirirken durgun bir heykel gibi değil, rüzgârla yarışan bir adımın tam ortasında yakaladı. Bakışlarımdaki canlılık, Anadolu’nun bitmeyen enerjisidir.',
       en: 'From the steppes of Central Asia to the plateaus of Anatolia, I am the Galloping Horse carrying the wind in my mane! Captured mid-stride racing the wind, I bring the freedom of the steppes and swiftness to the palace walls.'
     },
+    audioUrl: { tr: '/audio/tiles/kosan-at.mp4' },
     dominantColors: ['kobalt', 'siyah', 'patlican-moru'],
     hotspots: [
       {
@@ -573,6 +576,7 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Ben Kubadabad Sarayı’nın duvarlarından etrafa ışık ve sıcaklık saçan İnsan Yüzlü Güneş’im! Selçuklu çini sanatçıları güneşi yalnızca gökteki bir ateş küresi değil, hayata nefes veren dingin bir yüz olarak düşledi. Badem gözlerim, yanaklarımdaki üçlü benekler ve sekiz yöne uzanan ışınlarımla saraya aydınlık ve düzen taşırım.',
       en: 'I am the Human-Faced Sun radiating light and warmth from the walls of Kubadabad Palace! Seljuk artists envisioned the sun not merely as a celestial orb, but as a serene, life-giving face whose rays carry clarity and cosmic order across the palace.'
     },
+    audioUrl: { tr: '/audio/tiles/gunes.mp4' },
     dominantColors: ['siyah', 'kobalt', 'firuze'],
     hotspots: [
       {
@@ -650,6 +654,7 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Beyşehir Gölü kıyısındaki ormanlarda sürek avı başladığında keskin gözlerimle kafileye yol gösteren Av Köpeği’yim! Başımı geriye çevirip dik kulaklarımla her sesi dinler, yıldızın üst ucuna uzanan kıvrımlı kuyruğumla sultanın av gezilerinde sadık bir yol arkadaşı olduğumu gösteririm.',
       en: 'When royal hunts began in the woods along Lake Beyşehir, I was the sharp-eyed Hunting Hound leading the retinue! Looking back with pointed ears alert and my curved tail sweeping to the star’s crown, I stand as a lasting symbol of loyalty and vigilance.'
     },
+    audioUrl: { tr: '/audio/tiles/av-kopegi.mp4' },
     dominantColors: ['kobalt', 'siyah'],
     hotspots: [
       {
@@ -727,6 +732,7 @@ export const TILES_DATA: TileItem[] = [
       tr: 'İnsan başımla düşünen aklı ve bilgeliği, benekli aslan gövdemle sarsılmaz cesareti, yıldızın tepesine uzanan kanadım ve kobalt mavisi kıvrık kuyruğumla ise göksel koruyuculuğu tek bedende birleştiririm. Kubadabad’ın duvarlarında nöbet tutarken akıl ile güç birleştiğinde kötülüklerin barınamayacağını hatırlatırım.',
       en: 'I unite human intellect and wisdom, a spotted lion’s courage, a soaring wing, and a curling cobalt tail within one form. Standing watch on Kubadabad’s walls, I remind every guest that where wisdom meets strength, no harm can endure.'
     },
+    audioUrl: { tr: '/audio/tiles/kanatli-sfenks.mp4' },
     dominantColors: ['kobalt', 'siyah'],
     hotspots: [
       {

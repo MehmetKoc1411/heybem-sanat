@@ -31,7 +31,7 @@ export interface TileItem {
   shortDesc: Record<Language, string>;
   intangibleHeritage: IntangibleHeritageInfo;
   story: Record<Language, string>;
-  audioUrl?: Record<Language, string>;
+  audioUrl?: Partial<Record<Language, string>>;
   dominantColors: string[];
   hotspots: TileHotspot[];
   quiz: QuizQuestion[];
