@@ -3,12 +3,12 @@ import type { MineralItem, TileItem } from '../types';
 export const MINERALS_DATA: MineralItem[] = [
   {
     id: 'firuze',
-    name: { tr: 'Bakır Oksit Cevheri', en: 'Copper Oxide Ore' },
-    colorName: { tr: 'Firuze (Turkuaz)', en: 'Turquoise' },
+    name: { tr: 'Geleneksel Saray Tonu', en: 'Traditional Palace Hue' },
+    colorName: { tr: 'Turkuaz (Firuze)', en: 'Turquoise' },
     hex: '#0d9488',
     origin: {
-      tr: 'Alkali sır içine katılan bakır oksit minerallerinin fırınlanmasıyla elde edilir.',
-      en: 'Obtained by firing copper oxide minerals mixed into an alkaline glaze.'
+      tr: 'Kubadabad çinilerinde gökyüzünü, Beyşehir Gölü’nün berrak suyunu ve huzuru yansıtan karakteristik renktir.',
+      en: 'A signature hue in Kubadabad tiles reflecting the sky, the clear waters of Lake Beyşehir, and serenity.'
     },
     story: {
       tr: 'Selçuklu saraylarının vazgeçilmez rengidir; gökyüzünü, suyu ve huzuru simgeler.',
@@ -17,12 +17,12 @@ export const MINERALS_DATA: MineralItem[] = [
   },
   {
     id: 'kobalt',
-    name: { tr: 'Kobalt Oksit Taşı', en: 'Cobalt Oxide Stone' },
+    name: { tr: 'Ana Figür Dolgu Rengi', en: 'Primary Figure Fill Hue' },
     colorName: { tr: 'Kobalt Mavisi (Lacivert)', en: 'Cobalt Blue' },
     hex: '#1e3a8a',
     origin: {
-      tr: 'Yüksek ısıya dayanıklı kobalt minerallerinin öğütülüp sır altına işlenmesiyle oluşur.',
-      en: 'Created by grinding heat-resistant cobalt minerals and applying them under the glaze.'
+      tr: 'Yıldız çinilerdeki kartal, kuş, at, pars ve tazı gibi ana figürlerin gövdesinde yoğun biçimde kullanılan derin mavidir.',
+      en: 'A deep blue widely used for main figures such as eagles, birds, horses, leopards, and hounds on star tiles.'
     },
     story: {
       tr: 'Sonsuzluğu, derinliği ve hükümdarlık asaletini anlatan en güçlü çini rengidir.',
@@ -31,12 +31,12 @@ export const MINERALS_DATA: MineralItem[] = [
   },
   {
     id: 'patlican-moru',
-    name: { tr: 'Manganez Oksit Minerali', en: 'Manganese Oxide Mineral' },
+    name: { tr: 'Vurgu ve Detay Tonu', en: 'Accent & Detail Hue' },
     colorName: { tr: 'Patlıcan Moru', en: 'Aubergine Purple' },
     hex: '#581c87',
     origin: {
-      tr: 'Doğal manganez oksit bileşiklerinin fırın atmosferinde pişirilmesiyle ortaya çıkar.',
-      en: 'Emerges when natural manganese oxide compounds are fired in the kiln.'
+      tr: 'Tasmalı Pars’ın tasması, meyve motifleri ve figür vurgularında kompozisyona derinlik katan özgün saray tonudur.',
+      en: 'A distinctive palace tone adding richness to details such as collars, fruit motifs, and figure accents.'
     },
     story: {
       tr: 'Kubadabad figürlerine gizem ve zenginlik katan nadir saray tonudur.',
@@ -45,16 +45,16 @@ export const MINERALS_DATA: MineralItem[] = [
   },
   {
     id: 'siyah',
-    name: { tr: 'Demir, Manganez ve Krom Oksitleri', en: 'Iron, Manganese & Chromium Oxides' },
+    name: { tr: 'Dış Hat ve Desen Çizgisi', en: 'Outline & Pattern Contour' },
     colorName: { tr: 'Çini Siyahı (Kontür)', en: 'Tile Black (Contour)' },
     hex: '#1c1917',
     origin: {
-      tr: 'Demir ve manganez oksitleri (bazı örneklerde kromit katkısıyla) öğütülüp şeffaf sır altına uygulanarak elde edilir.',
-      en: 'Obtained by grinding iron and manganese oxides (with chromite traces in some tiles) and firing them beneath a transparent glaze.'
+      tr: 'Figürlerin dış çizgilerini, yüz ifadelerini ve zemindeki rumi kıvrımlarını netleştiren temel kontür rengidir.',
+      en: 'The essential contour color defining figure outlines, facial features, and background rumi scrolls.'
     },
     story: {
-      tr: 'Figürlerin keskin hatlarını çizen ve sır altı boyaların fırında birbirine karışmasını sınırlandıran kontür rengidir.',
-      en: 'The contour pigment that draws crisp figure outlines and frames underglaze colors during firing.'
+      tr: 'Figürlerin keskin hatlarını çizen ve kompozisyona netlik kazandıran çizgi iskeletidir.',
+      en: 'The linear skeleton that draws crisp figure outlines and gives clarity to the composition.'
     }
   }
 ];
@@ -69,6 +69,13 @@ export const TILES_DATA: TileItem[] = [
     shortDesc: {
       tr: 'Anadolu Selçuklu sanatının en güçlü hükümdarlık ve koruyuculuk sembollerinden biri olan Çift Başlı Kartal, sekiz köşeli yıldızın merkezine eksensel simetriyle işlenmiştir. Göğsündeki madalyonda yer alan "Es-Sultan" yazısı, bu çininin Sultan I. Alâeddin Keykubad’ın yaptırdığı Kubadabad Sarayı’nda hükümdarlık simgesi olarak kullanıldığını gösterir.',
       en: 'One of the foremost emblems of royal sovereignty and protection in Anatolian Seljuk art, the Double-Headed Eagle is composed in axial symmetry at the center of the eight-pointed star. The "Es-Sultan" inscription on its chest links the tile directly to sultanic authority in Kubadabad Palace, built under Sultan Alaeddin Keykubad I.'
+    },
+    intangibleHeritage: {
+      coreValue: { tr: 'Adalet, Koruyuculuk ve Vatanseverlik', en: 'Justice, Protection & Patriotism' },
+      historicalMemory: {
+        tr: 'Anadolu Selçuklu devlet anlayışında kudret, yalnızca üstünlük değil ülkeyi adalet ve güven içinde koruma sorumluluğu olarak görülmüştür. Somut çininin ardındaki bu somut olmayan tarihî hafıza, bugün de ortak yurdu koruma ve toplumsal sorumluluk bilincini besler.',
+        en: 'In Anatolian Seljuk statecraft, power meant the responsibility to guard the realm with justice and peace. Beyond the physical tile, this intangible historical memory nurtures civic responsibility and stewardship today.'
+      }
     },
     story: {
       tr: 'Ben Kubadabad Sarayı’nın duvarlarından Beyşehir Gölü’nün ufuklarını gözleyen Çift Başlı Kartal’ım! Bir başım doğudan doğan güneşi, diğer başım batıya uzanan yolları kollar; kanatlarımı açtığımda sarayın üzerine sarsılmaz bir koruyuculuk gölgesi düşer. Ustalar göğsümün tam ortasına "Es-Sultan" unvanını işlerken, kobalt ve firuze tonlarıyla beni hükümdarlığın koruyucu simgesi kıldılar.',
@@ -155,6 +162,13 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Kobalt mavisi gövdesi ve aşağı doğru iki kol halinde uzanıp uçlarında kıvrılan uzun kuyruğuyla zarafeti yansıtan kuş figürüdür. İki yanından simetrik biçimde yükselen yapraklı dallar ve patlıcan moru yuvarlak meyveler, Selçuklu saray bahçelerinin dinginliğini yıldız çerçevesine taşır.',
       en: 'A graceful cobalt-blue bird distinguished by its twin long tail feathers curling at the tips. Framed symmetrically by leafy branches bearing aubergine-purple fruit globes, it brings the serenity of Seljuk palace gardens into the eight-pointed star.'
     },
+    intangibleHeritage: {
+      coreValue: { tr: 'Sevgi, Sabır ve Estetik Duyarlılık', en: 'Love, Patience & Aesthetic Sensitivity' },
+      historicalMemory: {
+        tr: 'Selçuklu kültürel belleğinde zarafet ve güzellik anlayışı, iyilik ve kalıcı değerlerle birlikte düşünülmüştür. Sözlü ve görsel hafızada yaşayan cennet kuşu imgesi, bugün öğrencilere incelik, sabır ve güzelliğe saygı değerlerini hatırlatır.',
+        en: 'In Seljuk cultural memory, grace and beauty were intertwined with goodness and enduring values. Kept alive in visual and oral heritage, the bird of paradise reminds students of gentleness, patience, and respect for beauty.'
+      }
+    },
     story: {
       tr: 'Beyşehir Gölü’nün sabah rüzgârı saray pencerelerinden içeri süzüldüğünde, kobalt mavisi tüylerim ve iki yanımdaki meyveli bahar dalları suyun üzerindeki ışık oyunlarına karışırdı. Selçuklu ustaları beni zarafetin ve cennet bahçelerinin habercisi olarak yıldızın tam kalbine işledi; kıvrımlı kuyruğumla yüzyıllardır güzelliğin ölümsüzlüğünü fısıldarım.',
       en: 'When the morning breeze of Lake Beyşehir drifted through palace windows, my cobalt-blue plumage and flanking fruited branches mingled with sunlight on the water. Set at the heart of the star by Seljuk masters, my curling twin tail whispers across the centuries that grace endures.'
@@ -225,6 +239,13 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Boynundaki geniş patlıcan moru tasmasıyla Selçuklu saraylarındaki av kültürünü ve hükümdara bağlılığı anlatan nadir figürdür. Derin kobalt mavisi gövdesi, arka bacağının ardından kıvrılan kuyruğu ve zemini saran ince rumi dalları esere hem asalet hem de ritmik bir denge kazandırır.',
       en: 'A rare figure depicting Seljuk palace hunting culture and loyalty to the ruler with its broad aubergine-purple collar. Its deep cobalt body, tail curving behind the hind leg, and delicate rumi background scrolls lend both nobility and rhythmic balance.'
     },
+    intangibleHeritage: {
+      coreValue: { tr: 'Öz Denetim ve Sorumluluk', en: 'Self-Control & Responsibility' },
+      historicalMemory: {
+        tr: 'Boynundaki tasma, Selçuklu saray av geleneğinin ötesinde disiplinle yönlendirilmiş gücü simgeler. Bu somut olmayan tarihî anlam, gerçek gücün taşkınlıkla değil öz denetim ve sorumluluk bilinciyle değer kazandığını anlatır.',
+        en: 'Beyond court hunting traditions, the collar symbolizes disciplined strength. This intangible historical layer teaches that true power gains meaning through self-control and responsibility.'
+      }
+    },
     story: {
       tr: 'Toros Dağları’nın sarp kayalıklarından gelip sarayın çevik ve asil avcısı Tasmalı Pars oldum! Boynumdaki geniş patlıcan moru tasma bir esaret değil; vahşi gücümün bilgelik ve sadakatle dizginlendiğini gösterir. Sultanın av törenlerinde en önde yürür, kobalt mavisi silüetim ve etrafımı saran rumi kıvrımlarla saray duvarlarında asaleti temsil ederim.',
       en: 'Coming from the rugged cliffs of the Taurus Mountains, I became the agile and noble Collared Leopard of the palace! The broad aubergine-purple collar around my neck is no chain, but proof that wild strength is elevated by wisdom and loyalty in the Sultan’s royal hunts.'
@@ -237,8 +258,8 @@ export const TILES_DATA: TileItem[] = [
         y: 38,
         label: { tr: 'Patlıcan Moru Saray Tasması', en: 'Aubergine-Purple Palace Collar' },
         detail: {
-          tr: 'Manganez oksitle elde edilen bu geniş patlıcan moru tasma, Selçuklu saray av kültüründe evcilleştirilip eğitilen pars geleneğini ve hükümdara bağlılığı yansıtır.',
-          en: 'This broad manganese-purple collar reflects the Seljuk court hunting tradition of tamed leopards and loyalty to the ruler.'
+          tr: 'Bu geniş patlıcan moru tasma, Selçuklu saray av kültüründe evcilleştirilip eğitilen pars geleneğini ve hükümdara bağlılığı yansıtır.',
+          en: 'This broad aubergine-purple collar reflects the Seljuk court hunting tradition of tamed leopards and loyalty to the ruler.'
         }
       },
       {
@@ -294,6 +315,13 @@ export const TILES_DATA: TileItem[] = [
     shortDesc: {
       tr: 'Merkezden yükselip tepesinde kobalt mavisi bir kadehten açılan iri palmet tacıyla taçlanan Hayat Ağacı, iki yanında karşılıklı duran kobalt mavisi kuşlarla mutlak simetri içinde işlenmiştir. Yapraklı dalları ve koyu meyve tomurcuklarıyla doğaya saygıyı, bereketi ve evrensel düzeni özetler.',
       en: 'Rising along the central axis to a bold palmette crown emerging from a cobalt-blue chalice, this Tree of Life is flanked in strict symmetry by twin facing cobalt-blue birds. Its leafy sprigs and dark fruit buds celebrate abundance and cosmic order.'
+    },
+    intangibleHeritage: {
+      coreValue: { tr: 'Saygı, Sevgi ve Çevre Sorumluluğu', en: 'Respect, Love & Environmental Responsibility' },
+      historicalMemory: {
+        tr: 'Orta Asya’dan Anadolu’ya sözlü gelenek ve inanç dünyasıyla taşınan Hayat Ağacı, insanın doğayla kurduğu köklü bağın somut olmayan tarihî tanığıdır. Bugün doğaya saygı, canlıları koruma ve plastik atıkları azaltma bilinciyle yaşar.',
+        en: 'Carried from Central Asia to Anatolia through oral traditions and cosmology, the Tree of Life bears intangible historical witness to humanity’s bond with nature, inspiring environmental stewardship today.'
+      }
     },
     story: {
       tr: 'Köklerim yıldızın alt ucundan filizlenir, yapraklı dallarım ve koyu meyve tomurcuklarımla göğe yükselerek tepedeki iri palmet çiçeğinde açılırım. İki yanımda karşılıklı nöbet tutan kobalt mavisi kuşlarla birlikte yer ile gök arasındaki dengeyi, bereketi ve yaşamın hiç kesilmeyen döngüsünü anlatırım.',
@@ -365,6 +393,13 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Anadolu bozkırlarının enerjisini, hareketi ve yiğitliği yansıtan dinamik çini figürüdür. Havaya kalkmış ön ayakları ve rüzgârda savrulan yelesi, durağan bir yüzeyde bile güçlü bir ilerleme ve canlılık duygusu yaratır.',
       en: 'A dynamic tile figure reflecting the energy, movement, and valor of the Anatolian steppes. Raised forelegs and a windblown mane create a vivid sense of momentum even on static ceramic.'
     },
+    intangibleHeritage: {
+      coreValue: { tr: 'Dostluk, Azim ve Sorumluluk', en: 'Friendship, Perseverance & Responsibility' },
+      historicalMemory: {
+        tr: 'Bozkır kültüründen Anadolu’ya uzanan at sevgisi, Türk tarihinin en köklü somut olmayan yaşam geleneklerinden biridir. Yol arkadaşlığı, cesaret ve hedefe kararlılıkla ilerleme değerlerini bugünün gençlerine aktarır.',
+        en: 'Reverence for the horse is one of the oldest living traditions carried from the steppes to Anatolia, passing down values of companionship, courage, and perseverance.'
+      }
+    },
     story: {
       tr: 'Orta Asya bozkırlarından Anadolu yaylalarına uzanan yolculukta rüzgârı yelelerimde taşıyan Koşan At’ım! Çini sanatçısı beni sekiz köşeli yıldızın içine yerleştirirken durgun bir heykel gibi değil, rüzgârla yarışan bir adımın tam ortasında yakaladı. Bakışlarımdaki canlılık, Anadolu’nun bitmeyen enerjisidir.',
       en: 'From the steppes of Central Asia to the plateaus of Anatolia, I am the Galloping Horse carrying the wind in my mane! Captured mid-stride racing the wind, I bring the freedom of the steppes and swiftness to the palace walls.'
@@ -425,17 +460,17 @@ export const TILES_DATA: TileItem[] = [
       },
       {
         question: {
-          tr: 'Kubadabad çinileri hangi teknikle üretilmiştir?',
-          en: 'With which technique were Kubadabad tiles produced?'
+          tr: 'Kubadabad Sarayı çinilerinde en sık öne çıkan geleneksel renk paleti hangisidir?',
+          en: 'Which traditional color palette stands out most in Kubadabad Palace tiles?'
         },
         options: {
-          tr: ['Sır altı tekniği', 'Yağlı boya', 'Suluboya kâğıt'],
-          en: ['Underglaze technique', 'Oil paint', 'Watercolor paper']
+          tr: ['Turkuaz, kobalt mavisi ve patlıcan moru', 'Parlak pembe ve neon yeşil', 'Yalnızca gri ve gümüş'],
+          en: ['Turquoise, cobalt blue, and aubergine purple', 'Bright pink and neon green', 'Only gray and silver']
         },
         correctIndex: 0,
         hint: {
-          tr: 'Boya üzerine şeffaf sır sürülüp fırınlanan geleneksel çini tekniği.',
-          en: 'The traditional tile technique fired under a transparent glaze.'
+          tr: 'Sergideki yıldız çinilerin ortak renk tonlarını hatırla.',
+          en: 'Recall the signature hues shared across the star tiles in the exhibition.'
         }
       }
     ]
@@ -449,6 +484,13 @@ export const TILES_DATA: TileItem[] = [
     shortDesc: {
       tr: 'Sanat tarihinde siren (harpi) olarak adlandırılan insan başlı kuş figürü ile etrafındaki balıkların bir arada işlendiği özgün kompozisyondur. Dolgun yanaklı, badem gözlü "Ay Yüzlü" Selçuklu portre üslubunu ve Beyşehir Gölü kıyısındaki sarayın bereketli su kültürünü bir araya getirir.',
       en: 'A distinctive composition combining a human-headed bird—known in art history as a siren (harpy)—with surrounding fishes. It unites the classic moon-faced Seljuk portrait ideal with the abundant lakefront culture of Lake Beyşehir.'
+    },
+    intangibleHeritage: {
+      coreValue: { tr: 'Yardımseverlik, Şükür ve Doğaya Saygı', en: 'Benevolence, Gratitude & Respect for Nature' },
+      historicalMemory: {
+        tr: 'Beyşehir Gölü’nün bereketini simgeleyen balıklar ile masalsı kuş figürünün bir aradalığı, Selçuklu toplumunun yaşadığı coğrafyaya duyduğu saygıyı ve şükür kültürünü yansıtır. Su kaynaklarını koruma ve paylaşma değerini hatırlatır.',
+        en: 'Combining the abundant fishes of Lake Beyşehir with a mythical bird reflects Seljuk gratitude toward their natural environment, highlighting conservation and sharing.'
+      }
     },
     story: {
       tr: 'Ben gökyüzünün masalsı yolcusu Harpi, etrafımdakiler ise Beyşehir Gölü’nün bereketli balıkları! Sarayımız göl kıyısında kurulduğu için suyun bolluğu ile göğün bilgeliği benim yıldızımda buluştu. Ay yüzlü tebessümümle, doğanın cömertliğine duyulan şükrü yüzyıllar ötesine taşırım.',
@@ -520,6 +562,13 @@ export const TILES_DATA: TileItem[] = [
       tr: 'Sekiz köşeli yıldızın tam merkezine yerleştirilen güneş kursu içinde badem gözlü, yanakları benekli ve kıvrık zülüflü "Ay Yüzlü" Selçuklu portresi yer alır. Dilimli halesi ve yıldız uçlarına doğru uzanan çiftli ışın demetleriyle göksel aydınlığı, yaşam enerjisini ve kozmik düzeni simgeler.',
       en: 'Set at the heart of the eight-pointed star, this solar disc frames a classic almond-eyed, cheek-freckled "Moon-Faced" Seljuk portrait with curling side locks. Its scalloped halo and paired radiating rays symbolize celestial light, vitality, and cosmic order.'
     },
+    intangibleHeritage: {
+      coreValue: { tr: 'Dürüstlük, Aydınlık ve Adalet', en: 'Honesty, Clarity & Justice' },
+      historicalMemory: {
+        tr: 'Güneşin dingin bir insan yüzüyle betimlenmesi, 13. yüzyıl Anadolu Selçuklu düşünce dünyasında ışığın, açıklığın ve kozmik düzenin simgesidir. Bu somut olmayan düşünce mirası, dürüstlük ve toplumsal uyum değerlerini yansıtır.',
+        en: 'Portraying the sun as a serene human face expresses 13th-century Seljuk ideals of illumination and cosmic harmony, symbolizing honesty, clarity, and fairness.'
+      }
+    },
     story: {
       tr: 'Ben Kubadabad Sarayı’nın duvarlarından etrafa ışık ve sıcaklık saçan İnsan Yüzlü Güneş’im! Selçuklu çini sanatçıları güneşi yalnızca gökteki bir ateş küresi değil, hayata nefes veren dingin bir yüz olarak düşledi. Badem gözlerim, yanaklarımdaki üçlü benekler ve sekiz yöne uzanan ışınlarımla saraya aydınlık ve düzen taşırım.',
       en: 'I am the Human-Faced Sun radiating light and warmth from the walls of Kubadabad Palace! Seljuk artists envisioned the sun not merely as a celestial orb, but as a serene, life-giving face whose rays carry clarity and cosmic order across the palace.'
@@ -589,6 +638,13 @@ export const TILES_DATA: TileItem[] = [
     shortDesc: {
       tr: 'İnce kobalt mavisi gövdesi, başını geriye çeviren dikkatli bakışı ve üst köşeye doğru S kıvrımıyla yükselen kuyruğuyla dostluğu, iz sürmeyi ve koruyuculuğu anlatan çinidir. Çevresini saran koyu rumi kıvrımlar ve mavi yıldız çerçevesi, Beyşehir ormanlarındaki sürek avlarının canlı atmosferini yansıtır.',
       en: 'A tile depicting friendship, tracking, and vigilance through its slender cobalt-blue body, alert backward glance, and S-curved tail rising to the top point. Surrounding dark rumi scrolls and a blue star border evoke royal hunts in the Beyşehir woods.'
+    },
+    intangibleHeritage: {
+      coreValue: { tr: 'Dostluk, Sadakat ve Güven', en: 'Friendship, Loyalty & Trust' },
+      historicalMemory: {
+        tr: 'Av kültürünün sadık yol arkadaşı olan tazı, Selçuklu günlük yaşamında insan ile hayvan arasındaki güven bağını gözler önüne serer. Somut olmayan kültürel hafızada vefa, dostluk ve ortak görevde dikkat bilincini yaşatır.',
+        en: 'As a loyal companion in Seljuk daily life, the hound illustrates deep trust between humans and animals, preserving values of friendship, fidelity, and attentiveness.'
+      }
     },
     story: {
       tr: 'Beyşehir Gölü kıyısındaki ormanlarda sürek avı başladığında keskin gözlerimle kafileye yol gösteren Av Köpeği’yim! Başımı geriye çevirip dik kulaklarımla her sesi dinler, yıldızın üst ucuna uzanan kıvrımlı kuyruğumla sultanın av gezilerinde sadık bir yol arkadaşı olduğumu gösteririm.',
@@ -660,6 +716,13 @@ export const TILES_DATA: TileItem[] = [
       tr: 'İnsan başlı, kobalt ve siyah benekli aslan gövdeli ve tepeye yükselen kıvrımlı kanatlı yapısıyla aklı ve fiziksel gücü birleştiren koruyucu mitolojik figürdür. Orta Asya ve Ön Asya sanat geleneklerinin Anadolu Selçuklu potasındaki sentezini temsil eder.',
       en: 'A protective mythical figure uniting intellect and physical strength with a human head, cobalt-and-black spotted lion body, and tall curved wing. It represents the synthesis of Central and Western Asian art traditions in Anatolian Seljuk culture.'
     },
+    intangibleHeritage: {
+      coreValue: { tr: 'Bilgelik, Sabır ve Öz Denetim', en: 'Wisdom, Patience & Self-Control' },
+      historicalMemory: {
+        tr: 'İnsan başı ile aslan gövdesinin birleşimi, Orta Asya ve Ön Asya sözlü anlatılarından Anadolu’ya taşınan kadim bir düşünce mirasıdır. Fiziksel gücün ancak akıl, bilgelik ve sabırla birleştiğinde koruyucu olacağını öğretir.',
+        en: 'Uniting a human head with a lion’s body reflects ancient narratives transmitted across Central and Western Asia, teaching that strength must be guided by wisdom and patience.'
+      }
+    },
     story: {
       tr: 'İnsan başımla düşünen aklı ve bilgeliği, benekli aslan gövdemle sarsılmaz cesareti, yıldızın tepesine uzanan kanadım ve kobalt mavisi kıvrık kuyruğumla ise göksel koruyuculuğu tek bedende birleştiririm. Kubadabad’ın duvarlarında nöbet tutarken akıl ile güç birleştiğinde kötülüklerin barınamayacağını hatırlatırım.',
       en: 'I unite human intellect and wisdom, a spotted lion’s courage, a soaring wing, and a curling cobalt tail within one form. Standing watch on Kubadabad’s walls, I remind every guest that where wisdom meets strength, no harm can endure.'
@@ -729,6 +792,13 @@ export const TILES_DATA: TileItem[] = [
     shortDesc: {
       tr: 'Sanat tarihinde siren (harpi) olarak bilinen insan başlı kuş figürünün, başındaki hale ve üç dilimli Selçuklu tacıyla betimlendiği yıldız çinidir. Kobalt mavisi göğsü, yukarı kıvrılan kuyruğu ve zemini saran siyah rumi kıvrımları figüre hem mitolojik bir zarafet hem de saray saygınlığı kazandırır.',
       en: 'A star tile depicting a crowned siren (harpy)—a mythical human-headed bird—wearing a halo and three-lobed Seljuk crown. Its cobalt-blue chest, upward-sweeping tail, and black rumi background give the figure both mythical grace and courtly dignity.'
+    },
+    intangibleHeritage: {
+      coreValue: { tr: 'Saygı, Zarafet ve Kültürel Mirasa Sahip Çıkma', en: 'Respect, Grace & Cultural Stewardship' },
+      historicalMemory: {
+        tr: 'Sözlü anlatılardan saray sanatına aktarılan taçlı siren figürü, Selçuklu toplumunun hayal dünyasını ve nezaket kültürünü taşıyan somut olmayan bir hafıza belgesidir. Kültürel mirasa saygı ve incelikli iletişim değerini bugüne taşır.',
+        en: 'Transmitted from oral storytelling into palace art, the crowned siren preserves the imagination and courtesy of Seljuk society, fostering respect for cultural heritage today.'
+      }
     },
     story: {
       tr: 'Başımdaki hale ve üç dilimli Selçuklu tacıyla sarayın en zarif sakinlerinden biriyim. Çini sanatçısı beni çizerken ne yalnızca bir kuşa ne de insana benzetti; kobalt mavisi tüylerim ve zarif tebessümümle gökyüzünün hafifliğini hükümdarlık makamının saygınlığıyla buluşturdu.',

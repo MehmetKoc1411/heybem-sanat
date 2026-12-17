@@ -48,6 +48,30 @@ export const Gallery: React.FC<GalleryProps> = ({
 
   return (
     <section className="space-y-8">
+      {/* Somut Eserden Somut Olmayan Tarihe Giriş Şeridi */}
+      <div
+        className={`p-4 sm:p-5 rounded-2xl border-l-4 space-y-1 ${
+          highContrast
+            ? 'bg-zinc-900 border-yellow-400'
+            : 'bg-[#efeae0]/85 border-teal-800'
+        }`}
+      >
+        <span
+          className={`text-[0.6875rem] uppercase tracking-[0.18em] font-bold block ${
+            highContrast ? 'text-yellow-300' : 'text-teal-800'
+          }`}
+        >
+          {lang === 'tr'
+            ? 'Somut Eserden Somut Olmayan Tarihe • Kültürel Bellek ve Değerler'
+            : 'From Tangible Artifact to Intangible History • Cultural Memory & Values'}
+        </span>
+        <p className="text-xs sm:text-sm leading-relaxed opacity-85">
+          {lang === 'tr'
+            ? 'Kubadabad Sarayı’nın sekiz köşeli yıldız çinileri müzede korunan somut tarihî eserlerdir; bu çinilere işlenen 13. yüzyıl dünya görüşü, simge dili, adalet, saygı, sadakat ve doğa sevgisi gibi insani değerler ise bugün de günlük yaşamda yaşattığımız somut olmayan tarihî mirasımızdır.'
+            : 'The eight-pointed star tiles of Kubadabad Palace are tangible museum artifacts; the 13th-century worldview, symbolic language, and human values—justice, respect, loyalty, and harmony with nature—encoded within them form our living intangible historical heritage.'}
+        </p>
+      </div>
+
       {/* Üst Filtre ve Heybe Özeti */}
       <div
         className={`flex flex-wrap items-center justify-between gap-4 border-b pb-4 ${
@@ -252,6 +276,39 @@ export const Gallery: React.FC<GalleryProps> = ({
             </div>
           )}
 
+          {/* Somut Olmayan Tarih ve Değer Okuması */}
+          <div
+            className={`p-4 rounded-xl border space-y-2 ${
+              highContrast
+                ? 'bg-zinc-900 border-yellow-700'
+                : 'bg-[#fcfaf5] border-[#dfd6c5]'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span
+                className={`text-[0.6875rem] font-bold uppercase tracking-[0.16em] ${
+                  highContrast ? 'text-yellow-300' : 'text-teal-800'
+                }`}
+              >
+                {lang === 'tr'
+                  ? 'Somut Olmayan Tarih ve Değer Okuması'
+                  : 'Intangible History & Value Reading'}
+              </span>
+              <span
+                className={`text-[0.6875rem] font-semibold px-2.5 py-0.5 rounded-full border ${
+                  highContrast
+                    ? 'border-yellow-400 bg-yellow-400/15 text-yellow-200'
+                    : 'border-teal-800/30 bg-teal-800/10 text-teal-900'
+                }`}
+              >
+                {selectedTile.intangibleHeritage.coreValue[lang]}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm leading-relaxed opacity-85">
+              {selectedTile.intangibleHeritage.historicalMemory[lang]}
+            </p>
+          </div>
+
           <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase tracking-[0.16em] opacity-60 font-semibold">
@@ -278,7 +335,7 @@ export const Gallery: React.FC<GalleryProps> = ({
           >
             <div className="flex items-center gap-3 text-xs">
               <span className="opacity-60">
-                {lang === 'tr' ? 'Pigmentler:' : 'Pigments:'}
+                {lang === 'tr' ? 'Baskın Renkler:' : 'Dominant Colors:'}
               </span>
               {selectedTile.dominantColors.map((colorId) => {
                 const mineral = MINERALS_DATA.find((m) => m.id === colorId);

@@ -21,7 +21,9 @@ export function App() {
   const [currentStep, setCurrentStep] = useState<StepId>(initialState.currentStep);
   const [selectedTileId, setSelectedTileId] = useState<string>(initialState.selectedTileId);
   const [heybeIds, setHeybeIds] = useState<string[]>(initialState.heybeIds);
-  const [glazedTileIds, setGlazedTileIds] = useState<string[]>(initialState.glazedTileIds);
+  const [completedStyleIds, setCompletedStyleIds] = useState<string[]>(
+    initialState.completedStyleIds
+  );
   const [completedPuzzleIds, setCompletedPuzzleIds] = useState<string[]>(
     initialState.completedPuzzleIds
   );
@@ -42,7 +44,7 @@ export function App() {
       currentStep,
       selectedTileId,
       heybeIds,
-      glazedTileIds,
+      completedStyleIds,
       completedPuzzleIds,
       matchRoundSeed,
       matchedTileIds,
@@ -57,7 +59,7 @@ export function App() {
     currentStep,
     selectedTileId,
     heybeIds,
-    glazedTileIds,
+    completedStyleIds,
     completedPuzzleIds,
     matchRoundSeed,
     matchedTileIds,
@@ -85,8 +87,8 @@ export function App() {
     setHeybeIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   };
 
-  const markTileGlazed = (id: string) => {
-    setGlazedTileIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  const markStyleCompleted = (id: string) => {
+    setCompletedStyleIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
   };
 
   const markPuzzleCompleted = (id: string) => {
@@ -143,8 +145,8 @@ export function App() {
               lang={lang}
               highContrast={highContrast}
               heybeIds={heybeIds}
-              glazedTileIds={glazedTileIds}
-              onMarkTileGlazed={markTileGlazed}
+              completedStyleIds={completedStyleIds}
+              onCompleteStyle={markStyleCompleted}
             />
             <MatchGame
               lang={lang}
@@ -175,7 +177,7 @@ export function App() {
             lang={lang}
             highContrast={highContrast}
             heybeIds={heybeIds}
-            glazedTileIds={glazedTileIds}
+            completedStyleIds={completedStyleIds}
             completedPuzzleIds={completedPuzzleIds}
             studentName={studentName}
             setStudentName={setStudentName}

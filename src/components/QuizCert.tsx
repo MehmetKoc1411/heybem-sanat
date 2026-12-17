@@ -8,7 +8,7 @@ interface QuizCertProps {
   lang: Language;
   highContrast: boolean;
   heybeIds: string[];
-  glazedTileIds: string[];
+  completedStyleIds: string[];
   completedPuzzleIds: string[];
   studentName: string;
   setStudentName: (val: string) => void;
@@ -97,7 +97,7 @@ export const QuizCert: React.FC<QuizCertProps> = ({
   lang,
   highContrast,
   heybeIds,
-  glazedTileIds,
+  completedStyleIds,
   completedPuzzleIds,
   studentName,
   setStudentName,
@@ -189,7 +189,7 @@ export const QuizCert: React.FC<QuizCertProps> = ({
     totalQuestions: roundQuestions.length,
     dateText,
     showcaseTiles,
-    completedStyleCount: glazedTileIds.length,
+    completedStyleCount: completedStyleIds.length,
     completedPuzzleCount: completedPuzzleIds.length,
   });
 
@@ -728,8 +728,8 @@ export const QuizCert: React.FC<QuizCertProps> = ({
                 {/* Kısa Yolculuk Özeti */}
                 <p className="text-xs font-semibold text-stone-600">
                   {lang === 'tr'
-                    ? `Bilgi Yarışması: ${certScore}/${roundQuestions.length}  •  Üslup İncelemesi: ${glazedTileIds.length}/4  •  Restorasyon: ${completedPuzzleIds.length} Eser`
-                    : `Heritage Quiz: ${certScore}/${roundQuestions.length}  •  Style Studies: ${glazedTileIds.length}/4  •  Restored Stars: ${completedPuzzleIds.length}`}
+                    ? `Bilgi Yarışması: ${certScore}/${roundQuestions.length}  •  Üslup İncelemesi: ${completedStyleIds.length}/4  •  Restorasyon: ${completedPuzzleIds.length} Eser`
+                    : `Heritage Quiz: ${certScore}/${roundQuestions.length}  •  Style Studies: ${completedStyleIds.length}/4  •  Restored Stars: ${completedPuzzleIds.length}`}
                 </p>
 
                 {/* Alt Bölüm: Tarih | İcazet Mührü | İmza */}

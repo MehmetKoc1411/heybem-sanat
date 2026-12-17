@@ -6,7 +6,7 @@ import {
   ClipboardCheck,
   Clock,
   FileText,
-  MessageSquareQuote,
+  HeartHandshake,
   Printer,
   Share2,
   Target,
@@ -65,10 +65,10 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
       },
     },
     {
-      subject: { tr: 'Fen Bilimleri', en: 'Science' },
+      subject: { tr: 'Fen Bilimleri / Çevre', en: 'Science & Sustainability' },
       text: {
-        tr: 'Bakır, kobalt, manganez ve demir oksit minerallerinin ısı ile renge dönüşümü (sır altı tekniği).',
-        en: 'Metal oxide minerals (copper, cobalt, manganese, iron) transforming into glaze colors under heat.',
+        tr: 'Tek kullanımlık plastik poşetler yerine yeniden kullanılabilir bez çanta kullanımının çevre koruma ve atık azaltımındaki rolü.',
+        en: 'The role of reusable canvas tote bags over single-use plastic in environmental protection and waste reduction.',
       },
     },
     {
@@ -87,18 +87,44 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
     },
   ];
 
+  const intangiblePillars = [
+    {
+      title: {
+        tr: 'Somut Eserden Somut Olmayan Tarihe',
+        en: 'From Tangible Artifact to Intangible History',
+      },
+      desc: {
+        tr: 'Kubadabad Sarayı çinileri müzede sergilenen somut nesnelerdir; ancak bu figürlerin taşıdığı 13. yüzyıl dünya görüşü, sözlü anlatı hafızası ve simgesel düşünce biçimi somut olmayan tarihî mirasımızı oluşturur. Öğrenciler çinileri yalnızca bir süsleme değil, birincil tarihî ve kültürel bellek kaynağı olarak okur.',
+        en: 'Kubadabad tiles are tangible museum artifacts, while the 13th-century worldview, oral memory, and symbolic language encoded within them form our intangible historical heritage. Students read the tiles as primary cultural-historical memory sources.',
+      },
+    },
+    {
+      title: {
+        tr: 'Değerler Eğitimi ve MEB Kök Değerleri',
+        en: 'Values Education & MEB Root Values',
+      },
+      desc: {
+        tr: 'Her yıldız çini; adalet ve vatanseverlik (Çift Başlı Kartal), öz denetim ve sorumluluk (Tasmalı Pars), saygı ve çevre bilinci (Hayat Ağacı, Balıklar), dostluk ve sadakat (Av Köpeği, Koşan At), dürüstlük ve düzen (İnsan Yüzlü Güneş), sabır ve bilgelik (Kanatlı Sfenks, Cennet Kuşu) gibi kök değerlerle somut bağ kurar.',
+        en: 'Each star tile connects directly to core human values—justice, self-control, responsibility, environmental respect, friendship, loyalty, honesty, patience, and wisdom—turning history into living character education.',
+      },
+    },
+    {
+      title: {
+        tr: 'Akran Öğretimi ve Yaşayan Miras (Heybe)',
+        en: 'Peer Teaching & Living Heritage (Heybe)',
+      },
+      desc: {
+        tr: 'UNESCO 2003 Somut Olmayan Kültürel Miras Sözleşmesi’nin “kuşaktan kuşağa aktarım” ilkesiyle uyumlu olarak öğrenciler öğrendikleri tarihî hafızayı akranlarına aktarır; QR kodlu bez çanta (“Heybe”) ile 800 yıllık kültürel belleği günlük yaşamda görünür ve sürdürülebilir kılar.',
+        en: 'Aligned with UNESCO’s 2003 Intangible Cultural Heritage transmission principle, students pass living cultural memory to peers and carry it into everyday life through QR-coded reusable tote bags.',
+      },
+    },
+  ];
+
   // 1. BÖLÜM: DERSİN KÜNYESİ
   const lessonMeta = [
     {
       label: { tr: 'Dersin Adı', en: 'Course Name' },
       value: { tr: 'Görsel Sanatlar', en: 'Visual Arts' },
-    },
-    {
-      label: { tr: 'Sınıf Düzeyi', en: 'Grade Level' },
-      value: {
-        tr: '4. Sınıf (6. sınıf öğrencilerinin rehberliğinde akran öğretimi modeliyle veya sınıf/görsel sanatlar öğretmeni yönetiminde)',
-        en: '4th Grade (via peer-instruction led by 6th-grade mentors, or guided by a classroom/visual arts teacher)',
-      },
     },
     {
       label: { tr: 'Tema / Konu', en: 'Theme / Topic' },
@@ -144,8 +170,8 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
   // 2. BÖLÜM: KAZANIMLAR VE HEDEFLER
   const objectives: Record<Language, string>[] = [
     {
-      tr: 'Geleneksel Türk sanatlarından biri olan çini sanatını, ham maddesini (kil ve toprak) ve sır tekniğini tanır.',
-      en: 'Recognizes traditional Turkish tile art, its raw material (clay and earth), and the glazing technique.',
+      tr: 'Geleneksel Türk sanatlarından biri olan çini sanatını, ham maddesini (kil ve toprak) ve temel estetik özelliklerini tanır.',
+      en: 'Recognizes traditional Turkish tile art, its raw material (clay and earth), and core aesthetic qualities.',
     },
     {
       tr: 'Anadolu Selçuklu dönemine ait Kubadabad Sarayı çinilerinin formunu (sekiz köşeli yıldız), baskın renklerini (turkuaz, kobalt mavisi, patlıcan moru) ve figüratif özelliklerini açıklar.',
@@ -164,10 +190,6 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
       en: 'Recognizes the environmental importance of using reusable canvas tote bags instead of single-use plastic bags.',
     },
   ];
-
-  const speechBoxClass = highContrast
-    ? 'border-l-4 border-yellow-400 bg-zinc-950 p-4 rounded-r-xl space-y-1.5'
-    : 'border-l-4 border-teal-800 bg-[#efeae0]/90 p-4 rounded-r-xl space-y-1.5';
 
   return (
     <section className="space-y-10">
@@ -285,6 +307,42 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* SOMUT OLMAYAN TARİH VE DEĞERLER EĞİTİMİ ÇERÇEVESİ */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <HeartHandshake
+            className={`w-4 h-4 ${highContrast ? 'text-yellow-300' : 'text-teal-800'}`}
+          />
+          <h3 className="text-2xl font-bold">
+            {lang === 'tr'
+              ? 'Somut Olmayan Tarih ve Değerler Eğitimi Çerçevesi'
+              : 'Intangible History & Values Education Framework'}
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {intangiblePillars.map((pillar) => (
+            <div
+              key={pillar.title.tr}
+              className={`p-5 rounded-xl border-t-4 border space-y-2 ${
+                highContrast
+                  ? 'bg-zinc-900 border-yellow-800 border-t-yellow-400'
+                  : 'bg-[#fcfaf5] border-[#e2dacb] border-t-teal-800'
+              }`}
+            >
+              <h4
+                className={`font-sans text-xs font-bold uppercase tracking-wider ${
+                  highContrast ? 'text-yellow-300' : 'text-teal-800'
+                }`}
+              >
+                {pillar.title[lang]}
+              </h4>
+              <p className="text-xs sm:text-sm leading-relaxed opacity-85">{pillar.desc[lang]}</p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -408,7 +466,7 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
           </div>
 
           {/* B. Giriş ve Dikkat Çekme */}
-          <div className="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+          <div className="space-y-1.5 text-xs sm:text-sm leading-relaxed">
             <div className="font-bold">
               {lang === 'tr'
                 ? 'B. Giriş ve Dikkat Çekme (5 Dakika)'
@@ -416,30 +474,13 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
             </div>
             <p className="opacity-85">
               {lang === 'tr'
-                ? 'Akran eğitmenler kendilerini tanıtır ve sınıfla etkileşim kurar:'
-                : 'Peer instructors introduce themselves and engage the class:'}
+                ? 'Akran eğitmenler (veya öğretmen) projeyi kısaca tanıtır, sınıfla etkileşim kurarak öğrencileri geçmişten günümüze uzanan sanat yolculuğuna hazırlar.'
+                : 'Peer instructors (or the teacher) briefly introduce the project and engage the class to spark curiosity for the historical art journey.'}
             </p>
-            <div className={speechBoxClass}>
-              <div className="flex items-center gap-1.5 text-xs font-bold">
-                <MessageSquareQuote
-                  className={`w-4 h-4 ${highContrast ? 'text-yellow-300' : 'text-teal-800'}`}
-                />
-                <span>
-                  {lang === 'tr'
-                    ? 'Akran Eğitmen Konuşma Metni – Tanışma'
-                    : 'Peer Instructor Script – Welcome'}
-                </span>
-              </div>
-              <p className="italic opacity-90">
-                {lang === 'tr'
-                  ? '“Merhaba arkadaşlar! Biz Bolvadin Hasan Gemici Ortaokulu öğrencileriyiz ve bugün size ‘Heybem Sanat’ projemizle geldik. Geçmişten günümüze uzanan çok güzel sanat eserleri var. Bugün sizlerle onları keşfedeceğiz. Hazırsanız zamanda küçük bir yolculuğa çıkalım mı?”'
-                  : '“Hello friends! We are students from Bolvadin Hasan Gemici Middle School, and today we brought our ‘Heybem Sanat’ project to you. There are wonderful artworks stretching from the past to the present. Are you ready to take a short journey through time?”'}
-              </p>
-            </div>
           </div>
 
           {/* C. Keşfetme ve Açıklama */}
-          <div className="space-y-4 text-xs sm:text-sm leading-relaxed">
+          <div className="space-y-2.5 text-xs sm:text-sm leading-relaxed">
             <div>
               <div className="font-bold">
                 {lang === 'tr'
@@ -453,92 +494,38 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
               </p>
             </div>
 
-            {/* C.1 */}
-            <div className="space-y-2 pl-2 sm:pl-4">
-              <div className="font-semibold">
+            <ol className="space-y-2 pl-2 sm:pl-4 opacity-90">
+              <li>
+                <span className="font-semibold">
+                  {lang === 'tr' ? '1. Tarih ve Mekân (Kubadabad Sarayı): ' : '1. History & Place (Kubadabad Palace): '}
+                </span>
                 {lang === 'tr'
-                  ? '1. Tarih ve Mekân (Kubadabad Sarayı): Beyşehir Gölü ve Kubadabad Sarayı kalıntıları gösterilir.'
-                  : '1. History & Place (Kubadabad Palace): Visuals of Lake Beyşehir and Kubadabad Palace ruins are shown.'}
-              </div>
-              <div className={speechBoxClass}>
-                <div className="text-xs font-bold">
-                  {lang === 'tr'
-                    ? 'Akran Eğitmen Konuşma Metni – Tarih ve Mekân'
-                    : 'Peer Instructor Script – History & Place'}
-                </div>
-                <p className="italic opacity-90">
-                  {lang === 'tr'
-                    ? '“Bundan yaklaşık 800 yıl önce, yani 1200’lü yıllarda bu topraklarda Anadolu Selçuklu Devleti yaşıyordu. Onların Konya’daki Beyşehir Gölü kıyısında, manzarası harika bir yazlık sarayları vardı: Kubadabad Sarayı. O zamanlar kamera olmadığı için Selçuklular, duvarlarına bir resimli hikâye kitabı yapmış; kötülüklerden koruyan efsanevi canlıları ve doğadaki hayvanları bu parlak çinilere işlemişler.”'
-                    : '“About 800 years ago, in the 1200s, the Anatolian Seljuk State flourished here. Along the scenic shores of Lake Beyşehir in Konya stood their summer palace: Kubadabad Palace. Since there were no cameras back then, they turned the palace walls into an illustrated storybook of mythical guardians and Anatolian wildlife on gleaming tiles.”'}
-                </p>
-              </div>
-            </div>
-
-            {/* C.2 */}
-            <div className="space-y-2 pl-2 sm:pl-4">
-              <div className="font-semibold">
+                  ? 'Beyşehir Gölü ve Kubadabad Sarayı kalıntıları gösterilerek Anadolu Selçuklu dönemi ve sarayın tarihî bağlamı aktarılır.'
+                  : 'Visuals of Lake Beyşehir and Kubadabad Palace ruins are shown to introduce the Anatolian Seljuk era and historical context.'}
+              </li>
+              <li>
+                <span className="font-semibold">
+                  {lang === 'tr' ? '2. Çini Sanatı ve Yapımı: ' : '2. Tile Art & Craftsmanship: '}
+                </span>
                 {lang === 'tr'
-                  ? '2. Çini Sanatı ve Yapımı: Sınıfa “Aranızda daha önce Çini Sanatı diye bir şey duyan oldu mu?” sorusu yöneltilir; cevaplar alındıktan sonra temel kavramlar hep bir ağızdan tekrar ettirilir.'
-                  : '2. Tile Art & Craftsmanship: Students are asked if they have heard of Tile Art before, and core terms (Tile Art, Clay & Earth, Glaze) are repeated aloud together.'}
-              </div>
-              <div className={speechBoxClass}>
-                <div className="text-xs font-bold">
+                  ? 'Sınıfa “Aranızda daha önce Çini Sanatı diye bir şey duyan oldu mu?” sorusu yöneltilir; cevaplar alındıktan sonra çini sanatının geleneksel Türk sanatlarındaki yeri, ham maddesi (kil ve toprak) ve yüzey estetiği pekiştirilir.'
+                  : 'Students are asked if they have heard of Tile Art before, followed by its place in traditional Turkish arts, natural raw material (clay and earth), and surface aesthetics.'}
+              </li>
+              <li>
+                <span className="font-semibold">
                   {lang === 'tr'
-                    ? 'Akran Eğitmen Konuşma Metni – Çini Sanatı, Fırın ve Sır'
-                    : 'Peer Instructor Script – Tile Art, Kiln & Glaze'}
-                </div>
-                <p className="italic opacity-90">
-                  {lang === 'tr'
-                    ? '“Evet, işte saray duvarlarını süsleyen bu sanat, bizim en köklü geleneksel Türk sanatlarımızdan biri olan Çini Sanatıdır! Haydi hep birlikte söyleyelim, bu sanatın adı neymiş? (Sınıf: ‘Çini Sanatı!’) Peki çini neyden üretilir? Temel ham maddesi doğadan aldığımız kil ve topraktır. Söyleyelim bakalım, çini neyden yapılırmış? (Sınıf: ‘Kil ve topraktan!’) Ustalar bu kil ve toprağı şekillendirip fırında pişiriyor, sonra da üzerine harika desenler çiziyorlardı. Ama bu fırınlar evimizdeki kek pişirdiğimiz 200–250 derecelik fırınlara hiç benzemez; çini fırınları tam 900–1000 dereceye kadar çıkar, yani lavlar kadar çok sıcaktır! Desenler çizildikten sonra renklerin solmaması ve yüzeyin cam gibi ışıl ışıl parlaması için üzerine şeffaf bir kaplama sürülür. Biz bu cam gibi parlak kaplamaya ‘Sır’ diyoruz. Haydi en yüksek sesle tekrar edelim, cam gibi parlak kaplamaya ne diyormuşuz? (Sınıf: ‘Sır!’)”'
-                    : '“Yes, this art adorning palace walls is one of our deepest traditional Turkish arts: Tile Art! Made from natural clay and earth, tiles are shaped and fired in kilns reaching 900–1000°C—as hot as lava! After painting the motifs, a transparent glass-like coating called ‘Glaze’ (Sır) is applied so the colors stay brilliant forever.”'}
-                </p>
-              </div>
-            </div>
-
-            {/* C.3 */}
-            <div className="space-y-2 pl-2 sm:pl-4">
-              <div className="font-semibold">
+                    ? '3. Kubadabad Çinilerinin Özellikleri ve Motiflerin Dili: '
+                    : '3. Features of Kubadabad Tiles & Language of Motifs: '}
+                </span>
                 {lang === 'tr'
-                  ? '3. Kubadabad Çinilerinin Özellikleri ve Motiflerin Dili: Yıldız çini örnekleri üzerinden form, renk ve semboller incelenir.'
-                  : '3. Features of Kubadabad Tiles & Language of Motifs: Form, colors, and symbols are examined on star tiles.'}
-              </div>
-              <div className={speechBoxClass}>
-                <div className="text-xs font-bold">
-                  {lang === 'tr'
-                    ? 'Akran Eğitmen Konuşma Metni – Form, Renk ve Semboller'
-                    : 'Peer Instructor Script – Form, Colors & Symbols'}
-                </div>
-                <p className="italic opacity-90">
-                  {lang === 'tr'
-                    ? '“Kubadabad Sarayı’ndaki çiniler çok özeldir. Çünkü o dönemde bugünkü gibi kâğıt veya tuval üzerine resim yapmak yaygın değildi; resim sanatının yerini saray duvarlarındaki bu çiniler tutuyordu.”'
-                    : '“Kubadabad Palace tiles are extraordinary because painting on paper or canvas was not common back then—these palace wall tiles served as the paintings of their era.”'}
-                </p>
-                <ul className="space-y-1 italic opacity-90 pt-1">
-                  <li>
-                    •{' '}
-                    {lang === 'tr'
-                      ? 'Şekli: Bu taşlar tam olarak sekiz köşeli yıldız! Ustalar bu yıldızları ve aralarındaki parçaları tıpkı bir yapboz gibi birbirine geçecek şekilde yapmışlar.'
-                      : 'Shape: Precisely 8-pointed stars fitted together with cross tiles just like a puzzle.'}
-                  </li>
-                  <li>
-                    •{' '}
-                    {lang === 'tr'
-                      ? 'Renkleri: Baktığınızda en çok üç rengi fark edersiniz: Gölün ve gökyüzünün rengi turkuaz, derin kobalt mavisi ve patlıcan moru. Haydi renkleri birlikte sayalım: Turkuaz, kobalt mavisi ve patlıcan moru!'
-                      : 'Colors: Three signature hues stand out—turquoise of lake and sky, deep cobalt blue, and aubergine purple.'}
-                  </li>
-                  <li>
-                    •{' '}
-                    {lang === 'tr'
-                      ? 'Figürleri ve Anlamları: İçlerinde araba ya da uçak değil; hayvan, kuş ve doğa figürleri vardır. Çift başlı kartal iki başıyla hem doğuyu hem batıyı gözler; yani gücü ve koruyuculuğu simgeler. Tavus kuşu ve hayat ağacı ise bereketi, iyiliği ve sonsuz hayatı anlatır.'
-                      : 'Figures & Meanings: Animals, birds, and nature—the double-headed eagle watches East and West symbolizing power and protection, while the peacock and tree of life symbolize abundance, goodness, and eternal life.'}
-                  </li>
-                </ul>
-              </div>
-            </div>
+                  ? 'Sekiz köşeli yıldız formu, baskın renkler (turkuaz, kobalt mavisi, patlıcan moru) ve çift başlı kartal, tavus kuşu, hayat ağacı gibi figürlerin sembolik anlamları incelenir.'
+                  : 'The 8-pointed star form, signature palette (turquoise, cobalt blue, aubergine purple), and symbolic meanings of figures such as the double-headed eagle, peacock, and tree of life are examined.'}
+              </li>
+            </ol>
           </div>
 
           {/* D. Dijital Sergi Gezisi ve Çevre Bilinci */}
-          <div className="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+          <div className="space-y-1.5 text-xs sm:text-sm leading-relaxed">
             <div className="font-bold">
               {lang === 'tr'
                 ? 'D. Dijital Sergi Gezisi, Tasarım Kataloğu ve Çevre Bilinci (10 Dakika)'
@@ -546,21 +533,9 @@ export const TeacherGuide: React.FC<TeacherGuideProps> = ({ lang, highContrast }
             </div>
             <p className="opacity-85">
               {lang === 'tr'
-                ? 'Akıllı tahtadan https://heybem-sanat.vercel.app/ adresi açılır ve site içerisindeki “Yıldızlı Sergi” bölümü etkileşimli olarak incelenir. Ardından akran öğreticilerin Kubadabad Sarayı çinilerini sadeleştirerek hazırladığı Modern Çini Motifi Tasarım Kataloğu öğrencilere tanıtılır.'
-                : 'Open https://heybem-sanat.vercel.app/ on the interactive board to explore the Star Exhibition together, then introduce the Modern Tile Motif Design Catalog prepared by peer mentors.'}
+                ? 'Akıllı tahtadan https://heybem-sanat.vercel.app/ adresi açılır ve site içerisindeki “Yıldızlı Sergi” bölümü etkileşimli olarak incelenir. Ardından akran öğreticilerin Kubadabad Sarayı çinilerini sadeleştirerek hazırladığı Modern Çini Motifi Tasarım Kataloğu öğrencilere tanıtılır; kültürel mirası günlük hayatta yaşatmanın ve plastik poşet yerine bez çanta kullanmanın çevreye katkısı vurgulanır.'
+                : 'Open https://heybem-sanat.vercel.app/ on the interactive board to explore the Star Exhibition together, then introduce the Modern Tile Motif Design Catalog while emphasizing living cultural heritage and reducing single-use plastic with reusable tote bags.'}
             </p>
-            <div className={speechBoxClass}>
-              <div className="text-xs font-bold">
-                {lang === 'tr'
-                  ? 'Akran Eğitmen Konuşma Metni – Uygulamaya Geçiş ve Çevre Bilinci'
-                  : 'Peer Instructor Script – Transition to Studio & Sustainability'}
-              </div>
-              <p className="italic opacity-90">
-                {lang === 'tr'
-                  ? '“Az sonra hem sitede gördüğünüz hem de tasarım kataloğumuzdaki bu minimal motiflerden yararlanarak kendi bez çantalarımızı tasarlayacağız. Peki bu 800 yıllık motifleri neden bugün bez çantalarımıza çiziyoruz? Çünkü kültürel mirasımıza sahip çıkmak için onları sadece müzelerde bırakmamalı, günlük hayatımızda yaşatmalı ve gelecek nesillere aktarmalıyız. Üstelik tek kullanımlık plastik poşetler yerine kendi tasarladığımız bez çantaları kullandığımızda, doğadaki plastik atıkları azaltarak çevremizi de korumuş oluruz. Şimdi kendi tarihî bez çantanızı tasarlamaya hazır mısınız?”'
-                  : '“Next, we will design our own canvas tote bags inspired by these minimalized 800-year-old motifs. Carrying cultural heritage in daily life keeps it alive for future generations—and choosing reusable canvas bags over single-use plastic helps protect our environment too. Are you ready to design your own heritage tote bag?”'}
-              </p>
-            </div>
           </div>
         </div>
 

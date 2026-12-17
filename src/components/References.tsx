@@ -33,8 +33,8 @@ const REFERENCES_LIST: ReferenceEntry[] = [
     citation:
       'Arık, R., & Arık, M. O. (2007). Anadolu Toprağının Hazinesi: Çini — Selçuklu ve Beylikler Çağı Çinileri. İstanbul: Kale Grubu Kültür Yayınları. (ISBN: 978-975-7953-09-8)',
     scope: {
-      tr: 'Anadolu Selçuklu çini üretim teknikleri (sır altı, lüster), üslup özellikleri, pigment kullanımı ve Kubadabad çinilerinin sanat tarihindeki yeri.',
-      en: 'Anatolian Seljuk tile production techniques (underglaze, luster), stylistic traits, pigment chemistry, and the art-historical significance of Kubadabad tiles.',
+      tr: 'Anadolu Selçuklu çini sanatının üslup özellikleri, geleneksel renk paleti ve Kubadabad çinilerinin sanat tarihindeki yeri.',
+      en: 'Stylistic traits, traditional color palette, and the art-historical significance of Anatolian Seljuk and Kubadabad tiles.',
     },
   },
   {
@@ -42,8 +42,8 @@ const REFERENCES_LIST: ReferenceEntry[] = [
     category: 'book',
     citation: 'Öney, G. (1976). Türk Çini Sanatı. İstanbul: Yapı ve Kredi Bankası Yayınları.',
     scope: {
-      tr: 'Selçuklu çini sanatı gelişimi, sıraltı tekniği, renk paleti (firuze, kobalt mavisi, patlıcan moru, siyah kontür) ve figürlü saray çinileri.',
-      en: 'Development of Seljuk tile art, underglaze technique, color palette (turquoise, cobalt blue, aubergine purple, black contour), and figurative palace tiles.',
+      tr: 'Selçuklu çini sanatının gelişimi, geleneksel renk paleti (turkuaz, kobalt mavisi, patlıcan moru, siyah kontür) ve figürlü saray çinileri.',
+      en: 'Development of Seljuk tile art, traditional color palette (turquoise, cobalt blue, aubergine purple, black contour), and figurative palace tiles.',
     },
   },
   {
@@ -85,8 +85,8 @@ const REFERENCES_LIST: ReferenceEntry[] = [
       'Yetkin, Ş. (1993). Çini. Türkiye Diyanet Vakfı İslâm Ansiklopedisi (Cilt 8, ss. 329–335). İstanbul: TDV Yayınları.',
     url: 'https://islamansiklopedisi.org.tr/cini',
     scope: {
-      tr: 'Türk-İslam çini terminolojisi, sır altı pişirim tekniği, metal oksit boyalar (bakır, kobalt, manganez, demir) ve Selçuklu yıldız-haç çini düzeni.',
-      en: 'Turkic-Islamic tile terminology, underglaze firing technique, metal oxide pigments (copper, cobalt, manganese, iron), and Seljuk star-and-cross layouts.',
+      tr: 'Türk-İslam çini terminolojisi, geleneksel renk paleti ve Anadolu Selçuklu yıldız-haç çini düzeni.',
+      en: 'Turkic-Islamic tile terminology, traditional color palette, and Anatolian Seljuk star-and-cross tile layouts.',
     },
   },
   {
@@ -105,8 +105,28 @@ const REFERENCES_LIST: ReferenceEntry[] = [
     citation:
       'Museum With No Frontiers (MWNF). Discover Islamic Art: Kubadabad Palace Star Tiles (Konya Karatay Museum Collection).',
     scope: {
-      tr: 'Uluslararası müze veri tabanında Kubadabad çinilerinin katalog tanımları, tarihlendirmesi ve sır altı teknik kayıtları.',
-      en: 'International museum database entries for catalog descriptions, dating, and underglaze technical records of Kubadabad tiles.',
+      tr: 'Uluslararası müze veri tabanında Kubadabad çinilerinin katalog tanımları, tarihlendirmesi ve ikonografik kayıtları.',
+      en: 'International museum database entries for catalog descriptions, dating, and iconographic records of Kubadabad tiles.',
+    },
+  },
+  {
+    id: 'unesco-2003-sokum',
+    category: 'archive',
+    citation:
+      'UNESCO. (2003). Somut Olmayan Kültürel Mirasın Korunması Sözleşmesi (Paris, 17 Ekim 2003). Türkiye Cumhuriyeti 5448 Sayılı Onay Kanunu, Resmî Gazete, 21 Ocak 2006, Sayı: 26056.',
+    scope: {
+      tr: 'Projede benimsenen "somut eserden somut olmayan tarihe" yaklaşımı, kültürel belleğin kuşaktan kuşağa ve akran öğretimiyle yaşatılarak aktarılması ilkesi.',
+      en: 'Conceptual foundation for the project’s tangible-to-intangible history approach and living transmission of cultural memory across generations and peers.',
+    },
+  },
+  {
+    id: 'meb-kok-degerler',
+    category: 'archive',
+    citation:
+      'Millî Eğitim Bakanlığı (MEB). Görsel Sanatlar Dersi Öğretim Programı ve On Kök Değer Çerçevesi (Adalet, Dostluk, Dürüstlük, Öz Denetim, Sabır, Saygı, Sevgi, Sorumluluk, Vatanseverlik, Yardımseverlik). Ankara: MEB Yayınları.',
+    scope: {
+      tr: 'Sergideki eserlerin değerler eğitimi okumaları, 5–8. sınıf öğrenme alanları (Kültürel Miras, Görsel İletişim ve Biçimlendirme, Sanat Eleştirisi ve Estetik) ve öğretmen rehberi pedagojisi.',
+      en: 'Values education readings for each artwork, middle-school learning areas (Cultural Heritage, Visual Communication & Shaping, Art Criticism & Aesthetics), and teacher guide pedagogy.',
     },
   },
 ];
@@ -137,10 +157,10 @@ export const References: React.FC<ReferencesProps> = ({ lang, highContrast }) =>
       },
     },
     {
-      label: { tr: 'Üretim Tekniği ve Form', en: 'Technique & Form' },
+      label: { tr: 'Form ve Kompozisyon', en: 'Form & Composition' },
       value: {
-        tr: 'Sır altı (sıraltı) tekniği — 8 köşeli yıldız ve haç formlu duvar çinileri',
-        en: 'Underglaze technique — 8-pointed star and cross wall tiles',
+        tr: '8 köşeli yıldız ve haç formlu figürlü saray duvar çinileri',
+        en: '8-pointed star and cross figurative palace wall tiles',
       },
     },
   ];
@@ -166,8 +186,8 @@ export const References: React.FC<ReferencesProps> = ({ lang, highContrast }) =>
     {
       id: 'archive',
       title: {
-        tr: 'Müze ve Uluslararası Dijital Arşiv Kaynakları',
-        en: 'Museum & International Digital Archives',
+        tr: 'Müze, Uluslararası Sözleşme ve Program Kaynakları',
+        en: 'Museum, International Convention & Curriculum Sources',
       },
     },
   ];
@@ -254,8 +274,8 @@ export const References: React.FC<ReferencesProps> = ({ lang, highContrast }) =>
           </h3>
           <p className="opacity-85">
             {lang === 'tr'
-              ? 'Eser katalog açıklamaları, detay noktaları, üslup incelemeleri, pigment bilgileri ve bilgi yarışması soruları yalnızca aşağıda belirtilen akademik kaynaklarla teyit edilmiş bilgilerden oluşur. Sergideki "Yıldızın Anlattığı" bölümü ise bu doğrulanmış bilimsel verilere dayanılarak öğrencilerin eserlerle empati kurması amacıyla hazırlanmış eğitsel bir yaratıcı anlatımdır.'
-              : 'Artwork catalog descriptions, detail hotspots, stylization analyses, pigment notes, and quiz questions are strictly grounded in the academic sources listed below. The "Voice of the Star" quotes are creative educational narrations built on those verified facts to foster student empathy.'}
+              ? 'Eser katalog açıklamaları, detay noktaları, üslup incelemeleri, renk paleti ve bilgi yarışması soruları yalnızca aşağıda belirtilen akademik kaynaklarla teyit edilmiş bilgilerden oluşur. Sergideki "Yıldızın Anlattığı" bölümü ise bu doğrulanmış bilimsel verilere dayanılarak öğrencilerin eserlerle empati kurması amacıyla hazırlanmış eğitsel bir yaratıcı anlatımdır.'
+              : 'Artwork catalog descriptions, detail hotspots, stylization analyses, color palette notes, and quiz questions are strictly grounded in the academic sources listed below. The "Voice of the Star" quotes are creative educational narrations built on those verified facts to foster student empathy.'}
           </p>
         </div>
       </div>
@@ -292,7 +312,7 @@ export const References: React.FC<ReferencesProps> = ({ lang, highContrast }) =>
         </div>
       </div>
 
-      {/* Sır Altı Pigment ve Mineral Doğrulama Tablosu */}
+      {/* Geleneksel Kubadabad Çini Renk Paleti */}
       <div className="space-y-3">
         <div className="flex items-center gap-2">
           <Palette
@@ -300,8 +320,8 @@ export const References: React.FC<ReferencesProps> = ({ lang, highContrast }) =>
           />
           <h3 className="text-xl font-bold">
             {lang === 'tr'
-              ? 'Sır Altı Tekniği ve Metal Oksit Pigmentler'
-              : 'Underglaze Technique & Metal Oxide Pigments'}
+              ? 'Geleneksel Kubadabad Çini Renk Paleti'
+              : 'Traditional Kubadabad Tile Color Palette'}
           </h3>
         </div>
 

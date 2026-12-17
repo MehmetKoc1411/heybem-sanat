@@ -124,15 +124,17 @@ export const MatchGame: React.FC<MatchGameProps> = ({
               highContrast ? 'text-yellow-300' : 'text-teal-800'
             }`}
           >
-            {lang === 'tr' ? 'Bölüm II • İkonografi Okuması' : 'Part II • Iconography Reading'}
+            {lang === 'tr'
+              ? 'Bölüm II • Somut Olmayan Tarih & İkonografi Okuması'
+              : 'Part II • Intangible History & Iconography Reading'}
           </span>
           <h2 className="text-3xl font-bold">
-            {lang === 'tr' ? 'Sembol ve Anlam Eşleştirmesi' : 'Symbol & Meaning Matching'}
+            {lang === 'tr' ? 'Sembol, Değer ve Anlam Eşleştirmesi' : 'Symbol, Value & Meaning Matching'}
           </h2>
           <p className="text-sm opacity-75 mt-1">
             {lang === 'tr'
-              ? 'Sol sütundaki seçili yıldız çininin saray kültüründeki anlamını sağ sütundan bulun.'
-              : 'Find the symbolic meaning of the selected star tile from the right column.'}
+              ? 'Sol sütundaki seçili yıldız çininin 13. yüzyıl Selçuklu kültür belleğindeki sembolik ve değersel anlamını sağ sütundan bulun.'
+              : 'Match each star tile with the symbolic meaning and cultural value it carried in 13th-century Seljuk memory.'}
           </p>
         </div>
 
@@ -198,9 +200,9 @@ export const MatchGame: React.FC<MatchGameProps> = ({
                     highContrast ? 'text-yellow-300' : 'text-teal-900'
                   }`}
                 >
-                  ✓ {lastMatchedTile.title[lang]} — {lastMatchedTile.symbolTag[lang]}:{' '}
+                  ✓ {lastMatchedTile.title[lang]} — {lastMatchedTile.intangibleHeritage.coreValue[lang]}:{' '}
                 </span>
-                “{lastMatchedTile.story[lang]}”
+                {lastMatchedTile.intangibleHeritage.historicalMemory[lang]}
               </>
             )
           )}

@@ -17,6 +17,11 @@ export interface QuizQuestion {
   hint: Record<Language, string>;
 }
 
+export interface IntangibleHeritageInfo {
+  coreValue: Record<Language, string>;
+  historicalMemory: Record<Language, string>;
+}
+
 export interface TileItem {
   id: string;
   image: string;
@@ -24,6 +29,7 @@ export interface TileItem {
   title: Record<Language, string>;
   symbolTag: Record<Language, string>;
   shortDesc: Record<Language, string>;
+  intangibleHeritage: IntangibleHeritageInfo;
   story: Record<Language, string>;
   audioUrl?: Record<Language, string>;
   dominantColors: string[];

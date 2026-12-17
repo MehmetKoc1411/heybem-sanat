@@ -6,8 +6,8 @@ interface AlchemyLabProps {
   lang: Language;
   highContrast: boolean;
   heybeIds: string[];
-  glazedTileIds: string[];
-  onMarkTileGlazed: (id: string) => void;
+  completedStyleIds: string[];
+  onCompleteStyle: (id: string) => void;
 }
 
 interface StylizationPoint {
@@ -421,8 +421,8 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
   lang,
   highContrast,
   heybeIds,
-  glazedTileIds,
-  onMarkTileGlazed,
+  completedStyleIds,
+  onCompleteStyle,
 }) => {
   const [selectedCaseId, setSelectedCaseId] = useState<string>(STYLIZATION_CASES[0].id);
   const [activePointId, setActivePointId] = useState<string>(
@@ -432,7 +432,7 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
 
   const completedCount = STYLIZATION_CASES.filter((c) =>
-    glazedTileIds.includes(c.tileId)
+    completedStyleIds.includes(c.tileId)
   ).length;
 
   const activeCase =
@@ -452,7 +452,7 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
   const handleAnswerSelect = (optionId: string, isCorrect: boolean) => {
     setSelectedOptionId(optionId);
     if (isCorrect) {
-      onMarkTileGlazed(activeCase.tileId);
+      onCompleteStyle(activeCase.tileId);
     }
   };
 
@@ -508,7 +508,7 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
         {STYLIZATION_CASES.map((item) => {
           const tile = TILES_DATA.find((t) => t.id === item.tileId) ?? TILES_DATA[0];
           const isSelected = item.id === activeCase.id;
-          const isDone = glazedTileIds.includes(item.tileId);
+          const isDone = completedStyleIds.includes(item.tileId);
           const isInHeybe = heybeIds.includes(item.tileId);
           return (
             <button
@@ -600,7 +600,7 @@ export const AlchemyLab: React.FC<AlchemyLabProps> = ({
             <div className="flex justify-between text-[0.6875rem] font-semibold opacity-70">
               <span>{lang === 'tr' ? 'Yalın Gözlem Eskizi' : 'Plain Sketch View'}</span>
               <span>
-                {lang === 'tr' ? 'Çini Sanatçısının Sırlı Üslubu' : 'Tile Artist’s Glazed Style'}
+                {lang === 'tr' ? 'Çini Sanatçısının Üslubu' : 'Tile Artist’s Style'}
               </span>
             </div>
             <input

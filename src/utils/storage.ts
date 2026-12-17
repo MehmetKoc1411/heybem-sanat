@@ -10,7 +10,7 @@ export interface PersistedAppState {
   currentStep: StepId;
   selectedTileId: string;
   heybeIds: string[];
-  glazedTileIds: string[];
+  completedStyleIds: string[];
   completedPuzzleIds: string[];
   matchRoundSeed: number;
   matchedTileIds: string[];
@@ -29,7 +29,7 @@ export const DEFAULT_APP_STATE: PersistedAppState = {
   currentStep: 'cirak',
   selectedTileId: TILES_DATA[0].id,
   heybeIds: [TILES_DATA[0].id],
-  glazedTileIds: [],
+  completedStyleIds: [],
   completedPuzzleIds: [],
   matchRoundSeed: 0,
   matchedTileIds: [],
@@ -72,7 +72,10 @@ export function loadAppState(): PersistedAppState {
         : DEFAULT_APP_STATE.selectedTileId;
 
     const heybeIds = filterValidTileIds(data.heybeIds) ?? DEFAULT_APP_STATE.heybeIds;
-    const glazedTileIds = filterValidTileIds(data.glazedTileIds) ?? [];
+    const completedStyleIds =
+      filterValidTileIds(data.completedStyleIds) ??
+      filterValidTileIds(data.glazedTileIds) ??
+      [];
     const completedPuzzleIds = filterValidTileIds(data.completedPuzzleIds) ?? [];
     const matchedTileIds = filterValidTileIds(data.matchedTileIds) ?? [];
     const matchRoundSeed =
@@ -99,7 +102,7 @@ export function loadAppState(): PersistedAppState {
       currentStep,
       selectedTileId,
       heybeIds,
-      glazedTileIds,
+      completedStyleIds,
       completedPuzzleIds,
       matchRoundSeed,
       matchedTileIds,
