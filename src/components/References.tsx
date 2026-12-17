@@ -57,17 +57,6 @@ const REFERENCES_LIST: ReferenceEntry[] = [
     },
   },
   {
-    id: 'ugurlu-2002',
-    category: 'encyclopedia',
-    citation:
-      'Uğurlu, K. (2002). Kubâdâbâd Sarayı. Türkiye Diyanet Vakfı İslâm Ansiklopedisi (Cilt 26, ss. 299–300). Ankara: TDV Yayınları.',
-    url: 'https://islamansiklopedisi.org.tr/kubadabad-sarayi',
-    scope: {
-      tr: 'Kubadabad Sarayı’nın Beyşehir Gölü kıyısındaki konumu, I. Alâeddin Keykubad dönemi inşası (1226–1236) ve kazı tarihçesi.',
-      en: 'Location of Kubadabad Palace on Lake Beyşehir, construction under Sultan Alaeddin Keykubad I (1226–1236), and excavation history.',
-    },
-  },
-  {
     id: 'mulayim-2001',
     category: 'encyclopedia',
     citation:
@@ -76,6 +65,17 @@ const REFERENCES_LIST: ReferenceEntry[] = [
     scope: {
       tr: '1251 tarihli Karatay Medresesi’nin mimarisi, çini bezemeleri ve 1955’ten itibaren Çini Eserler Müzesi olarak işlevi.',
       en: 'Architecture and tilework of the 1251 Karatay Madrasa and its role as the Tile Works Museum since 1955.',
+    },
+  },
+  {
+    id: 'ugurlu-2002',
+    category: 'encyclopedia',
+    citation:
+      'Uğurlu, K. (2002). Kubâdâbâd Sarayı. Türkiye Diyanet Vakfı İslâm Ansiklopedisi (Cilt 26, ss. 299–300). Ankara: TDV Yayınları.',
+    url: 'https://islamansiklopedisi.org.tr/kubadabad-sarayi',
+    scope: {
+      tr: 'Kubadabad Sarayı’nın Beyşehir Gölü kıyısındaki konumu, I. Alâeddin Keykubad dönemi inşası (1226–1236) ve kazı tarihçesi.',
+      en: 'Location of Kubadabad Palace on Lake Beyşehir, construction under Sultan Alaeddin Keykubad I (1226–1236), and excavation history.',
     },
   },
   {
@@ -90,43 +90,43 @@ const REFERENCES_LIST: ReferenceEntry[] = [
     },
   },
   {
-    id: 'ktb-karatay',
+    id: 'meb-kok-degerler',
     category: 'archive',
     citation:
-      'T.C. Kültür ve Turizm Bakanlığı. Konya Karatay Medresesi Çini Eserler Müzesi Koleksiyonu (Kubadabad Sarayı Çini Buluntuları, 13. yüzyıl).',
+      'Millî Eğitim Bakanlığı (MEB). (2018). Görsel Sanatlar Dersi Öğretim Programı (İlkokul ve Ortaokul 1, 2, 3, 4, 5, 6, 7 ve 8. Sınıflar). Ankara: MEB Yayınları.',
     scope: {
-      tr: 'Projede yer alan Kubadabad Sarayı sekiz köşeli yıldız çinilerinin korunduğu ve sergilendiği resmî müze koleksiyonu.',
-      en: 'Official museum collection housing and exhibiting the Kubadabad Palace eight-pointed star tiles featured in this project.',
+      tr: 'On kök değer çerçevesi (adalet, dostluk, dürüstlük, öz denetim, sabır, saygı, sevgi, sorumluluk, vatanseverlik, yardımseverlik), öğrenme alanları (Kültürel Miras, Görsel İletişim ve Biçimlendirme, Sanat Eleştirisi ve Estetik) ve öğretmen rehberi pedagojisi.',
+      en: 'Ten core values framework, visual arts learning areas (Cultural Heritage, Visual Communication & Shaping, Art Criticism & Aesthetics), and teacher guide pedagogy.',
     },
   },
   {
     id: 'mwnf-islamic',
     category: 'archive',
     citation:
-      'Museum With No Frontiers (MWNF). Discover Islamic Art: Kubadabad Palace Star Tiles (Konya Karatay Museum Collection).',
+      'Museum With No Frontiers (MWNF). (t.y.). Discover Islamic Art: Kubadabad Palace Star Tiles (Konya Karatay Museum Collection).',
     scope: {
       tr: 'Uluslararası müze veri tabanında Kubadabad çinilerinin katalog tanımları, tarihlendirmesi ve ikonografik kayıtları.',
       en: 'International museum database entries for catalog descriptions, dating, and iconographic records of Kubadabad tiles.',
     },
   },
   {
-    id: 'unesco-2003-sokum',
+    id: 'ktb-karatay',
     category: 'archive',
     citation:
-      'UNESCO. (2003). Somut Olmayan Kültürel Mirasın Korunması Sözleşmesi (Paris, 17 Ekim 2003). Türkiye Cumhuriyeti 5448 Sayılı Onay Kanunu, Resmî Gazete, 21 Ocak 2006, Sayı: 26056.',
+      'T.C. Kültür ve Turizm Bakanlığı. (t.y.). Konya Karatay Medresesi Çini Eserler Müzesi Koleksiyonu (Kubadabad Sarayı Çini Buluntuları, 13. yüzyıl).',
     scope: {
-      tr: 'Projede benimsenen "somut eserden somut olmayan tarihe" yaklaşımı, kültürel belleğin kuşaktan kuşağa ve akran öğretimiyle yaşatılarak aktarılması ilkesi.',
-      en: 'Conceptual foundation for the project’s tangible-to-intangible history approach and living transmission of cultural memory across generations and peers.',
+      tr: 'Projede yer alan Kubadabad Sarayı sekiz köşeli yıldız çinilerinin korunduğu ve sergilendiği resmî müze koleksiyonu.',
+      en: 'Official museum collection housing and exhibiting the Kubadabad Palace eight-pointed star tiles featured in this project.',
     },
   },
   {
-    id: 'meb-kok-degerler',
+    id: 'unesco-2003-sokum',
     category: 'archive',
     citation:
-      'Millî Eğitim Bakanlığı (MEB). Görsel Sanatlar Dersi Öğretim Programı ve On Kök Değer Çerçevesi (Adalet, Dostluk, Dürüstlük, Öz Denetim, Sabır, Saygı, Sevgi, Sorumluluk, Vatanseverlik, Yardımseverlik). Ankara: MEB Yayınları.',
+      'UNESCO. (2003). Somut Olmayan Kültürel Mirasın Korunması Sözleşmesi (Paris, 17 Ekim 2003). Türkiye Cumhuriyeti 5448 Sayılı Onay Kanunu (Kabul: 19 Ocak 2006; Resmî Gazete: 21 Ocak 2006, Sayı: 26056).',
     scope: {
-      tr: 'Sergideki eserlerin değerler eğitimi okumaları, 5–8. sınıf öğrenme alanları (Kültürel Miras, Görsel İletişim ve Biçimlendirme, Sanat Eleştirisi ve Estetik) ve öğretmen rehberi pedagojisi.',
-      en: 'Values education readings for each artwork, middle-school learning areas (Cultural Heritage, Visual Communication & Shaping, Art Criticism & Aesthetics), and teacher guide pedagogy.',
+      tr: 'Projede benimsenen "somut eserden somut olmayan tarihe" yaklaşımı, kültürel belleğin kuşaktan kuşağa ve akran öğretimiyle yaşatılarak aktarılması ilkesi.',
+      en: 'Conceptual foundation for the project’s tangible-to-intangible history approach and living transmission of cultural memory across generations and peers.',
     },
   },
 ];
