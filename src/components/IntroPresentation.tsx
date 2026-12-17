@@ -6,9 +6,59 @@ import {
   Flame,
   Layers,
   Sparkles,
+  ZoomIn,
 } from 'lucide-react';
 import { TILES_DATA } from '../data/tilesData';
+import { TileLightbox, type LightboxImageItem } from './TileLightbox';
 import type { Language } from '../types';
+
+const INTRO_GALLERY: LightboxImageItem[] = [
+  {
+    id: 'intro-kubadabad',
+    image: '/images/intro/kubadabad-sarayi.jpg',
+    title: { tr: 'Kubadabad Sarayı Kazı Alanı', en: 'Kubadabad Palace Site' },
+    symbolTag: { tr: 'Beyşehir Gölü Kıyısı • Konya', en: 'Shore of Lake Beyşehir • Konya' },
+  },
+  {
+    id: 'intro-karatay',
+    image: '/images/intro/karatay-duvar-panosu.jpg',
+    title: {
+      tr: 'Yıldız ve Haç Geçmeli Çini Panosu',
+      en: 'Interlocking Star & Cross Tile Panel',
+    },
+    symbolTag: {
+      tr: 'Konya Karatay Medresesi Çini Eserler Müzesi',
+      en: 'Konya Karatay Madrasa Tile Works Museum',
+    },
+  },
+  {
+    id: 'intro-at',
+    image: '/images/intro/yildiz-renkler-at.jpg',
+    title: { tr: 'Turkuaz Çerçeveli Koşan At Çinisi', en: 'Galloping Horse Star Tile' },
+    symbolTag: {
+      tr: 'Turkuaz • Kobalt Mavisi • Patlıcan Moru',
+      en: 'Turquoise • Cobalt Blue • Aubergine Purple',
+    },
+  },
+  {
+    id: 'intro-kartal',
+    image: '/images/intro/cift-basli-kartal-muze.jpg',
+    title: { tr: 'Çift Başlı Kartal', en: 'Double-Headed Eagle' },
+    symbolTag: { tr: 'Güç ve Koruyuculuk', en: 'Power & Protection' },
+  },
+  {
+    id: 'intro-tavus',
+    image: '/images/intro/tavus-kusu-muze.jpg',
+    title: { tr: 'Tavus Kuşu', en: 'Peacock' },
+    symbolTag: { tr: 'Bereket, İyilik ve Zarafet', en: 'Abundance, Goodness & Grace' },
+  },
+  {
+    id: 'intro-hayat-agaci',
+    image: '/images/intro/hayat-agaci-muze.jpg',
+    title: { tr: 'Hayat Ağacı ve İki Kuş', en: 'Tree of Life & Twin Birds' },
+    symbolTag: { tr: 'Bereket ve Sonsuz Hayat', en: 'Abundance & Eternal Life' },
+  },
+];
 
 interface IntroPresentationProps {
   lang: Language;
@@ -31,9 +81,15 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
   onEnterExhibition,
 }) => {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [lightboxItem, setLightboxItem] = useState<LightboxImageItem | null>(null);
   const totalSlides = SLIDE_META.length;
   const isFirst = slideIndex === 0;
   const isLast = slideIndex === totalSlides - 1;
+
+  const openPhoto = (id: string) => {
+    const found = INTRO_GALLERY.find((item) => item.id === id) ?? null;
+    setLightboxItem(found);
+  };
 
   const goPrev = () => setSlideIndex((i) => Math.max(0, i - 1));
   const goNext = () => {
@@ -45,6 +101,7 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
   };
 
   useEffect(() => {
+    if (lightboxItem) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === 'ArrowRight') {
@@ -55,7 +112,7 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [totalSlides]);
+  }, [totalSlides, lightboxItem]);
 
   const cardSurface = highContrast
     ? 'bg-zinc-900 border-yellow-700'
@@ -166,9 +223,11 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
 
             <div className="lg:col-span-6">
               <figure className="space-y-2.5">
-                <div
-                  className={`rounded-2xl overflow-hidden border shadow-sm ${
-                    highContrast ? 'border-yellow-700' : 'border-[#dfd7c6]'
+                <button
+                  type="button"
+                  onClick={() => openPhoto('intro-kubadabad')}
+                  className={`group relative block w-full rounded-2xl overflow-hidden border shadow-sm cursor-zoom-in ${
+                    highContrast ? 'border-yellow-700 hover:border-yellow-400' : 'border-[#dfd7c6] hover:border-teal-800'
                   }`}
                 >
                   <img
@@ -178,9 +237,13 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
                         ? 'Beyşehir Gölü kıyısındaki Kubadabad Sarayı kalıntıları'
                         : 'Kubadabad Palace ruins along Lake Beyşehir'
                     }
-                    className="w-full aspect-[4/3] object-cover"
+                    className="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                </div>
+                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-stone-950/75 text-white text-[0.6875rem] font-semibold inline-flex items-center gap-1 backdrop-blur-xs">
+                    <ZoomIn className="w-3.5 h-3.5" />
+                    {lang === 'tr' ? 'Yakından İncele' : 'Zoom'}
+                  </span>
+                </button>
                 <figcaption className="text-xs opacity-70 text-center">
                   {lang === 'tr'
                     ? 'Beyşehir Gölü kıyısındaki Kubadabad Sarayı kazı alanı (Konya)'
@@ -349,9 +412,11 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
 
               <div className="lg:col-span-6">
                 <figure className="space-y-2.5">
-                  <div
-                    className={`rounded-2xl overflow-hidden border shadow-sm ${
-                      highContrast ? 'border-yellow-700' : 'border-[#dfd7c6]'
+                  <button
+                    type="button"
+                    onClick={() => openPhoto('intro-karatay')}
+                    className={`group relative block w-full rounded-2xl overflow-hidden border shadow-sm cursor-zoom-in ${
+                      highContrast ? 'border-yellow-700 hover:border-yellow-400' : 'border-[#dfd7c6] hover:border-teal-800'
                     }`}
                   >
                     <img
@@ -361,9 +426,13 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
                           ? 'Konya Karatay Medresesi Çini Eserler Müzesi yıldız ve haç çini duvar panosu'
                           : 'Interlocking star and cross tile panel at Konya Karatay Museum'
                       }
-                      className="w-full object-cover"
+                      className="w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                  </div>
+                    <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-stone-950/75 text-white text-[0.6875rem] font-semibold inline-flex items-center gap-1 backdrop-blur-xs">
+                      <ZoomIn className="w-3.5 h-3.5" />
+                      {lang === 'tr' ? 'Yakından İncele' : 'Zoom'}
+                    </span>
+                  </button>
                   <figcaption className="text-xs opacity-70 text-center">
                     {lang === 'tr'
                       ? 'Konya Karatay Medresesi Çini Eserler Müzesi — Yıldız ve haç geçmeli duvar panosu'
@@ -446,9 +515,11 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
 
             <div className="lg:col-span-6 flex justify-center">
               <figure className="w-full max-w-[400px] space-y-2.5">
-                <div
-                  className={`rounded-2xl overflow-hidden border shadow-sm ${
-                    highContrast ? 'border-yellow-700' : 'border-[#dfd7c6]'
+                <button
+                  type="button"
+                  onClick={() => openPhoto('intro-at')}
+                  className={`group relative block w-full rounded-2xl overflow-hidden border shadow-sm cursor-zoom-in ${
+                    highContrast ? 'border-yellow-700 hover:border-yellow-400' : 'border-[#dfd7c6] hover:border-teal-800'
                   }`}
                 >
                   <img
@@ -458,9 +529,13 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
                         ? 'Turkuaz çerçeveli sekiz köşeli yıldız çinide Koşan At figürü'
                         : 'Galloping Horse eight-pointed star tile with turquoise border'
                     }
-                    className="w-full aspect-square object-cover"
+                    className="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                </div>
+                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-stone-950/75 text-white text-[0.6875rem] font-semibold inline-flex items-center gap-1 backdrop-blur-xs">
+                    <ZoomIn className="w-3.5 h-3.5" />
+                    {lang === 'tr' ? 'Yakından İncele' : 'Zoom'}
+                  </span>
+                </button>
                 <figcaption className="text-xs opacity-70 text-center">
                   {lang === 'tr'
                     ? 'Turkuaz çerçeve içinde kobalt mavisi ve patlıcan moru detaylarıyla Koşan At çinisi'
@@ -503,13 +578,20 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
                   highContrast ? 'bg-zinc-950 border-yellow-800' : 'bg-white border-[#e2dacb]'
                 }`}
               >
-                <div className="aspect-[4/3] rounded-lg overflow-hidden bg-stone-950 flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => openPhoto('intro-kartal')}
+                  className="group relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-stone-950 flex items-center justify-center cursor-zoom-in"
+                >
                   <img
                     src="/images/intro/cift-basli-kartal-muze.jpg"
                     alt={lang === 'tr' ? 'Çift Başlı Kartal çinisi' : 'Double-Headed Eagle tile'}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
-                </div>
+                  <span className="absolute bottom-2 right-2 p-1.5 rounded-full bg-stone-950/75 text-white">
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </span>
+                </button>
                 <div className="space-y-1">
                   <h3 className="text-lg font-bold">
                     {lang === 'tr' ? 'Çift Başlı Kartal' : 'Double-Headed Eagle'}
@@ -528,13 +610,20 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
                   highContrast ? 'bg-zinc-950 border-yellow-800' : 'bg-white border-[#e2dacb]'
                 }`}
               >
-                <div className="aspect-[4/3] rounded-lg overflow-hidden bg-stone-900 flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => openPhoto('intro-tavus')}
+                  className="group relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-stone-900 flex items-center justify-center cursor-zoom-in"
+                >
                   <img
                     src="/images/intro/tavus-kusu-muze.jpg"
                     alt={lang === 'tr' ? 'Tavus Kuşu çinisi' : 'Peacock tile'}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                </div>
+                  <span className="absolute bottom-2 right-2 p-1.5 rounded-full bg-stone-950/75 text-white">
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </span>
+                </button>
                 <div className="space-y-1">
                   <h3 className="text-lg font-bold">
                     {lang === 'tr' ? 'Tavus Kuşu' : 'Peacock'}
@@ -553,13 +642,20 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
                   highContrast ? 'bg-zinc-950 border-yellow-800' : 'bg-white border-[#e2dacb]'
                 }`}
               >
-                <div className="aspect-[4/3] rounded-lg overflow-hidden bg-[#0018a8] flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => openPhoto('intro-hayat-agaci')}
+                  className="group relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-[#0018a8] flex items-center justify-center cursor-zoom-in"
+                >
                   <img
                     src="/images/intro/hayat-agaci-muze.jpg"
                     alt={lang === 'tr' ? 'Hayat Ağacı çinisi' : 'Tree of Life tile'}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
-                </div>
+                  <span className="absolute bottom-2 right-2 p-1.5 rounded-full bg-stone-950/75 text-white">
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </span>
+                </button>
                 <div className="space-y-1">
                   <h3 className="text-lg font-bold">
                     {lang === 'tr' ? 'Hayat Ağacı' : 'Tree of Life'}
@@ -701,6 +797,16 @@ export const IntroPresentation: React.FC<IntroPresentationProps> = ({
           </button>
         </div>
       </div>
+      {lightboxItem && (
+        <TileLightbox
+          tile={lightboxItem}
+          tiles={INTRO_GALLERY}
+          lang={lang}
+          highContrast={highContrast}
+          onSelectTile={setLightboxItem}
+          onClose={() => setLightboxItem(null)}
+        />
+      )}
     </section>
   );
 };

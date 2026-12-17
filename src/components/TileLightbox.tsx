@@ -1,13 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react';
-import type { Language, TileItem } from '../types';
+import type { Language } from '../types';
 
-interface TileLightboxProps {
-  tile: TileItem;
-  tiles: TileItem[];
+export interface LightboxImageItem {
+  id: string;
+  image: string;
+  title: Record<Language, string>;
+  symbolTag: Record<Language, string>;
+}
+
+interface TileLightboxProps<T extends LightboxImageItem> {
+  tile: T;
+  tiles: T[];
   lang: Language;
   highContrast: boolean;
-  onSelectTile: (tile: TileItem) => void;
+  onSelectTile: (tile: T) => void;
   onClose: () => void;
 }
 
@@ -15,14 +22,14 @@ const MIN_ZOOM = 1;
 const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.5;
 
-export const TileLightbox: React.FC<TileLightboxProps> = ({
+export function TileLightbox<T extends LightboxImageItem>({
   tile,
   tiles,
   lang,
   highContrast,
   onSelectTile,
   onClose,
-}) => {
+}: TileLightboxProps<T>) {
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
