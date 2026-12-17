@@ -19,7 +19,7 @@ export function App() {
   const [lang, setLang] = useState<Language>(initialState.lang);
   const [highContrast, setHighContrast] = useState<boolean>(initialState.highContrast);
   const [largeText, setLargeText] = useState<boolean>(initialState.largeText);
-  const [currentStep, setCurrentStep] = useState<StepId>(initialState.currentStep);
+  const [currentStep, setCurrentStep] = useState<StepId>('giris');
   const [selectedTileId, setSelectedTileId] = useState<string>(initialState.selectedTileId);
   const [heybeIds, setHeybeIds] = useState<string[]>(initialState.heybeIds);
   const [completedStyleIds, setCompletedStyleIds] = useState<string[]>(
@@ -42,7 +42,6 @@ export function App() {
       lang,
       highContrast,
       largeText,
-      currentStep,
       selectedTileId,
       heybeIds,
       completedStyleIds,
@@ -57,7 +56,6 @@ export function App() {
     lang,
     highContrast,
     largeText,
-    currentStep,
     selectedTileId,
     heybeIds,
     completedStyleIds,

@@ -1,5 +1,5 @@
 import { TILES_DATA } from '../data/tilesData';
-import type { Language, StepId } from '../types';
+import type { Language } from '../types';
 
 const STORAGE_KEY = 'heybem-sanat:state:v1';
 
@@ -7,7 +7,6 @@ export interface PersistedAppState {
   lang: Language;
   highContrast: boolean;
   largeText: boolean;
-  currentStep: StepId;
   selectedTileId: string;
   heybeIds: string[];
   completedStyleIds: string[];
@@ -19,14 +18,12 @@ export interface PersistedAppState {
   bestQuizScore: number | null;
 }
 
-const VALID_STEPS: StepId[] = ['giris', 'cirak', 'kalfa', 'usta', 'elci', 'rehber', 'kaynakca'];
 const VALID_TILE_IDS = new Set(TILES_DATA.map((t) => t.id));
 
 export const DEFAULT_APP_STATE: PersistedAppState = {
   lang: 'tr',
   highContrast: false,
   largeText: false,
-  currentStep: 'giris',
   selectedTileId: TILES_DATA[0].id,
   heybeIds: [TILES_DATA[0].id],
   completedStyleIds: [],
@@ -62,10 +59,6 @@ export function loadAppState(): PersistedAppState {
     const lang: Language = data.lang === 'en' ? 'en' : 'tr';
     const highContrast = typeof data.highContrast === 'boolean' ? data.highContrast : false;
     const largeText = typeof data.largeText === 'boolean' ? data.largeText : false;
-    const currentStep: StepId =
-      typeof data.currentStep === 'string' && VALID_STEPS.includes(data.currentStep as StepId)
-        ? (data.currentStep as StepId)
-        : DEFAULT_APP_STATE.currentStep;
     const selectedTileId =
       typeof data.selectedTileId === 'string' && VALID_TILE_IDS.has(data.selectedTileId)
         ? data.selectedTileId
@@ -99,7 +92,6 @@ export function loadAppState(): PersistedAppState {
       lang,
       highContrast,
       largeText,
-      currentStep,
       selectedTileId,
       heybeIds,
       completedStyleIds,
