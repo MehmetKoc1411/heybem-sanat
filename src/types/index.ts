@@ -1,6 +1,6 @@
 export type Language = 'tr' | 'en';
 export type TileCategory = 'saray' | 'mitoloji' | 'doga';
-export type StepId = 'cirak' | 'kalfa' | 'usta' | 'elci' | 'rehber' | 'kaynakca';
+export type StepId = 'giris' | 'cirak' | 'kalfa' | 'usta' | 'elci' | 'rehber' | 'kaynakca';
 
 export interface TileHotspot {
   id: string;

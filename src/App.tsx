@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { StepTracker } from './components/StepTracker';
+import { IntroPresentation } from './components/IntroPresentation';
 import { Gallery } from './components/Gallery';
 import { AlchemyLab } from './components/AlchemyLab';
 import { MatchGame } from './components/MatchGame';
@@ -117,16 +118,28 @@ export function App() {
         setHighContrast={setHighContrast}
         largeText={largeText}
         setLargeText={setLargeText}
+        isIntroPage={currentStep === 'giris'}
+        onOpenIntro={() => setCurrentStep('giris')}
       />
 
-      <StepTracker
-        currentStep={currentStep}
-        setCurrentStep={setCurrentStep}
-        lang={lang}
-        highContrast={highContrast}
-      />
+      {currentStep !== 'giris' && (
+        <StepTracker
+          currentStep={currentStep}
+          setCurrentStep={setCurrentStep}
+          lang={lang}
+          highContrast={highContrast}
+        />
+      )}
 
       <main className="max-w-5xl mx-auto px-6 py-10 space-y-12">
+        {currentStep === 'giris' && (
+          <IntroPresentation
+            lang={lang}
+            highContrast={highContrast}
+            onEnterExhibition={() => setCurrentStep('cirak')}
+          />
+        )}
+
         {currentStep === 'cirak' && (
           <Gallery
             lang={lang}

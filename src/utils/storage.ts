@@ -19,14 +19,14 @@ export interface PersistedAppState {
   bestQuizScore: number | null;
 }
 
-const VALID_STEPS: StepId[] = ['cirak', 'kalfa', 'usta', 'elci', 'rehber', 'kaynakca'];
+const VALID_STEPS: StepId[] = ['giris', 'cirak', 'kalfa', 'usta', 'elci', 'rehber', 'kaynakca'];
 const VALID_TILE_IDS = new Set(TILES_DATA.map((t) => t.id));
 
 export const DEFAULT_APP_STATE: PersistedAppState = {
   lang: 'tr',
   highContrast: false,
   largeText: false,
-  currentStep: 'cirak',
+  currentStep: 'giris',
   selectedTileId: TILES_DATA[0].id,
   heybeIds: [TILES_DATA[0].id],
   completedStyleIds: [],
